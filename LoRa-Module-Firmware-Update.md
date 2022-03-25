@@ -1,5 +1,3 @@
-# LoRa Module Firmware Update
-
 The Hardwario [LoRa Module](https://shop.hardwario.com/lora-module) embeds the Type ABZ LoRa modem with proprietary firmware from Murata. The proprietary firmware can be replaced with the open firmware developed in this project. This wiki page provides step-by-step instructions for performing the update.
 
 You will need the following:
