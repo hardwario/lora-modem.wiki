@@ -9,6 +9,6 @@ The modules can be purchased with or without proprietary firmware. The variants 
 1. [Type ABZ-091](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz) (OpenMCU, no firmware)
 1. [Type ABZ-093](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093) (Murata Modem firmware)
 1. [Type ABZ-102](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/mq100-mq200) ([Comcast MachineQ](https://machineq.com/) firmware)
-1. [Type ABZ-104](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-104) (Semtech firmware)
+1. [Type ABZ-104](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-104) (Semtech firmware, pre-provisioned for Semtech [LoRa Cloud](https://www.loracloud.com))
 
 Our AT command interface is designed to be largely compatible with the proprietary Murata Modem firmware included in Type ABZ-093. The documentation the AT interface provided by Murata Modem firmware is available from [myMurata](https://my.murata.com). Accessing the corresponding section of myMurata requires an activation code. The code can be purchased together with the [STMicro Discovery Kit](https://www.st.com/en/evaluation-tools/b-l072z-lrwan1.html).
