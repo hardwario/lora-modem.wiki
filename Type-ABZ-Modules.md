@@ -2,5 +2,5 @@ The [Type ABZ](https://www.murata.com/en-us/products/connectivitymodule/lpwa/ove
 1. Type ABZ-078 ([CMWX1ZZABZ-078](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-078))
 1. Type ABZ-093 ([CMWX1ZZABZ-093](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093))
 
-Type ABZ-078 uses an [STM32L082](https://www.st.com/en/microcontrollers-microprocessors/stm32l082cz.html) microcontroller with hardware AES acceleration. Type ABZ-093 uses an [STM32L072](https://www.st.com/en/microcontrollers-microprocessors/stm32l072cz.html) microcontroller without hardware AES acceleration. Both variants offer 192 KB of flash, 20 KB of SRAM, and 6 KB of EEPROM.
+Type ABZ-078 uses an [STM32L082](https://www.st.com/en/microcontrollers-microprocessors/stm32l082cz.html) microcontroller with hardware AES acceleration. Type ABZ-093 uses an [STM32L072](https://www.st.com/en/microcontrollers-microprocessors/stm32l072cz.html) microcontroller without hardware AES acceleration. Both types offer 192 KB of flash, 20 KB of SRAM, and 6 KB of EEPROM.
 
