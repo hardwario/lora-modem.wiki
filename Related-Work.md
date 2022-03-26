@@ -22,4 +22,4 @@
 
 [Arduino LoRaWAN library by Beelan](https://github.com/BeelanMX/Beelan-LoRaWAN) (BeelanMX/Beelan-LoRaWAN) is yet another LoRaWAN stack implementation for the Arduino platform. The stack supports SX1272 and SX1276 transceivers. This implementation appears to be an original LoRaWAN stack.
 
-[SX126x-Arduino](https://github.com/beegee-tokyo/SX126x-Arduino) (beegee-tokyo/SX126x-Arduino) is another Arduino library for LoRaWAN communication using Semtech's SX126x family of transceivers. This library embeds portions of the LoRaMac-node library and only supports LoRaWAN 1.0.
+[SX126x-Arduino](https://github.com/beegee-tokyo/SX126x-Arduino) (beegee-tokyo/SX126x-Arduino) is another Arduino library for LoRaWAN communication using the newer SX126x family of LoRa transceivers. This library embeds portions of the LoRaMac-node library and only supports LoRaWAN 1.0.
