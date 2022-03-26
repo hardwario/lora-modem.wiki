@@ -1,3 +1,4 @@
+The modem provides an AT command interface on the Type ABZ module's low-power UART port (pins 23 and 24). The following AT commands have been implemented:
 | Command      | Status |
 |--------------|--------|
 | AT+UART      | done   |
