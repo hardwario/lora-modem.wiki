@@ -2,7 +2,7 @@ The [Type ABZ](https://www.murata.com/en-us/products/connectivitymodule/lpwa/ove
 1. [STM32L082](https://www.st.com/en/microcontrollers-microprocessors/stm32l082cz.html) (Type ABZ-078) 
 1. [STM32L072](https://www.st.com/en/microcontrollers-microprocessors/stm32l072cz.html) (Type ABZ-091, Type ABZ-093, Type ABZ-102, Type ABZ-104)
 
-STM32L082 has hardware AES-128 acceleration, STM32L072 does not. Both types offer 192 KB of flash, 20 KB of SRAM, and 6 KB of EEPROM.
+STM32L082 has hardware AES-128 acceleration, STM32L072 does not. Both configurations offer 192 KB of flash, 20 KB of SRAM, and 6 KB of EEPROM.
 
 The modules can be purchased with or without proprietary firmware. The variants that include firmware may not be user-reprogrammable. The reprogrammable variants are known as "OpenMCU". The open firmware from this Github repository can only be programmed into Type ABZ modules with an open MCU. As of 2022, Murata offers the following firmware variants:
 1. [Type ABZ-078](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-078) (OpenMCU, no firmware)
