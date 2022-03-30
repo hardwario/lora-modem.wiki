@@ -13,3 +13,8 @@ ttn-lw-cli end-devices create <your-app-id> <your-device-name> \
     --frequency-plan-id US_902_928_FSB_2                       \
     --lorawan-phy-version RP002_V1_0_1
 ```
+
+To generate a new random AppKey you can use:
+```sh
+AppKey=$(openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2)
+```
