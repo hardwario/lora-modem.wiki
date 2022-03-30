@@ -2,7 +2,7 @@ Although The Things Network (TTN) supports LoRaWAN 1.1, the implementation in TT
 
 When adding our device through TTN Console, select "LoRaWAN Specification 1.0.4" as your LoRaWAN version and "RP002 Regional Parameters 1.0.1" as your Regional Parameters version. Set both AppKey and NwkKey to the key configured using the AT command `AT+APPKEY`.
 
-You can also use [`ttn-lw-cli`](https://www.thethingsindustries.com/docs/getting-started/cli/installing-cli/) to provision your device from the command line:
+You can also use [`ttn-lw-cli`](https://www.thethingsindustries.com/docs/getting-started/cli/installing-cli/) to provision your device from the command line. Here is how you can provision your device for OTAA:
 ```txt
 ttn-lw-cli end-devices create <your-app-id> <your-device-name> \
     --lorawan-version MAC_V1_0_4                               \
