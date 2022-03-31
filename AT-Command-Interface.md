@@ -1,4 +1,44 @@
-The modem provides an AT command interface on the Type ABZ module's low-power UART port (pins 23 and 24). The following AT commands have been implemented:
+The modem provides an AT command interface on the Type ABZ module's low-power UART port (pins 23 and 24). By default and upon factory reset the port is configured as 19200 8-N-1 (8 data bits, no parity, 1 stop bit).
+
+All commands start with the case-sensitive prefix `AT` and are terminated with the character '\r' (carriage return or ASCII 0x0D). The following rules in the augmented Backus-Naur form (ABNF) \[[RFC 5234](https://datatracker.ietf.org/doc/html/rfc5234), [RFC 7405](https://datatracker.ietf.org/doc/html/rfc7405)\] describe the general syntax of all AT commands:
+```abnf
+command = %s"AT" name (get / set / async) ; the prefix AT is case-sensitive
+name    = ("+" / "$") id                  ; AT command names are case-sensitive
+id      = 1*(VCHAR)                       ; VCHAR can expand to any visible character except "?" and "="
+get     = "?" CR
+set     = "=" 1*OCTET CR                  ; OCTET can expand to any character except CR
+async   = [params] CR [data]              ; The length of data must be determined by params
+params  = SP param *("," param)           ; A list of parameters delimited by ","
+param   = 1*OCTET                         ; OCTET can expand to any character except "," and CR
+data    = 1*OCTET                         ; The number of octets is determined by one of the parameters
+```
+The modem acknowledges all AT commands with either `+OK` or `+ERR`. The following rules describe the general syntax of response:
+```abnf
+response = success / failure CRLF CRLF
+success  = %s"+OK" ["=" value]
+failure  = %s"+ERR=" code
+value    = 1*OCTET                        ; OCTET can expand to anything except CR and LF
+code     = "-" 1*DIGIT
+```
+
+The following rules describe the general syntax of asynchronous messages:
+```abnf
+message = "+" (recv / event / ack / answer)
+recv    = %s"RECV" "=" port "," length CRLF CRLF [data]
+event   = %s"EVENT" "=" type "," number CRLF CRLF
+ack     = (%s"ACK" / %s"NOACK") CRLF CRLF
+answer  = %s"ANS" "=" cid [params] CRLF CRLF
+```
+
+The former indicates that the command was understood and has been accepted for processing. The latter indicates that the modem could not process the command. The modem implements three types of AT commands: **getters**, **setters**, and **asynchronous**.
+
+**Getter** AT commands are terminated with `?`, for example, `AT+UART?`. A getter command returns a value immediately in the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific.
+
+**Setter** AT commands are of the form `AT<name>=<value>`, for example, `AT+UART=9600`. The syntax of the value is command-specific. Setter commands return no value via the `+OK` response. Setters are generally used to modify modem parameters. Since a setter must report the status of the operation immediately, they cannot be used to perform operations that require network communication.
+
+**Asynchronous** AT command are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.  
+
+The following AT commands have been implemented:
 | Command      | Status |
 |--------------|--------|
 | AT+UART      | done   |
