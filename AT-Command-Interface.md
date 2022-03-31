@@ -143,11 +143,36 @@ AT+CLASS=2
 +OK
 ```
 
+# AT+MODE
+Configure or query the LoRaWAN network activation mode to be used by the device. The value 1 switches the modem into the over the air activation (OTAA) mode. The value 0 switches the modem into the activation by provisioning (ABP) mode. The default mode is ABP.
+
+```txt
+AT+MODE?
++OK=0
+
+AT+MODE=1
++OK
+```
+
+# AT+DEVADDR
+
+Get or set the LoRaWAN device address (DevAddr) assigned to the modem. In OTAA mode, the device address is generally assigned by the network server upon Join. In ABP mode, the device address must be manually configured using this command.
+
+Upon factory reset, the modem generates a random DevAddr.
+
+The DevAddr is a 32-bit value. In the AT command interface it is encoded in a hexadecimal encoding with the most significant byte (MSB) transmitted first.
+
+```txt
+AT+DEVADDR?
++OK=00C86190
+
+AT+DEVADDR=00123456
++OK
+```
+
 The following AT commands have been implemented:
 | Command      | Status |
 |--------------|--------|
-| AT+MODE      | done   |
-| AT+DEVADDR   | done   |
 | AT+DEVEUI    | done   |
 | AT+APPEUI    | done   |
 | AT+NWKSKEY   | done   |
