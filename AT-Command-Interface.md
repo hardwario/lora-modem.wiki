@@ -247,3 +247,32 @@ Not yet implemented.
 # AT+RTYNUM
 
 # AT+NETID
+
+# AT$CHANNELS
+
+# AT$VER
+
+# AT$DBG
+
+# AT$HALT
+
+# AT$JOINEUI
+
+# AT$NWKKEY
+
+# AT$APPKEY
+
+# AT$FNWKSINTKEY
+
+# AT$SNWKSINTKEY
+
+# AT$NWKSENCKEY
+
+# AT$CHMASK
+
+# AT$RX2
+
+# AT$DR
+
+# AT$RFPOWER
+
