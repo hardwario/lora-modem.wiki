@@ -51,14 +51,62 @@ Two meta commands can be used to display a list of all AT commands implemented i
 
 The modem implements two sets of AT commands. The commands that start with the prefix `AT+` are designed to be compatible with the AT commands implemented by the Murata Modem firmware in the [Type ABZ-93](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093) line of modules. The commands that start with the prefix `AT$` are custom extension AT commands designed specifically for this firmware. The extension commands generally provide additional functionality not found in the `AT+` set.
 
+The rest of this page documents individual AT commands.
+
+# AT+UART
+Configure the baud rate of the AT interface UART port. This command can only be used to configure the baud rate of the port. Other parameters such as data bits, parity, or stop bits cannot be configured. Only the following baud rate values are supported: 4800, 9600, 19200, 38400. The configured value is permanently stored in NVM (EEPROM). _The modem will switch to the newly configured baud rate after reboot._
+
+```txt
+AT+UART?
++OK=19200,8,1,0,0
+
+AT+UART=9600
++OK
+```
+**See also**: [`AT+REBOOT`](#atreboot)
+
+# AT+VER
+Return the version string and build date of the modem's firmware. This command returns a version string compatible with the Murata Modem firmware. The version is hard-coded to 1.1.06 for compatibility reasons. The syntax of the build date component is also designed to be compatible with the Murata Modem firmware.
+```txt
+AT+VER?
++OK=1.1.06,Mar 31 2022 12:35:07
+```
+
+**See also**: [`AT$VER`](#atver-1)
+
+# AT+DEV
+Return the model of the Type ABZ module hardware. This command always returns the string "ABZ".
+```txt
+AT+DEV?
++OK=ABZ
+```
+
+# AT+REBOOT
+Restart the modem. The command returns `+OK` immediately. Upon successful reboot, the modem sends an asynchronous notification: `+EVENT=0,0`.
+```txt
+AT+REBOOT
++OK
+
++EVENT=0,0
+```
+
+# AT+FACNEW
+Re-initialize all modem parameters to factory defaults. Upon restoring all parameters, the modem automatically performs a reboot. A successful reset to factory defaults is signaled with `+EVENT=0,1`. A successful reboot is indicated with `+EVENT=0,0`.
+
+```txt
+AT+FACNEW
++OK
+
++EVENT=0,1
+
++EVENT=0,0
+```
+
+**See also**: [`AT+REBOOT`](#atreboot)
+
 The following AT commands have been implemented:
 | Command      | Status |
 |--------------|--------|
-| AT+UART      | done   |
-| AT+VER       | done   |
-| AT+DEV       | done   |
-| AT+REBOOT    | done   |
-| AT+FACNEW    | done   |
 | AT+BAND      | done   |
 | AT+CLASS     | done   |
 | AT+MODE      | done   |
