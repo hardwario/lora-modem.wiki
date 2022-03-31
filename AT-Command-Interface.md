@@ -160,7 +160,7 @@ Get or set the LoRaWAN device address (DevAddr) assigned to the modem. In OTAA m
 
 Upon factory reset, the modem generates a random DevAddr.
 
-The DevAddr is a 32-bit value. In the AT command interface it is encoded in a hexadecimal encoding with the most significant byte (MSB) transmitted first.
+The DevAddr is a 32-bit value. In the AT command interface it is encoded in a hexadecimal format with the most significant byte (MSB) transmitted first.
 
 ```txt
 AT+DEVADDR?
