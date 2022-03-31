@@ -123,10 +123,29 @@ AT+BAND=5
 +EVENT=0,0
 ```
 
+# AT+CLASS
+Configure the LoRaWAN device class. The device class determines how the LoRa receiver operates. In class A the LoRa receiver is only active during two short time windows that follow the transmission of an uplink. In class C the receiver is active at all times and can receive downlink messages at any time. Keeping the receiver permanently activated will increase the power consumption of the device considerably. Thus, class C mode is only suitable for mains-powered devices.
+
+The following table summarizes the supported classes and their IDs.
+| ID    | 0 | 1 | 2 |
+|-------|---|---|---|
+| Class | A | B | C |
+
+**Please note that this AT command can only be used to switch between classes A and C. Switching to class B is not supported.**
+
+The LoRaWAN class of the device can only be switched while the device is idle, i.e., when the device has no uplink or downlink operation in progress.
+
+```txt
+AT+CLASS?
++OK=0
+
+AT+CLASS=2
++OK
+```
+
 The following AT commands have been implemented:
 | Command      | Status |
 |--------------|--------|
-| AT+CLASS     | done   |
 | AT+MODE      | done   |
 | AT+DEVADDR   | done   |
 | AT+DEVEUI    | done   |
