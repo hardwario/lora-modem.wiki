@@ -21,6 +21,8 @@ value    = 1*OCTET                        ; OCTET can expand to anything except 
 code     = "-" number
 number   = 1*DIGIT
 ```
+An `+OK` response indicates that the command was understood and has been accepted for processing. An `+ERR` response indicates that the modem could not process the command. 
+
 The modem also generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
 ```abnf
 notification = "+" (recv / event / ack / answer)
@@ -30,13 +32,20 @@ ack          = (%s"ACK" / %s"NOACK") CRLF CRLF
 answer       = %s"ANS" "=" number [params] CRLF CRLF           ; See above for number and params
 ```
 
-The former indicates that the command was understood and has been accepted for processing. The latter indicates that the modem could not process the command. The modem implements three types of AT commands: **getters**, **setters**, and **asynchronous**.
+The modem implements three types of AT commands: **getters**, **setters**, and **asynchronous**. A single AT command can support all three types simultaneously, or just a subset of the types.
 
-**Getter** AT commands are terminated with `?`, for example, `AT+UART?`. A getter command returns a value immediately in the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific.
+**Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands returns a value immediately in the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters return a longer value on separate lines between the command and an `+OK` response which terminates the output, for example:
+```txt
+AT$CHANNELS?
+$CHANNELS: 0,902300000,0,0,3,0
+...
+$CHANNELS: 0,909100000,0,0,3,0
++OK
+``` 
 
 **Setter** AT commands are of the form `AT<name>=<value>`, for example, `AT+UART=9600`. The syntax of the value is command-specific. Setter commands return no value via the `+OK` response. Setters are generally used to modify modem parameters. Since a setter must report the status of the operation immediately, they cannot be used to perform operations that require network communication.
 
-**Asynchronous** AT command are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.  
+**Asynchronous** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.  
 
 The following AT commands have been implemented:
 | Command      | Status |
