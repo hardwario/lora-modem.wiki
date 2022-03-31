@@ -47,6 +47,10 @@ $CHANNELS: 0,909100000,0,0,3,0
 
 **Asynchronous** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.  
 
+Two meta commands can be used to display a list of all AT commands implemented in the modem: `AT$HELP` and `AT+CLAC`. The first returns a list of all implemented AT commands followed by a short description of each. The second returns AT command names only. _Note that the output of `AT$HELP` and `AT+CLAC` is not terminated with `+OK`. That's an exception; these commands are meant to be used interactively from the terminal by the user._
+
+The modem implements two sets of AT commands. The commands that start with the prefix `AT+` are designed to be compatible with the AT commands implemented by the Murata Modem firmware in the [Type ABZ-93](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093) line of modules. The commands that start with the prefix `AT$` are custom extension AT commands designed specifically for this firmware. The extension commands generally provide additional functionality not found in the `AT+` set.
+
 The following AT commands have been implemented:
 | Command      | Status |
 |--------------|--------|
