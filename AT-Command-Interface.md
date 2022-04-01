@@ -276,3 +276,5 @@ Not yet implemented.
 
 # AT$RFPOWER
 
+# AT$LOGLEVEL
+
