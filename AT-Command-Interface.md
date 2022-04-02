@@ -371,6 +371,21 @@ Not yet implemented.
 
 # AT$LOGLEVEL
 
+Configure the amount of logging information output by the firmware to the USART interface. The following table summarizes allowed values and how they are mapped to log levels:
 | Value | 0    | 1     | 2    | 3       | 4     | 5   |
 |-------|------|-------|------|---------|-------|-----|
 | Level | DUMP | DEBUG | INFO | WARNING | ERROR | OFF |
+
+Use 0 to output the maximum amount of logging information. Use 5 to disable logging altogether.
+
+The default value depends on the firmware compilation mode. When compiled in DEBUG mode, the default value is 0. When compiled in RELEASE mode, the default value is 5.
+
+_Note: This setting is not saved in NVM (EEPROM). It will revert to the default value upon reboot._
+
+```txt
+AT$LOGLEVEL?
++OK=0
+
+AT$LOGLEVEL=2
++OK
+```
