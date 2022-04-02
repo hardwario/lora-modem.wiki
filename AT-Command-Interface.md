@@ -186,6 +186,18 @@ AT+DEVEUI=3632313961398608
 
 # AT+APPEUI
 
+Query or set the LoRaWAN AppEUI. In recent LoRaWAN specifications, the parameter was renamed to JoinEUI. The AppEUI is a 64-bit globally unique identifier that identifiers the join server (or the application server). This value is meant to identify the server that shares the device's root application (AppKey) and network (NwkKey) keys. In the AT command interface the AppEUI/JoinEUI is encoded in a hexadecimal format.
+
+The default value is 0101010101010101.
+
+```txt
+AT+DEVEUI?
++OK=0101010101010101
+
+AT+DEVEUI=0202020202020202
++OK
+```
+
 # AT+NWKSKEY
 
 # AT+APPSKEY
