@@ -172,6 +172,18 @@ AT+DEVADDR=00123456
 
 # AT+DEVEUI
 
+Configure the LoRaWAN device EUI (DevEUI). The DevEUI is a 64-bit globally unique extended identifier assigned to the device by the manufacturer. Upon factory reset, the device is assigned a DevEUI derived from the unique identifier of the microcontroller. The AT command interface transmits the DevEUI encoded in a hexadecimal format.
+
+*Note: In the original Type ABZ firmware factory reset does not change the DevEUI. Our implementation restores the DevEUI to the value derived from the unique MCU identifier.*
+
+```txt
+AT+DEVEUI?
++OK=3632313961398608
+
+AT+DEVEUI=3632313961398608
++OK
+```
+
 # AT+APPEUI
 
 # AT+NWKSKEY
