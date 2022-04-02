@@ -54,6 +54,7 @@ The modem implements two sets of AT commands. The commands that start with the p
 The rest of this page documents individual AT commands.
 
 # AT+UART
+
 Configure the baud rate of the AT interface UART port. This command can only be used to configure the baud rate of the port. Other parameters such as data bits, parity, or stop bits cannot be configured. Only the following baud rate values are supported: 4800, 9600, 19200, 38400. The configured value is permanently stored in NVM (EEPROM). _The modem will switch to the newly configured baud rate after reboot._
 
 ```txt
@@ -66,6 +67,7 @@ AT+UART=9600
 **See also**: [`AT+REBOOT`](#atreboot)
 
 # AT+VER
+
 Return the version string and build date of the modem's firmware. This command returns a version string compatible with the Murata Modem firmware. The version is hard-coded to 1.1.06 for compatibility reasons. The syntax of the build date component is also designed to be compatible with the Murata Modem firmware.
 ```txt
 AT+VER?
@@ -75,6 +77,7 @@ AT+VER?
 **See also**: [`AT$VER`](#atver-1)
 
 # AT+DEV
+
 Return the model of the Type ABZ module hardware. This command always returns the string "ABZ".
 ```txt
 AT+DEV?
@@ -82,6 +85,7 @@ AT+DEV?
 ```
 
 # AT+REBOOT
+
 Restart the modem. The command returns `+OK` immediately. Upon successful reboot, the modem sends an asynchronous notification: `+EVENT=0,0`.
 ```txt
 AT+REBOOT
@@ -91,6 +95,7 @@ AT+REBOOT
 ```
 
 # AT+FACNEW
+
 Re-initialize all modem parameters to factory defaults. Upon restoring all parameters, the modem automatically performs a reboot. A successful reset to factory defaults is signaled with `+EVENT=0,1`. A successful reboot is indicated with `+EVENT=0,0`.
 
 ```txt
@@ -104,6 +109,7 @@ AT+FACNEW
 **See also**: [`AT+REBOOT`](#atreboot)
 
 # AT+BAND
+
 Configure the region to be used by the modem. When used as a getter, the command returns the id (number) of the currently activated region. The following table summarizes the regions supported by the firmware. _Note: The transceiver in the Type ABZ module only supports 868 MHz and 915 MHz frequency bands. Thus, the module will not be able to transmit in, e.g., EU433 even though you could select the region in the firmware._
 | ID    | 0     | 1     | 2     | 3     | 4     | 5     | 6     | 7     | 8     | 9     |
 |-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
@@ -124,6 +130,7 @@ AT+BAND=5
 ```
 
 # AT+CLASS
+
 Configure the LoRaWAN device class. The device class determines how the LoRa receiver operates. In class A the LoRa receiver is only active during two short time windows that follow the transmission of an uplink. In class C the receiver is active at all times and can receive downlink messages at any time. Keeping the receiver permanently activated will increase the power consumption of the device considerably. Thus, class C mode is only suitable for mains-powered devices.
 
 The following table summarizes the supported classes and their IDs.
@@ -144,6 +151,7 @@ AT+CLASS=2
 ```
 
 # AT+MODE
+
 Configure or query the LoRaWAN network activation mode to be used by the device. The value 1 switches the modem into the over the air activation (OTAA) mode. The value 0 switches the modem into the activation by provisioning (ABP) mode. The default mode is ABP.
 
 ```txt
@@ -208,7 +216,7 @@ You can generate a new random NwkSKey with OpenSSL as follows:
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
 
-This AT command is designed for LoRaWAN 1.0 activation. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures the following keys with the same value: FNwkSIntKey, SNwkSIntKey, NwkSEncKey.
+This AT command is designed for LoRaWAN 1.0 activation. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures the following keys with the same value: FNwkSIntKey, SNwkSIntKey, NwkSEncKey. If you wish to configure these keys individually, use `AT$FNWKSINTKEY`, `AT$SNWKSINTKEY`, or `AT$NWKSENCKEY` instead.
 
 When used to obtain the currently configured value, the command returns the value of FNwkSIntKey.
 
@@ -246,7 +254,9 @@ AT+APPSSKEY=0EBE7178CC09F92B6F66C641AC8E89EF
 
 Get or set the LoRaWAN root application key (AppKey). The AppKey is a 128-bit symmetric key that is used to derive an application session key (AppSKey) during LoRaWAN OTAA Join.
 
-This AT command is designed for LoRaWAN 1.0 activation. LoRaWAN 1.1 introduced an additional root key called NwkKey. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures both AppKey and NwkKey with the same value. You can generate a new random NwkSKey with OpenSSL as follows:
+This AT command is designed for LoRaWAN 1.0 activation. LoRaWAN 1.1 introduced an additional root key called NwkKey. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures both AppKey and NwkKey with the same value. If you wish to configure the two keys individually, use `AT$APPKEY` or `AT$NWKKEY` instead.
+
+You can generate a new random NwkSKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
@@ -262,7 +272,6 @@ AT+APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 ```
 
 **See also**: [`AT$APPKEY`](#atappkey-1), [`AT$NWKKEY`](#atnwkkey)
-
 
 # AT+JOIN
 
