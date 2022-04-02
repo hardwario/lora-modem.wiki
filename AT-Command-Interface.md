@@ -261,7 +261,7 @@ AT+APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 +OK
 ```
 
-**See also**: [`AT$APPKEY`](#appkey-1), [`AT$NWKKEY`](#atnwkkey)
+**See also**: [`AT$APPKEY`](#atappkey-1), [`AT$NWKKEY`](#atnwkkey)
 
 
 # AT+JOIN
