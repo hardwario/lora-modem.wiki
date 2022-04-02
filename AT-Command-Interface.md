@@ -371,3 +371,6 @@ Not yet implemented.
 
 # AT$LOGLEVEL
 
+| Value | 0    | 1     | 2    | 3       | 4     | 5   |
+|-------|------|-------|------|---------|-------|-----|
+| Level | DUMP | DEBUG | INFO | WARNING | ERROR | OFF |
