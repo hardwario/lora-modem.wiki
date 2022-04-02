@@ -203,6 +203,11 @@ AT+DEVEUI=0202020202020202
 
 Get or set the LoRaWAN network session key (NwkSKey). The network session key is a 128-bit symmetric key that secures communication between the device and the network server. In OTAA mode, the key is automatically negotiated between the device and the network server during Join. Thus, there is no need for the application to use this command. In ABP mode, a unique key must be provided by the application during provisioning. 
 
+You can generate a new random NwkSKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
 This AT command is designed for LoRaWAN 1.0 activation. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures the following keys with the same value: FNwkSIntKey, SNwkSIntKey, NwkSEncKey.
 
 When used to obtain the currently configured value, the command returns the value of FNwkSIntKey.
@@ -219,6 +224,23 @@ AT+NWKSKEY=0EBE7178CC09F92B6F66C641AC8E89EF
 **See also**: [`AT$FNWKSINTKEY`](#atfnwksintkey), [`AT$SNWKSINTKEY`](#atsnwksintkey), [`AT$NWKSENCKEY`](#atnwksenckey)
 
 # AT+APPSKEY
+
+Get or set the LoRaWAN application session key (AppSKey). The application session key is a 128-bit symmetric key that secures communication between the device and the application server. In OTAA mode, the key automatically negotiated between the device and the network during Join. Thus, there is no need for the application to use this command. In ABP mode, a unique key must be provided by the application during provisioning.
+
+You can generate a new random NwkSKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
+In the AT command interface the key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
+
+```txt
+AT+APPSSKEY?
++OK=0EBE7178CC09F92B6F66C641AC8E89EF
+
+AT+APPSSKEY=0EBE7178CC09F92B6F66C641AC8E89EF
++OK
+```
 
 # AT+APPKEY
 
