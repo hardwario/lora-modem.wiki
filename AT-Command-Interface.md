@@ -21,7 +21,29 @@ value    = 1*OCTET                        ; OCTET can expand to anything except 
 code     = "-" number
 number   = 1*DIGIT
 ```
-An `+OK` response indicates that the command was understood and has been accepted for processing. An `+ERR` response indicates that the modem could not process the command. 
+An `+OK` response indicates that the command was understood and has been accepted for processing. An `+ERR` response indicates that the modem could not process the command. The code can be any of the following values:
+| Code | Meaning                                        |
+|------|------------------------------------------------|
+| -1   | Unknown command                                |
+| -2   | Invalid number of parameters                   |
+| -3   | Invalid parameter value(s)                     |
+| -4   | Factory reset failed                           |
+| -5   | Device has not joined LoRaWAN yet              |
+| -6   | Device has already joined LoRaWAN              |
+| -7   | Resource unavailable: LoRa MAC is transmitting |
+| -8   | New firmware version must be different         |
+| -9   | Missing firmware information                   |
+| -10  | Flash read/write error                         |
+| -11  | Firmware update failed                         |
+| -12  | Payload is too long                            |
+| -13  | Only supported in ABP activation mode          |
+| -14  | Only supported in OTAA activation mode         |
+| -15  | RF band is not supported                       |
+| -16  | Power value too high                           |
+| -17  | Not supported in the current band              |
+| -18  | Cannot transmit due to duty cycling            |
+| -19  | Channel unavailable due to LBT or error        |
+| -20  | Too many link check requests                   |
 
 The modem also generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
 ```abnf
