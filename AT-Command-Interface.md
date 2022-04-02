@@ -246,14 +246,12 @@ AT+APPSSKEY=0EBE7178CC09F92B6F66C641AC8E89EF
 
 Get or set the LoRaWAN root application key (AppKey). The AppKey is a 128-bit symmetric key that is used to derive an application session key (AppSKey) during LoRaWAN OTAA Join.
 
-This AT command is designed for LoRaWAN 1.0 activation. LoRaWAN 1.1 introduced an additional root key called NwkKey. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures both AppKey and NwkKey with the same value.
-
-When used to obtain the currently configured value, the command returns the value of AppKey.
-
-You can generate a new random NwkSKey with OpenSSL as follows:
+This AT command is designed for LoRaWAN 1.0 activation. LoRaWAN 1.1 introduced an additional root key called NwkKey. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures both AppKey and NwkKey with the same value. You can generate a new random NwkSKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
+
+When used to obtain the currently configured value, the command returns the value of AppKey.
 
 ```txt
 AT+APPKEY?
