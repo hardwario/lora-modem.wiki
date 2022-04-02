@@ -197,6 +197,7 @@ AT+DEVEUI?
 AT+DEVEUI=0202020202020202
 +OK
 ```
+**See also**: [`AT$JOINEUI`](#atjoineui), [`AT+APPKEY`](#atappkey), [`AT$NWKKEY`](#atnwkkey)
 
 # AT+NWKSKEY
 
