@@ -404,8 +404,6 @@ Please note that not all values may be available in all regions.
 
 In case of US915, the value is relative to maximum ERP (30), not EIRP (32). The range is from 0 to 14. In regions with lower maximum power, higher index values are not supported. Only up to 2 dBm.
 
-The default value is RFO mode, TX power 1 (14 dBm) in the EU868 region.
-
 Upon factory reset, the device is configured for the EU868 region, with maximum EIRP set to 16 dBm, and with an RFPOWER index of 1. This configuration translates to the default transmit power of 14 dBm (25 mW).
 
 ```txt
