@@ -183,6 +183,8 @@ AT+CLASS=2
 +OK
 ```
 
+1. LoRa Developer Portal, "[What Are LoRa and LoRaWAN?](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/lora-and-lorawan/)", Accessed: April 2022
+
 # AT+MODE
 
 Configure or query the LoRaWAN network activation mode to be used by the device. The value 1 switches the modem into the over the air activation (OTAA) mode. The value 0 switches the modem into the activation by provisioning (ABP) mode. The default mode is ABP.
@@ -416,11 +418,80 @@ AT+RFPOWER=0,0
 
 # AT+NWK
 
-Enable or disable public network.
+Configure whether the device is connected to a LoRaWAN-compatible network or some other private network.
+
+Each LoRa packets begins with a preamble used to synchronize the transmitter and receiver. The preamble includes a synchronization word which indicates the network(s) the packet is intended for. One synchronization word has been standardized for LoRaWAN networks, both public such as The Things Network and private such as commercial LoRaWAN networks. Networks that are not LoRaWAN-compatible should use a different synchronization word. A different synchronization word ensures that packets destined to LoRaWAN will not unnecessarily wake up private networks operating in the same region and channels and vice versa.
+
+This AT command can be used to configure the synchronization word used by the device. A value of 1 selects the synchronization word for LoRaWAN (0x34). A value of 0 selects the synchronization word used for private networks (0x12). In most cases, if you are connecting to LoRaWAN-compatible network, you should use 1 here. This is also the default value.
+
+```txt
+AT+NWK?
++OK=1
+
+AT+NWK=0
++OK
+```
 
 # AT+ADR
 
+Enable or disable adaptive data rate (ADR).
+
+When set to 1, the device indicates support for ADR in uplinks and will adjust the data rate, transmit power, and number of retransmissions based on ADR requests from the network server. When set to 0, ADR requests to adjust these parameters from the network server are ignored.
+
+The default value is 1 (ADR enabled).
+
+```txt
+AT+ADR?
++OK=1
+
+AT+ADR=0
++OK
+```
+
+1. LoRa Developer Portal, "[Implementing Adaptive Data Rate (ADR)](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/implementing-adaptive-data-rate-adr/implementing-adaptive-data-rate/)", Accessed: April 2022
+
+1. LoRa Developer Portal, "[What is an Adaptive Data Rate?](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/understanding-adr)", Accessed: April 2022
+
+1. LoRa Developer Portal, "[LoRa Device Mobility: An Introduction to Blind ADR](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/blind-adr/)", Accessed: April 2022
+
 # AT+DR
+
+Get or set the data rate to be used by the device for uplink messages.
+
+The command accepts an integer index value within the range of 0 (inclusive) to 15 (inclusive). Each index value maps to a combination of modulation type, spread factor, and channel bandwidth. The mapping is region-specific:
+
+| Index | AS923             | AU915             | CN470 | CN779 | EU433 | EU868             | KR920             | IN865             | US915             | RU864 |
+|-------|-------------------|-------------------|-------|-------|-------|-------------------|-------------------|-------------------|-------------------|-------|
+| 0     | LoRa SF12/125 kHz | LoRa SF12/125 kHz |       |       |       | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF10/125 kHz |       |
+| 1     | LoRa SF11/125 kHz | LoRa SF11/125 kHz |       |       |       | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF9/125 kHz  |       |
+| 2     | LoRa SF10/125 kHz | LoRa SF10/125 kHz |       |       |       | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF8/125 kHz  |       |
+| 3     | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  |       |       |       | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF7/125 kHz  |       |
+| 4     | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  |       |       |       | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/500 kHz  |       |
+| 5     | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  |       |       |       | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  |                   |       |
+| 6     | LoRa SF7/250 kHz  | LoRa SF8/500 kHz  |       |       |       | LoRa SF7/250 kHz  |                   |                   |                   |       |
+| 7     | FSK 50 kbps       |                   |       |       |       | FSK 50 kbps       |                   | FSK 50 kbps       |                   |       |
+| 8     |                   | LoRa SF12/500 kHz |       |       |       |                   |                   |                   | LoRa SF12/500 kHz |       |
+| 9     |                   | LoRa SF11/500 kHz |       |       |       |                   |                   |                   | LoRa SF11/500 kHz |       |
+| 10    |                   | LoRa SF10/500 kHz |       |       |       |                   |                   |                   | LoRa SF10/500 kHz |       |
+| 11    |                   | LoRa SF9/500 kHz  |       |       |       |                   |                   |                   | LoRa SF9/500 kHz  |       |
+| 12    |                   | LoRa SF8/500 kHz  |       |       |       |                   |                   |                   | LoRa SF8/500 kHz  |       |
+| 13    |                   | LoRa SF7/500 kHz  |       |       |       |                   |                   |                   | LoRa SF7/500 kHz  |       |
+| 14    |                   |                   |       |       |       |                   |                   |                   |                   |       |
+| 15    |                   |                   |       |       |       |                   |                   |                   |                   |       |
+
+Note: When ADR is enabled, the network server may change the value configured through this AT command.
+
+The default value after factory reset is 0.
+
+```txt
+AT+DR?
++OK=2
+
+AT+DR=0
++OK
+```
+
+**See also**: [`AT+ADR`](#atadr)
 
 # AT+DELAY
 
@@ -487,14 +558,22 @@ AT+PORT=2
 
 # AT+UTX
 
+1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
+
 # AT+CTX
+
+1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
 # ~~AT+MCAST~~
 Not yet implemented.
 
 # AT+PUTX
 
+1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
+
 # AT+PCTX
+
+1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
 # AT+FRMCNT
 
