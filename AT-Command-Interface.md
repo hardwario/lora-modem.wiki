@@ -74,11 +74,11 @@ $CHANNELS: 0,902300000,0,0,3,0
 ...
 $CHANNELS: 0,909100000,0,0,3,0
 +OK
-``` 
+```
 
 **Setter** AT commands are of the form `AT<name>=<value>`, for example, `AT+UART=9600`. The syntax of the value is command-specific. Setter commands return no value via the `+OK` response. Setters are generally used to modify modem parameters. Since a setter must report the status of the operation immediately, they cannot be used to perform operations that require network communication.
 
-**Asynchronous** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.  
+**Asynchronous** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.
 
 Two meta commands can be used to display a list of all AT commands implemented in the modem: `AT$HELP` and `AT+CLAC`. The first returns a list of all implemented AT commands followed by a short description of each. The second returns AT command names only. _Note that the output of `AT$HELP` and `AT+CLAC` is not terminated with `+OK`. That's an exception; these commands are meant to be used interactively from the terminal by the user._
 
@@ -144,9 +144,9 @@ AT+FACNEW
 # AT+BAND
 
 Configure the region to be used by the modem. When used as a getter, the command returns the id (number) of the currently activated region. The following table summarizes the regions supported by the firmware. _Note: The transceiver in the Type ABZ module only supports 868 MHz and 915 MHz frequency bands. Thus, the module will not be able to transmit in, e.g., EU433 even though you could select the region in the firmware._
-| ID    | 0     | 1     | 2     | 3     | 4     | 5     | 6     | 7     | 8     | 9     |
-|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
-| Region| AS923 | AU915 | CN470 | CN779 | EU433 | EU868 | KR920 | IN865 | US915 | RU864 |
+| ID     | 0     | 1     | 2     | 3     | 4     | 5     | 6     | 7     | 8     | 9     |
+|--------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| Region | AS923 | AU915 | CN470 | CN779 | EU433 | EU868 | KR920 | IN865 | US915 | RU864 |
 
 When you select the same region as the currently active region, the modem will only respond with `+OK`. When you select a different region, the modem will perform a partial factory reset indicated by `+EVENT=0,1`, followed by a reboot indicated by `+EVENT=0,0`. A partial factory reset configures factory defaults for all LoRaWAN-related parameters, but leaves system parameters such as the UART port baud rate unmodified.
 
@@ -197,11 +197,21 @@ AT+MODE=1
 
 # AT+DEVADDR
 
-Get or set the LoRaWAN device address (DevAddr) assigned to the modem. In OTAA mode, the device address is generally assigned by the network server upon Join. In ABP mode, the device address must be manually configured using this command.
+Get or set the LoRaWAN device address (DevAddr) assigned to the modem. In OTAA mode, the device address is assigned by the network server upon Join. In ABP mode, the device address must be manually configured using this command.
 
-Upon factory reset, the modem generates a random DevAddr.
+The DevAddr is a 32-bit number that consists of two parts: an address prefix and a network address. The address prefix is unique to each LoRaWAN network and is [centrally allocated](https://www.thethingsnetwork.org/docs/lorawan/prefix-assignments/) by the LoRa Alliance. If you need to manually configure the DevAddr, select an address within the range assigned to your network. If your network does not have an address prefix, or if you don't know it, you can select a DevAddr from the two ranges allocated for experimental or private nodes:
+1. 00000000/7 : 00000000 - 01ffffff
+1. 02000000/7 : 02000000 - 03ffffff
 
-The DevAddr is a 32-bit value. In the AT command interface it is encoded in a hexadecimal format with the most significant byte (MSB) transmitted first.
+You can use the following Python snippet to generate a random DevAddr that falls into the second range from above:
+```Python
+import random
+print(format(random.randint(0x02000000, 0x03ffffff), '08X'))
+```
+
+In the AT command interface, the DevAddr is encoded in a hexadecimal format with the most significant byte (MSB) transmitted first. Thus, the address prefix is encoded first.
+
+Upon factory reset, and whenever the DevAddr consists of all zeroes, the modem generates a random DevAddr in the second range from above during start.
 
 ```txt
 AT+DEVADDR?
@@ -242,7 +252,7 @@ AT+DEVEUI=0202020202020202
 
 # AT+NWKSKEY
 
-Get or set the LoRaWAN network session key (NwkSKey). The network session key is a 128-bit symmetric key that secures communication between the device and the network server. In OTAA mode, the key is automatically negotiated between the device and the network server during Join. Thus, there is no need for the application to use this command. In ABP mode, a unique key must be provided by the application during provisioning. 
+Get or set the LoRaWAN network session key (NwkSKey). The network session key is a 128-bit symmetric key that secures communication between the device and the network server. In OTAA mode, the key is automatically negotiated between the device and the network server during Join. Thus, there is no need for the application to use this command. In ABP mode, a unique key must be provided by the application during provisioning.
 
 You can generate a new random NwkSKey with OpenSSL as follows:
 ```sh
@@ -308,17 +318,107 @@ AT+APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 # AT+JOIN
 
+Join a LoRaWAN network in OTAA mode. If the modem is in OTAA mode (AT+MODE=1), this command sends a Join LoRaWAN request to the network (Join Server). The Join request will be sent with data rate 0. If the modem is in ABP mode (AT+MODE=0), this command does nothing.
+
+This is an asynchronous command. The modem responds with `+OK` or `+ERR` immediatelly. An ok response indicates that the Join request was succesfully enqueued and could be sent. An error response indicates that the modem could not send a Join request at this time, e.g., due to duty cycling restrictions or some other operation in progress.
+
+Upon receiving a Join accept from the Join Server, the modem sends `+EVENT=1,1`. If the Join Server does not respond in time, the modem sends `+EVENT=1,0` to the application to indicate that the Join request timed out.
+
+_Note 1: Join requests are not retransmitted. The modem will send only one Join request for each `AT+JOIN` regardless of the values configured through `AT+REP` or `AT+RTYNUM`. This behavior differs slightly from the original Type ABZ firmware which does seem to retransmit Join requests implicitly._
+
+_Note 2: Join requests are subject to additional duty cycling restrictions even in regions that otherwise do not use duty cycling. See the documentation for `AT+JOINDC` for more details._
+
+```txt
+AT+JOIN
++OK
+
++EVENT=1,1
+```
+
+**See also**: [`AT+MODE`](#atmode), [`AT+JOINDC`](#atjoindc)
+
 # ~~AT+JOINDC~~
 Not yet implemented.
 
 # AT+LNCHECK
+
+Perform a link check between the modem and the network. This command sends a LoRaWAN LinkCheckReq MAC command to the network server. The command can be sent either immediately or together with the next regular uplink transmission. By default, when `AT+LNCHECK` is invoked without parameters or as `AT+LNCHECK=0`, the modem sends the LinkCheckReq MAC command immediately in a dedicated unconfirmed uplink to port 0 with no payload. If you wish to send the request as part of the next regular uplink instead, invoke the command as `AT+LNCHECK=1`.
+
+Upon receiving the request, the network server sends a LinkCheckAns back which includes the link margin and the number of gateways that received the request. Upon receiving the answer, the modem notififies the application with `+EVENT=2,1` folllowed by `+ANS=<margin>,<gw-count>`. If no response is received, the modem only sends `+EVENT=2,0` to indicate that the request timed out.
+
+The margin value represent the strength of the device's signal relative to the demodulation floor at the gateway. The value is dB. A value of 0 indicates that the gateway can barely receive uplinks from the device. A value of 12 indicates that the uplink was received 12 dB above the demodulation floor. The range of the margin value is 0 to 254.
+
+The gw-count value represents the number of gateways that successfully received the uplink carrying the LinkCheckReq MAC command. If multiple gateways received the uplink, this margin value discussed in the previous paragraph represents the margin of the gateway selected by the network server for downlinks to the device, usually the gateway with the best margin.
+
+_Note: Link check requests are not retransmitted. The modem will send only one link check request for each `AT+LNCHECK`._
+
+```txt
+AT+LNCHECK
++OK
+
++EVENT=2,1
+
++ANS=2,26,2
+```
 
 # ~~AT+RFPARAM~~
 Not yet implemented.
 
 # AT+RFPOWER
 
+Get or set the radio transmitter output power relative to the maximum EIRP configured through `AT+MAXEIRP`.
+
+The Type ABZ module contains a [SX1276](https://www.semtech.com/products/wireless-rf/lora-core/sx1276) transceiver chip from Semtech. The transmitter in the chip supports three modes of operation controlled by two SX1276 registers: RegPaConfig and RegPaDac. The former controls whether the transmitter operates in RFO or PABOOST mode. The latter can additionally activate a high-power 20 dBm duty cycled mode. The following table summarizes the minimum and maximum transmit powers achievable in each mode.
+
+| Mode                 | RegPaConfig | RegPaDac  | Minimum TX power | Maximum TX power |
+|----------------------|------------ |-----------|------------------|------------------|
+| RFO (low power)      | RFO         | -         | -4 dBm (0.4 mW)  | 15 dBm (31.6 mW) |
+| PABOOST continuous   | PABOOST     | 20DBM_ON  | 2 dBm (1.6 mW)   | 17 dBm (50 mW)   |
+| PABOOST 1% dutycycle | PABOOST     | 20DBM_OFF | 5 dBm (3.2 mW)   | 20 dBm (100 mW)  |
+
+The modem firmware selects the appropriate mode automatically based on the output power requested by the LoRaMac stack or by the application. For transmit powers between -4 dBm and 14 dBm, the firmware uses the RFO mode. For transmit powers higher than 14 dBm the modem activates the PABOOST mode. For transmit powers higher than 17 dBm, the modem additionally activates the high-power 20 dBm mode. Note that the high-power 20 dBm mode requires 1% duty cycle and VSWR at the antenna port better than 3:1.
+
+The syntax of the value expected and returned by `AT+RFPOWER` is `<mode>,<index>`. The first parameter controls the transmitter mode (0 for RFO, 1 for PABOOST). Since the open firmware selects the transmitter mode automatically, this value is unused, but the syntax has been retained for compatibility with the original firmware. When queried, the modem always returns a mode of 0.
+
+The index value controls the maximum transmit power relative to the maximum EIRP configured for the device. The following table summarizes how the index maps to the output value:
+
+| Index | Output Power |
+|-------|--------------|
+| 0     | MaxEIRP      |
+| 1     | MaxEIRP-2    |
+| 2     | MaxEIRP-4    |
+| 3     | MaxEIRP-6    |
+| 4     | MaxEIRP-8    |
+| 5     | MaxEIRP-10   |
+| 6     | MaxEIRP-12   |
+| 7     | MaxEIRP-14   |
+| 8     | MaxEIRP-16   |
+| 9     | MaxEIRP-18   |
+| 10    | MaxEIRP-20   |
+| 11    | MaxEIRP-22   |
+| 12    | MaxEIRP-24   |
+| 13    | MaxEIRP-26   |
+| 14    | MaxEIRP-28   |
+
+Please note that not all values may be available in all regions.
+
+In case of US915, the value is relative to maximum ERP (30), not EIRP (32). The range is from 0 to 14. In regions with lower maximum power, higher index values are not supported. Only up to 2 dBm.
+
+The default value is RFO mode, TX power 1 (14 dBm) in the EU868 region.
+
+Upon factory reset, the device is configured for the EU868 region, with maximum EIRP set to 16 dBm, and with an RFPOWER index of 1. This configuration translates to the default transmit power of 14 dBm (25 mW).
+
+```txt
+AT+RFPOWER?
++OK=0,1
+
+AT+RFPOWER=0,0
++OK
+```
+
 # AT+NWK
+
+Enable or disable public network.
 
 # AT+ADR
 
@@ -327,14 +427,59 @@ Not yet implemented.
 # AT+DELAY
 
 # ~~AT+ADRACK~~
+Not yet implemented.
 
 # AT+RX2
 
 # AT+DUTYCYCLE
 
+Temporarily disable duty cycling in regions that enforce duty cycling.
+
+If your device operates in a region that enforces duty cycling, this command can be used to temporarily (until reboot) disable duty cycling with `AT+DUTYCYCLE=0`. Please note that the command cannot be used to enable duty cycling in regions that do not enforce it. Using `AT+DUTYCYCLE=1` in such regions will do nothing.
+
+This setting is not saved in NVM (EEPROM). Thus, the value will revert to the default value after reboot.
+
+The default value depends on the currently active region. It is 1 in regions that enforce duty cycling and 0 in regions that do not use duty cycling.
+
+```txt
+AT+DUTYCYCLE?
++OK=0
+
+AT+DUTYCYCLE=1
++OK
+```
+
 # AT+SLEEP
 
+Configure whether the microcontroller in the modem should enter a low-power sleep mode when idle. When this parameter is set to 1 (the default), the MCU will go to sleep. When set to 0, the MCU will never sleep.
+
+This setting only affects the MCU. It does not prevent the SX1276 transceiver from being put to sleep.
+
+_Warning: Disabling sleep will have a negative impact on the battery life of the device. This setting is intended for development and debugging purposes only. During normal operation it should always be on._
+
+```txt
+AT+SLEEP?
++OK=1
+
+AT+SLEEP=0
++OK
+```
+
 # AT+PORT
+
+Configure the default port number used by `AT+UTX` and `AT+CTX`. These two commands send an uplink to the default port number configured through this command. The former sends an unconfirmed uplink, the latter sends a confirmed uplink.
+
+The value must be in <1, 222>. The default port number is 2.
+
+```txt
+AT+PORT?
++OK=2
+
+AT+PORT=2
++OK
+```
+
+**See also**: [`AT+UTX`](#atutx), [`AT+CTX`](#atctx)
 
 # AT+REP
 
@@ -347,6 +492,7 @@ Not yet implemented.
 # AT+CTX
 
 # ~~AT+MCAST~~
+Not yet implemented.
 
 # AT+PUTX
 
@@ -363,10 +509,13 @@ Not yet implemented.
 # AT+MAXEIRP
 
 # ~~AT+RSSITH~~
+Not yet implemented.
 
 # ~~AT+CST~~
+Not yet implemented.
 
 # ~~AT+BACKOFF~~
+Not yet implemented.
 
 # AT+CHMASK
 
