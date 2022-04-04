@@ -458,26 +458,26 @@ AT+ADR=0
 
 Get or set the data rate to be used by the device for uplink messages.
 
-The command accepts an integer index value within the range of 0 (inclusive) to 15 (inclusive). Each index value maps to a combination of modulation type, spread factor, and channel bandwidth. The mapping is region-specific:
+The command accepts an integer index value within the range of 0 (inclusive) to 15 (inclusive). Each index value maps to a combination of modulation type, spread factor, and channel bandwidth. The mappings are defined in LoRaWAN regional parameters [RP002-1.0.1](https://lora-alliance.org/wp-content/uploads/2020/11/rp_2-1.0.1.pdf):
 
-| Index | AS923             | AU915             | CN470 | CN779 | EU433 | EU868             | KR920             | IN865             | US915             | RU864 |
-|-------|-------------------|-------------------|-------|-------|-------|-------------------|-------------------|-------------------|-------------------|-------|
-| 0     | LoRa SF12/125 kHz | LoRa SF12/125 kHz |       |       |       | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF10/125 kHz |       |
-| 1     | LoRa SF11/125 kHz | LoRa SF11/125 kHz |       |       |       | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF9/125 kHz  |       |
-| 2     | LoRa SF10/125 kHz | LoRa SF10/125 kHz |       |       |       | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF8/125 kHz  |       |
-| 3     | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  |       |       |       | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF7/125 kHz  |       |
-| 4     | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  |       |       |       | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/500 kHz  |       |
-| 5     | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  |       |       |       | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  |                   |       |
-| 6     | LoRa SF7/250 kHz  | LoRa SF8/500 kHz  |       |       |       | LoRa SF7/250 kHz  |                   |                   |                   |       |
-| 7     | FSK 50 kbps       |                   |       |       |       | FSK 50 kbps       |                   | FSK 50 kbps       |                   |       |
-| 8     |                   | LoRa SF12/500 kHz |       |       |       |                   |                   |                   | LoRa SF12/500 kHz |       |
-| 9     |                   | LoRa SF11/500 kHz |       |       |       |                   |                   |                   | LoRa SF11/500 kHz |       |
-| 10    |                   | LoRa SF10/500 kHz |       |       |       |                   |                   |                   | LoRa SF10/500 kHz |       |
-| 11    |                   | LoRa SF9/500 kHz  |       |       |       |                   |                   |                   | LoRa SF9/500 kHz  |       |
-| 12    |                   | LoRa SF8/500 kHz  |       |       |       |                   |                   |                   | LoRa SF8/500 kHz  |       |
-| 13    |                   | LoRa SF7/500 kHz  |       |       |       |                   |                   |                   | LoRa SF7/500 kHz  |       |
-| 14    |                   |                   |       |       |       |                   |                   |                   |                   |       |
-| 15    |                   |                   |       |       |       |                   |                   |                   |                   |       |
+| Index | AS923             | AU915             | CN470             | CN779             | EU433             | EU868             | KR920             | IN865             | US915             | RU864             |
+|-------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|
+| 0     | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF12/125 kHz | LoRa SF10/125 kHz | LoRa SF12/125 kHz |
+| 1     | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF11/125 kHz | LoRa SF9/125 kHz  | LoRa SF11/125 kHz |
+| 2     | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF10/125 kHz | LoRa SF8/125 kHz  | LoRa SF10/125 kHz |
+| 3     | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF9/125 kHz  | LoRa SF7/125 kHz  | LoRa SF9/125 kHz  |
+| 4     | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/125 kHz  | LoRa SF8/500 kHz  | LoRa SF8/125 kHz  |
+| 5     | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  | LoRa SF7/125 kHz  |                   | LoRa SF7/125 kHz  |
+| 6     | LoRa SF7/250 kHz  | LoRa SF8/500 kHz  | LoRa SF7/500 kHz  | LoRa SF7/250 kHz  | LoRa SF7/250 kHz  | LoRa SF7/250 kHz  |                   |                   |                   | LoRa SF7/250 kHz  |
+| 7     | FSK 50 kbps       |                   | FSK 50 kbps       | FSK 50 kbps       | FSK 50 kbps       | FSK 50 kbps       |                   | FSK 50 kbps       |                   | FSK 50 kbps       |
+| 8     |                   | LoRa SF12/500 kHz |                   |                   |                   |                   |                   |                   | LoRa SF12/500 kHz |                   |
+| 9     |                   | LoRa SF11/500 kHz |                   |                   |                   |                   |                   |                   | LoRa SF11/500 kHz |                   |
+| 10    |                   | LoRa SF10/500 kHz |                   |                   |                   |                   |                   |                   | LoRa SF10/500 kHz |                   |
+| 11    |                   | LoRa SF9/500 kHz  |                   |                   |                   |                   |                   |                   | LoRa SF9/500 kHz  |                   |
+| 12    |                   | LoRa SF8/500 kHz  |                   |                   |                   |                   |                   |                   | LoRa SF8/500 kHz  |                   |
+| 13    |                   | LoRa SF7/500 kHz  |                   |                   |                   |                   |                   |                   | LoRa SF7/500 kHz  |                   |
+| 14    |                   |                   |                   |                   |                   |                   |                   |                   |                   |                   |
+| 15    |                   |                   |                   |                   |                   |                   |                   |                   |                   |                   |
 
 Note: When ADR is enabled, the network server may change the value configured through this AT command.
 
