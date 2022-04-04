@@ -495,10 +495,48 @@ AT+DR=0
 
 # AT+DELAY
 
+Get or set the time offsets of various receive windows.
+
+This AT command can be used to query or set the time offset of the receive window 1 (RX1), receive window 2 (RX2), JoinAccept window 1 (JoinAccept RX1), and JoinAccept window 2 (JoinAccept RX2). The times are encoded into a comma-delimited value as follows: `<RX1>,<RX2>,<JoinAccept RX1>,<JoinAccept RX2>`. All times represent the number of milliseconds since the end of the preceeding uplink transmission.
+
+The network server can change these values remotely using the `RXTimingSetupReq` MAC command.
+
+_Note 1: If you change any of the values manually, make sure to communicate the new values to the network server out of band, otherwise your device may not be able to communicate with the network._
+
+_Note 2: The RX2 value must be greater than RX1. The JoinAccept RX2 value must be greater than JoinAccept RX1._
+
+The default value upon factory reset is 5000,6000,1000,2000.
+
+```txt
+AT+DELAY?
++OK=5000,6000,5000,6000
+
+AT+DELAY=5000,6000,5000,6000
++OK
+```
+
+**See also**: [`AT+JOIN`](#atjoin)
+
 # ~~AT+ADRACK~~
 Not yet implemented.
 
 # AT+RX2
+
+Get or set the channel frequency and data rate of receive window 2 (RX2). This command expects two comma-delimited values: `<frequency>,<datarate_index>`. The frequency value is in Hz. The datarate_index value is one of the values from the table in section [`AT+DR`](#atdr), depending on the currently active region.
+
+The network server can update these values remotely through the `RXParamSetupReq` MAC command.
+
+The default value upon factory reset is 869525000,0 (the default region is EU868).
+
+```txt
+AT+RX2?
++OK=923300000,8
+
+AT+RX2=923300000,8
++OK
+```
+
+**See also**: [`AT+DR`](#atdr)
 
 # AT+DUTYCYCLE
 
