@@ -827,9 +827,15 @@ AT+RTYNUM=4
 
 # AT+NETID
 
-Get or set the ID of the currently active LoRaWAN network (NetID). The NetID is 24-bit integer obtained from the network server during OTAA Join. In the AT command interface the value is encoded in a hexadecimal form.
+Get or set the LoRaWAN network ID (NetID).
+
+The NetID is a 24-bit integer. In the AT command interface the value is encoded as a 32-bit integer in a hexadecimal format with the most significant byte (MSB) transmitted first.
 
 The default value is 00000000.
+
+This parameter is primarily used in LoRaWAN roaming. When a device wishes to Join its home network while it is roaming, i.e., the Join uplink will be picked up by a forwarding network, the device needs to specify the NetID in the Join request in order for the forwarding network to forward the message to the network server in the device's home network.
+
+Upon OTAA Join, the ID of the device's home network is encoded in DevAddr which is assigned to the device by its home network. Thus, the forwarding network knows where to forward the uplink based on the device's DevAddr and NetID is no longer used.
 
 ```txt
 AT+NETID?
