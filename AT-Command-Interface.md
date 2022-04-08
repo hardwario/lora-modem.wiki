@@ -189,7 +189,7 @@ AT+CLASS=2
 +OK
 ```
 
-1. LoRa Developer Portal, "[What Are LoRa and LoRaWAN?](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/lora-and-lorawan/)", Accessed: April 2022
+[1] LoRa Developer Portal, "[What Are LoRa and LoRaWAN?](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/lora-and-lorawan/)", Accessed: April 2022
 
 # AT+MODE
 
@@ -454,11 +454,11 @@ AT+ADR=0
 +OK
 ```
 
-1. LoRa Developer Portal, "[Implementing Adaptive Data Rate (ADR)](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/implementing-adaptive-data-rate-adr/implementing-adaptive-data-rate/)", Accessed: April 2022
+[1] LoRa Developer Portal, "[Implementing Adaptive Data Rate (ADR)](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/implementing-adaptive-data-rate-adr/implementing-adaptive-data-rate/)", Accessed: April 2022
 
-1. LoRa Developer Portal, "[What is an Adaptive Data Rate?](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/understanding-adr)", Accessed: April 2022
+[1] LoRa Developer Portal, "[What is an Adaptive Data Rate?](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/understanding-adr)", Accessed: April 2022
 
-1. LoRa Developer Portal, "[LoRa Device Mobility: An Introduction to Blind ADR](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/blind-adr/)", Accessed: April 2022
+[1] LoRa Developer Portal, "[LoRa Device Mobility: An Introduction to Blind ADR](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/blind-adr/)", Accessed: April 2022
 
 # AT+DR
 
@@ -656,22 +656,122 @@ AT+TO=10000
 
 # AT+UTX
 
-1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
+Send unconfirmed uplink message to the LoRaWAN network.
+
+The syntax of the command is: `AT+UTX <bytes> CR <data>`, where `<bytes>` is the number of bytes in the payload (<0, 242>), CR is carriage return (ASCII 13), and `<data>` is the payload. That is, the commands takes one argument which is the size of the payload in bytes. The payload follows immediately after the carriage return character that terminates the AT command.
+
+The uplink will be transmitted up to `AT+REP` times. The modem notifies the application of each retransmission by `+EVENT=2,2`. Any downlink message received by the modem from the network stops the retransmissions. Note that no `+ACK` or `+NOACK` will be generated even if an acknowledgement is received from the network. The value of `AT+REP` overrides retransmission count configured by the network server through ADR.
+
+The uplink will be sent to the port number configured through the AT command `AT+PORT`. The default port number is 2. If you wish to send the uplink to a different port number, use the command `AT+PUTX` instead.
+
+The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
+
+If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+
+The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
+
+```txt
+AT+UTX 5\rhello
++OK
+
++EVENT=2,2
+
++EVENT=2,2
+
++EVENT=2,2
+```
+
+**See also**: [`AT+PORT`](#atport), [`AT+TO`](#atto), [`AT+PUTX`](#atputx), [`AT+REP`](#atrep), [`AT+DFORMAT`](#atdformat)
+
+[1] LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
 # AT+CTX
 
-1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
+Send confirmed uplink message to the LoRaWAN network.
+
+The syntax of the command is: `AT+CTX <bytes> CR <data>`, where `<bytes>` is the number of bytes in the payload (<0, 242>), CR is carriage return (ASCII 13), and `<data>` is the payload. That is, the commands takes one argument which is the size of the payload in bytes. The payload follows immediately after the carriage return character that terminates the AT command.
+
+The uplink will be transmitted up to `AT+RTYNUM` times. The modem notifies the application of each retransmission by `+EVENT=2,2`. Any downlink message received by the modem from the network stops the retransmissions and the modem sends `+ACK` to the application. If no acknowledgement is received after `AT+RTYNUM` transmissions, the modem generates `+NOACK`. The value of `AT+RTYNUM` overrides retransmission count configured by the network server through ADR.
+
+The uplink will be sent to the port number configured through the AT command `AT+PORT`. The default port number is 2. If you wish to send the uplink to a different port number, use the command `AT+PCTX` instead.
+
+The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
+
+If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+
+The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
+
+```txt
+AT+CTX 5\rhello
++OK
+
++EVENT=2,2
+
++ACK
+```
+
+**See also**: [`AT+PORT`](#atport), [`AT+TO`](#atto), [`AT+PCTX`](#atpctx), [`AT+RTYNUM`](#atrtynum), [`AT+DFORMAT`](#atdformat)
+
+[1] LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
 # ~~AT+MCAST~~
 Not yet implemented.
 
 # AT+PUTX
 
-1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
+Send unconfirmed uplink message to the LoRaWAN network.
+
+The syntax of the command is: `AT+PUTX <port>,<bytes> CR <data>`, where `<port>` is the destination port number (<1, 223>), `<bytes>` is the number of bytes in the payload (<0, 242>), CR is carriage return (ASCII 13), and `<data>` is the payload. That is, the commands takes one argument which is the size of the payload in bytes. The payload follows immediately after the carriage return character that terminates the AT command.
+
+The uplink will be transmitted up to `AT+REP` times. The modem notifies the application of each retransmission by `+EVENT=2,2`. Any downlink message received by the modem from the network stops the retransmissions. Note that no `+ACK` or `+NOACK` will be generated even if an acknowledgement is received from the network. The value of `AT+REP` overrides retransmission count configured by the network server through ADR.
+
+The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
+
+If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+
+The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
+
+```txt
+AT+PUTX 1,5\rhello
++OK
+
++EVENT=2,2
+
++EVENT=2,2
+
++EVENT=2,2
+```
+
+**See also**: [`AT+TO`](#atto), [`AT+UTX`](#atutx), [`AT+REP`](#atrep), [`AT+DFORMAT`](#atdformat)
+
+[1] LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
 # AT+PCTX
 
-1. LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
+Send confirmed uplink message to the LoRaWAN network.
+
+The syntax of the command is: `AT+CTX <port>,<bytes> CR <data>`, where `<port>` is the destination port number (<1, 223>) `<bytes>` is the number of bytes in the payload (<0, 242>), CR is carriage return (ASCII 13), and `<data>` is the payload. That is, the commands takes one argument which is the size of the payload in bytes. The payload follows immediately after the carriage return character that terminates the AT command.
+
+The uplink will be transmitted up to `AT+RTYNUM` times. The modem notifies the application of each retransmission by `+EVENT=2,2`. Any downlink message received by the modem from the network stops the retransmissions and the modem sends `+ACK` to the application. If no acknowledgement is received after `AT+RTYNUM` transmissions, the modem generates `+NOACK`. The value of `AT+RTYNUM` overrides retransmission count configured by the network server through ADR.
+
+The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
+
+If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+
+The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
+
+```txt
+AT+PCTX 1,5\rhello
++OK
+
++EVENT=2,2
+
++ACK
+```
+
+**See also**: [`AT+TO`](#atto), [`AT+CTX`](#atctx), [`AT+RTYNUM`](#atrtynum), [`AT+DFORMAT`](#atdformat)
+
+[1] LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
 # AT+FRMCNT
 
