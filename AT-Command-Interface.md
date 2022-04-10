@@ -790,6 +790,17 @@ AT+FRMCNT?
 
 # AT+RFQ
 
+Return the received signal strength indicator (RSSI) and signal to noise ratio (SNR) of the most recently received packet.
+
+This command returns two integer values delimited by a comma: `<rssi>,<snr>`. The `<rssi>` value is a measure of the power of the incoming RF signal expressed in the unit dBm, measured at the input of the LoRa receiver. The greater the value, the stronger the signal from the gateway. The `<snr>` value represents the ratio of the signal power to the channel noise power expressed in the unit dB. Note that since LoRa can receive packets below the noise floor, the SNR value can be negative.
+
+The returned values correspond to the most recently received packet. This can be any packet: application downlink, JoinAccept, ADR request, device status request, or confirmed uplink acknowledgement.
+
+```txt
+AT+RFQ?
++OK=-27,8
+```
+
 # AT+DWELL
 
 # AT+MAXEIRP
