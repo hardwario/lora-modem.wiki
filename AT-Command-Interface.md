@@ -546,19 +546,17 @@ AT+RX2=923300000,8
 
 # AT+DUTYCYCLE
 
-Temporarily disable duty cycling in regions that enforce duty cycling.
+Enable or disable duty cycling in regions that enforce duty cycling.
 
-If your device operates in a region that enforces duty cycling, this command can be used to temporarily (until reboot) disable duty cycling with `AT+DUTYCYCLE=0`. Please note that the command cannot be used to enable duty cycling in regions that do not enforce it. Using `AT+DUTYCYCLE=1` in such regions will do nothing.
-
-This setting is not saved in NVM (EEPROM). Thus, the value will revert to the default value after reboot.
+If your device operates in a region that enforces duty cycling, this command can be used to disable duty cycling with `AT+DUTYCYCLE=0` and re-enable it with `AT+DUTYCYCLE=1`. Please note that the command cannot be used to enable duty cycling in regions that do not enforce it. Using `AT+DUTYCYCLE=1` in such regions will do nothing.
 
 The default value depends on the currently active region. It is 1 in regions that enforce duty cycling and 0 in regions that do not use duty cycling.
 
 ```txt
 AT+DUTYCYCLE?
-+OK=0
++OK=1
 
-AT+DUTYCYCLE=1
+AT+DUTYCYCLE=0
 +OK
 ```
 
