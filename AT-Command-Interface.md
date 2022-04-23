@@ -374,7 +374,7 @@ Not yet implemented.
 
 # AT+RFPOWER
 
-Get or set the radio transmitter output power relative to the maximum EIRP configured through `AT+MAXEIRP`.
+Get or set the RF output power used to transmit LoRa uplink messages.
 
 The Type ABZ module contains a [SX1276](https://www.semtech.com/products/wireless-rf/lora-core/sx1276) transceiver chip from Semtech. The transmitter in the chip supports three modes of operation controlled by two SX1276 registers: RegPaConfig and RegPaDac. The former controls whether the transmitter operates in RFO or PABOOST mode. The latter can additionally activate a high-power 20 dBm duty cycled mode. The following table summarizes the minimum and maximum transmit powers achievable in each mode.
 
@@ -388,29 +388,31 @@ The modem firmware selects the appropriate mode automatically based on the outpu
 
 The syntax of the value expected and returned by `AT+RFPOWER` is `<mode>,<index>`. The first parameter controls the transmitter mode (0 for RFO, 1 for PABOOST). Since the open firmware selects the transmitter mode automatically, this value is unused, but the syntax has been retained for compatibility with the original firmware. When queried, the modem always returns a mode of 0.
 
-The index value controls the maximum transmit power relative to the maximum EIRP configured for the device. The following table summarizes how the index maps to the output value:
+The meaning of the index value is region specific.
 
-| Index | Output Power |
-|-------|--------------|
-| 0     | MaxEIRP      |
-| 1     | MaxEIRP-2    |
-| 2     | MaxEIRP-4    |
-| 3     | MaxEIRP-6    |
-| 4     | MaxEIRP-8    |
-| 5     | MaxEIRP-10   |
-| 6     | MaxEIRP-12   |
-| 7     | MaxEIRP-14   |
-| 8     | MaxEIRP-16   |
-| 9     | MaxEIRP-18   |
-| 10    | MaxEIRP-20   |
-| 11    | MaxEIRP-22   |
-| 12    | MaxEIRP-24   |
-| 13    | MaxEIRP-26   |
-| 14    | MaxEIRP-28   |
+In the US915 region, the index value selects the maximum RF output power relative to the fixed maximum of 30 dBm. Please note that in the US915 region the maximum allowed RF output power also depends on the number of active channels (channel mask) and the selected data rate. Thus, the actual RF output power may actually be lower than the values listed in the following table. With SF8/500kHz the RF output power is limisted to 25 dBm. With less than 50 channels active, the output power is further capped to 21 dBm.
 
-Please note that not all values may be available in all regions.
+In all other regions, the index values selects an RF output power relative to the MaxEIRP value configured through the AT command `AT+MAXEIRP`. Please note that not all values may be available in all regions.
 
-In case of US915, the value is relative to maximum ERP (30), not EIRP (32). The range is from 0 to 14. In regions with lower maximum power, higher index values are not supported. Only up to 2 dBm.
+| Index | Maximum output power in US915 \[dBm\] | Output power in other regions |
+|-------|---------------------------------------|--------------------------------|
+| 0     | 30                                    | MaxEIRP                        |
+| 1     | 28                                    | MaxEIRP-2                      |
+| 2     | 26                                    | MaxEIRP-4                      |
+| 3     | 24                                    | MaxEIRP-6                      |
+| 4     | 22                                    | MaxEIRP-8                      |
+| 5     | 20                                    | MaxEIRP-10                     |
+| 6     | 18                                    | MaxEIRP-12                     |
+| 7     | 16                                    | MaxEIRP-14                     |
+| 8     | 14                                    | MaxEIRP-16                     |
+| 9     | 12                                    | MaxEIRP-18                     |
+| 10    | 10                                    | MaxEIRP-20                     |
+| 11    | 8                                     | MaxEIRP-22                     |
+| 12    | 6                                     | MaxEIRP-24                     |
+| 13    | 4                                     | MaxEIRP-26                     |
+| 14    | 2                                     | MaxEIRP-28                     |
+
+The range is from 0 to 14. In regions with a lower maximum power, higher index values are not supported. Only up to 2 dBm.
 
 Upon factory reset, the device is configured for the EU868 region, with maximum EIRP set to 16 dBm, and with an RFPOWER index of 1. This configuration translates to the default transmit power of 14 dBm (25 mW).
 
@@ -421,6 +423,8 @@ AT+RFPOWER?
 AT+RFPOWER=0,0
 +OK
 ```
+
+**See also**: [`AT+MAXEIRP`](#atmaxeirp)
 
 # AT+NWK
 
@@ -832,6 +836,32 @@ AT+DWELL=1,0
 
 # AT+MAXEIRP
 
+Get or set the upper limit on RF output power.
+
+**Please note that this parameter is only effective in regions other than US915. It is ignored in US915.**
+
+This AT command can be used to inspect or set the upper limit on RF output power. This is the maximum RF output power that the LoRa transmitter will not be allowed to exceed. The value is expressed in the units of dBm. Please note that the value of this parameter can be remotely changed by the network server using a MAC command or ADR. The default value is region and channel plan specific:
+
+| Region          | AS923         | AU915 | CN470 | CN779 | EU433 | EU868 | KR920                   | IN865 | US915 | RU864 |
+|-----------------|---------------|-------|-------|-------|-------|-------|-------------------------|-------|-------|-------|
+| MaxEIRP \[dBm\] | 16 (13 in JP) | 30    | 19.15 | 12.15 | 12.15 | 16    | 10 (14 above 922.1 MHz) | 30    | 32.15 | 16    |
+
+When calculating the RF output power for an uplink transmission, the modem subtracts the value configured through `AT+RFPOWER` and antenna gain (2.15 dBi by default) from the MaxEIRP value configured through this parameter. _In US915, these values are subtracted from the fixed value 30 dBm and the resulting value is further limited according to the selected data rate and the number of active channels (channel mask)_. The resulting RF output power is then programmed into the LoRa transmitter.
+
+Note that the MaxEIRP can be larger than the actual maximum transmit power of the LoRa transmitter, i.e., there is no guarantee that the transmitter will be capable of transmitting with MaxEIRP.
+
+The AT command returns the current MaxEIRP value which can be a value configured by the network server via ADR. When used to set MaxEIRP, the command updates both the current and default MaxEIRP values. The default MaxEIRP is the value that will be used when ADR is inactive or disabled.
+
+```txt
+AT+MAXEIRP?
++OK=32
+
+AT+MAXEIRP=30
++OK
+```
+
+**See also**: [`AT+RFPOWER`](#atrfpower)
+
 # ~~AT+RSSITH~~
 Not yet implemented.
 
@@ -842,6 +872,34 @@ Not yet implemented.
 Not yet implemented.
 
 # AT+CHMASK
+
+Get or set the LoRaWAN channel mask.
+
+The LoRaWAN channel mask determines the set of channels the modem is allowed to use to transmit uplinks. In the AT interface, the channel mask is represented with a hexadecimal string where each bit corresponds to one channel. When the bit is set to 1, the corresponding channel is enabled. When the bit is set to 0, the corresponding channel is disabled. The length of the string is fixed and depends on the region (see the below table). The left-most byte in the string represents channels 0-8. The least significant bit within the byte represents channel 0. Thus, the string `030000000000000000000000` enables channels 0 and 1 only. A valid channel mask must have at least two channels enabled.
+
+Please note that the channel mask can be updated by the network server in a Join answer.
+
+The length and default value of the channel mask depends on the active region:
+| Region | Channel mask             |
+|--------|--------------------------|
+| AS923  | 0300                     |
+| AU915  | FFFFFFFFFFFFFFFFFF000000 |
+| CN470  | FFFFFFFFFFFFFFFF00000000 |
+| CN779  | 0700                     |
+| EU433  | 0700                     |
+| EU868  | 0700                     |
+| KR920  | 0700                     |
+| IN865  | 0700                     |
+| US915  | FFFFFFFFFFFFFFFFFF000000 |
+| RU864  | 0300                     |
+
+```txt
+AT+CHMASK?
++OK=FFFFFFFFFFFFFFFFFF000000
+
+AT+CHMASK=00FF000000000000000000000
++OK
+```
 
 # AT+RTYNUM
 
