@@ -786,6 +786,17 @@ AT+FRMCNT?
 
 # AT+MSIZE
 
+Return the maximum length of payload for the current data rate.
+
+This format returns the maximum length of payload in bytes that can be sent in uplinks with the current data rate. The value will be generally between 11 and 242 bytes. Please note that the returned value does not take into account MAC commands scheduled to be piggy-backed onto the next uplink. Thus, if stack has MAC commands scheduled to be sent, you may still receive an error even if your payload fits into the length returned by this AT command. In that case, the stack will send an empty uplink (with only the MAC commands) internally. Thus, if you try to resend your payload, the second attempt should succeed.
+
+```txt
+AT+MSIZE?
++OK=11
+```
+
+**See also**: [`AT+DR`](#atdr)
+
 # AT+RFQ
 
 Return the received signal strength indicator (RSSI) and signal to noise ratio (SNR) of the most recently received packet.
@@ -800,6 +811,24 @@ AT+RFQ?
 ```
 
 # AT+DWELL
+
+Configure whether the modem should respect LoRaWAN dwell time in selected regions.
+
+This command can be used to enable or disable the LoRaWAN dwell time enforcement in the AS923 and AU915 regions. The format of the value is `<uplink>,<downlink>`, where uplink and downlink can be either 0 (disabled) or 1 (enabled). Please note that the network server can also configure this parameter remotely via a MAC command sent to the device.
+
+The default value is region-specific:
+| Region        | AS923 | AU915 | CN470 | CN779 | EU433 | EU868 | KR920 | IN865 | US915 | RU864 |
+|---------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| Default value | 1,0   | 1,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   |
+
+
+```txt
+AT+DWELL?
++OK=0,0
+
+AT+DWELL=1,0
++OK
+```
 
 # AT+MAXEIRP
 
