@@ -901,6 +901,9 @@ AT+CHMASK=00FF000000000000000000000
 +OK
 ```
 
+**See also**: [`AT$CHANNELS`](#atchannels)
+
+
 # AT+RTYNUM
 
 Get or set the number of confirmed uplink transmissions.
@@ -943,25 +946,190 @@ AT+NETID=00000013
 
 # AT$CHANNELS
 
+Return a list of available channels and their parameters.
+
+This AT command provides additional information about each channel currently configured in the modem. The output is provided line-by-line, with one channel per line, and is terminated with `+OK`. The format of each line is as follows:
+`$CHANNELS: <enabled>,<frequency>,<RX1 frequency>,<min data rate>,<max data rate>,<band>`, where:
+  * `<enabled>` is 1 if the channel is enabled and 0 if it is disabled;
+  * `<frequency>` represents the center frequency of the channel in Hz;
+  * `<RX1 frequency>` will be non-zero if an alternative RX1 frequency has been defined for the channel;
+  * `<min data rate>` represents the minimum data rate allowed on the channel;
+  * `<max data rate>` represents the maximum data rate allowed on the channel;
+  * `<band>` represents the logical band within the region the channel belogs to.
+
+Please note that the output may not include all channels. The channels that are not enabled upon factory reset will have their center frequency initially set to zero and such channels will be omitted from the output. They will show up once re-enabled.
+
+```txt
+AT$CHANNELS?
+$CHANNELS: 1,868100000,0,0,5,1
+$CHANNELS: 1,868300000,0,0,5,1
+$CHANNELS: 1,868500000,0,0,5,1
++OK
+```
+
+**See also**: [`AT+CHMASK`](#atchmask)
+
 # AT$VER
+
+Show extended LoRa modem firmware version.
+
+This command returns an extended version string which includes the firmware of the LoRa modem firmware, as well as the version of the embedded LoRaMac-node library the firmware is based upon. The output also includes the build date and time of the firmware.
+
+```txt
+AT$VER?
++OK=v1.0.2 [LoRaMac v4.6.0-14-ga727ba7e],2022-Apr-20 03:48:03 EDT
+```
+
+**See also**: [`AT+VER`](#atver)
 
 # AT$DBG
 
+Show debugging information.
+
+This is an internal AT command meant primarily to aid debugging. The output shows whether or not the MCU is allowed to enter the low-power STop mode, as well as the state of the LoRa transceiver.
+
+```txt
+AT$DBG
+$DBG: "stop_mode_mask",8
+$DBG: "radio_state",0
++OK
+```
+
 # AT$HALT
+
+Halt the modem.
+
+Upon receiving this AT command, the modem will stop processing AT commands and incoming LoRa messages. The modem must be rebooted via the external reset pin or power-cycled to resume operation. The modem sends `+EVENT=0,3` to the application prior to halting.
+
+```txt
+AT$HALT
++OK
+
++EVENT=0,3
+```
 
 # AT$JOINEUI
 
-This command is an alias for [`AT+APPEUI`](#atappeui).
+This AT command is an alias for [`AT+APPEUI`](#atappeui).
+
+```txt
+AT$JOINEUI?
++OK=0101010101010101
+
+AT$JOINEUI=0101010101010101
++OK
+```
+
+**See also**: [`AT+APPEUI`](#atappeui)
 
 # AT$NWKKEY
 
+Get or set the LoRaWAN 1.1 root network key (NwkKey). The NwkKey is a 128-bit symmetric key that is used to derive a network session key (NwkSKey) during LoRaWAN OTAA Join.
+
+This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the NwkKey only. It does not touch the AppKey. If you wish to configure both keys simulatenously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
+
+You can generate a new random NwkKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
+```txt
+AT$NWKKEY?
++OK=2B7E151628AED2A6ABF7158809CF4F3C
+
+AT$NWKKEY=2B7E151628AED2A6ABF7158809CF4F3C
++OK
+```
+
+**See also**: [`AT+APPKEY`](#atappkey), [`AT$APPKEY`](#atappkey-1)
+
 # AT$APPKEY
+
+Get or set the LoRaWAN 1.1 root application key (AppKey). The AppKey is a 128-bit symmetric key that is used to derive an application session key (AppsSKey) during LoRaWAN OTAA Join.
+
+This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the AppKey only. It does not touch the NwkKey. If you wish to configure both keys simulatenously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
+
+You can generate a new random AppKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
+```txt
+AT$APPKEY?
++OK=2B7E151628AED2A6ABF7158809CF4F3C
+
+AT$APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
++OK
+```
+
+**See also**: [`AT+APPKEY`](#atappkey), [`AT$NWKKEY`](#atnwkkey)
 
 # AT$FNWKSINTKEY
 
+Get or set the LoRaWAN 1.1 forwarding network session integrity key (FNwkSIntKey).
+
+In LoRaWAN 1.1, the key used to check the integrity of LoRaWAN messages was split into two: FNwkSIntKey and SNwkSIntKey. This arragement enables LoRaWAN network roaming where the device communicates with its "serving" LoRaWAN network by the way of a "forwarding" LoRaWAN network. The forwarding network then uses the FNwkSIntKey to verify the integrity (MIC) of uplink messages before it forwards the message to the serving network. The serving network then uses the SNwkSIncKey to verify the integrity of the network and to compute the MIC of downlink messages sent to the device.
+
+The FNwkSIntKey is a 128-bit symmetric key. In LoRaWAN 1.1 OTAA activation, the FNwkSIntKey is automatically derived upon a successful Join. In ABP activation the key must be manually configured into the device and the network.
+
+You can generate a new random FNwkSIntKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
+```txt
+AT$FNWKSINTKEY?
++OK=2B7E151628AED2A6ABF7158809CF4F3C
+
+AT$FNWKSINTKEY=2B7E151628AED2A6ABF7158809CF4F3C
++OK
+```
+
+**See also**: [`AT$SNWKSINTKEY`](#atsnwksintkey), [`AT$NWKSENCKEY`](#atnwksenckey)
+
 # AT$SNWKSINTKEY
 
+Get or set the LoRaWAN 1.1 serving network session integrity key (SNwkSIntKey).
+
+In LoRaWAN 1.1, the key used to check the integrity of LoRaWAN messages was split into two: FNwkSIntKey and SNwkSIntKey. This arragement enables LoRaWAN network roaming where the device communicates with its "serving" LoRaWAN network by the way of a "forwarding" LoRaWAN network. The forwarding network then uses the FNwkSIntKey to verify the integrity (MIC) of uplink messages before it forwards the message to the serving network. The serving network then uses the SNwkSIncKey to verify the integrity of the network and to compute the MIC of downlink messages sent to the device.
+
+The SNwkSIntKey is a 128-bit symmetric key. In LoRaWAN 1.1 OTAA activation, the SNwkSIntKey is automatically derived upon a successful Join. In ABP activation the key must be manually configured into the device and the network.
+
+You can generate a new random SNwkSIntKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
+```txt
+AT$SNWKSINTKEY?
++OK=2B7E151628AED2A6ABF7158809CF4F3C
+
+AT$SNWKSINTKEY=2B7E151628AED2A6ABF7158809CF4F3C
++OK
+```
+
+**See also**: [`AT$FNWKSINTKEY`](#atfnwksintkey), [`AT$NWKSENCKEY`](#atnwksenckey)
+
 # AT$NWKSENCKEY
+
+Get or set the LoRaWAN 1.1 network session encryption key (NwkSEncKey).
+
+In LoRaWAN 1.1, the network session encryption key (NwkSEncKey) is used to encrypt and decrypt MAC commands sent in FOpts or FRMPayload fields of a LoRaWAN message, i.e., in LoRaWAN messages with port 0 that contain no application payload.
+
+You can generate a new random NwkSEncKey with OpenSSL as follows:
+```sh
+openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+```
+
+```txt
+AT$NWKSENCKEY?
++OK=2B7E151628AED2A6ABF7158809CF4F3C
+
+AT$NWKSENCKEY=2B7E151628AED2A6ABF7158809CF4F3C
++OK
+```
+
+**See also**: [`AT$FNWKSINTKEY`](#atfnwksintkey), [`AT$SNWKSINTKEY`](#atsnwksintkey)
 
 # AT$CHMASK
 
