@@ -424,7 +424,7 @@ AT+RFPOWER=0,0
 +OK
 ```
 
-**See also**: [`AT+MAXEIRP`](#atmaxeirp)
+**See also**: [`AT+MAXEIRP`](#atmaxeirp), [`AT$RFPOWER`](#atrfpower-1)
 
 # AT+NWK
 
@@ -501,7 +501,7 @@ AT+DR=0
 +OK
 ```
 
-**See also**: [`AT+ADR`](#atadr)
+**See also**: [`AT+ADR`](#atadr), [`AT$DR`](#atdr-1)
 
 # AT+DELAY
 
@@ -546,7 +546,7 @@ AT+RX2=923300000,8
 +OK
 ```
 
-**See also**: [`AT+DR`](#atdr)
+**See also**: [`AT+DR`](#atdr), [`AT$RX2`](#atrx2-1)
 
 # AT+DUTYCYCLE
 
@@ -901,7 +901,7 @@ AT+CHMASK=00FF000000000000000000000
 +OK
 ```
 
-**See also**: [`AT$CHANNELS`](#atchannels)
+**See also**: [`AT$CHANNELS`](#atchannels), [`AT$CHMASK`](#atchmask-1)
 
 
 # AT+RTYNUM
@@ -1116,6 +1116,8 @@ Get or set the LoRaWAN 1.1 network session encryption key (NwkSEncKey).
 
 In LoRaWAN 1.1, the network session encryption key (NwkSEncKey) is used to encrypt and decrypt MAC commands sent in FOpts or FRMPayload fields of a LoRaWAN message, i.e., in LoRaWAN messages with port 0 that contain no application payload.
 
+The NwkSEncKey is a 128-bit symmetric key. In LoRaWAN 1.1 OTAA activation, the NwkSEncKey is automatically derived upon a successful Join. In ABP activation the key must be manually configured into the device and the network.
+
 You can generate a new random NwkSEncKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
@@ -1133,11 +1135,75 @@ AT$NWKSENCKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 # AT$CHMASK
 
+Get or set the LoRaWAN channel mask.
+
+_The modem maintains two values for each setting that can be remotely controlled by the LoRaWAN network server. The current value represents the value set by the network server via a downlink MAC command or an ADR request. The default value represents the setting's original value obtained from regional parameters. The default value is restored before an OTAA Join._
+
+This is an extended version of `AT+CHMASK` that makes it possible to get or set the current and default channel masks separately. The first value represents the current value. The second value represents the default value.
+
+```txt
+AT$CHMASK?
++OK=FFFFFFFFFFFFFFFF00000000,FFFFFFFFFFFFFFFF00000000
+
+AT$CHMASK=00FF00000000000000000000,00FF00000000000000000000
++OK
+```
+
+**See also**: [`AT+CHMASK`](#atchmask)
+
 # AT$RX2
+
+Get or set the channel frequency and data rate of receive window 2 (RX2).
+
+_The modem maintains two values for each setting that can be remotely controlled by the LoRaWAN network server. The current value represents the value set by the network server via a downlink MAC command or an ADR request. The default value represents the setting's original value obtained from regional parameters. The default value is restored before an OTAA Join._
+
+This is an extended version of `AT+RX2` that makes it possible to configure the current and default values separately. The format of the values is the same as in `AT+RX2`. The first two comma-delimited values belong to the current value, the last two values belong to the default (region) value.
+
+```txt
+AT$RX2?
++OK=923300000,8,923300000,8
+
+AT$RX2=923300000,8,923300000,8
++OK
+```
+
+**See also**: [`AT+RX2`](#atrx2)
 
 # AT$DR
 
+Get or set the data rate to be used by the device for uplink messages.
+
+_The modem maintains two values for each setting that can be remotely controlled by the LoRaWAN network server. The current value represents the value set by the network server via a downlink MAC command or an ADR request. The default value represents the setting's original value obtained from regional parameters. The default value is restored before an OTAA Join._
+
+This is an extended version of `AT+DR` that makes it possible to configure the current and default values separately. The first value represents the current value, the second value represents the default value. Please see the section on [`AT+DR`](#atdr) for more information.
+
+```txt
+AT$DR?
++OK=0,0
+
+AT$DR=0,0
++OK
+```
+
+**See also**: [`AT+DR`](#atdr), [`AT+ADR`](#atadr)
+
 # AT$RFPOWER
+
+Get or set the RF output power used to transmit LoRa uplink messages.
+
+_The modem maintains two values for each setting that can be remotely controlled by the LoRaWAN network server. The current value represents the value set by the network server via a downlink MAC command or an ADR request. The default value represents the setting's original value obtained from regional parameters. The default value is restored before an OTAA Join._
+
+This is an extended version of `AT+RFPOWER` that makes it possible to configure the current and default values separately. The first two values correspond to the current setting value, the last two values correspond to the default setting value. Please see the section on [`AT+RFPOWER`](#atrfpower) for more information.
+
+```txt
+AT$RFPOWER?
++OK=0,1,0,0
+
+AT$RFPOWER=0,0,0,0
++OK
+```
+
+**See also**: [`AT+RFPOWER`](#atrfpower)
 
 # AT$LOGLEVEL
 
