@@ -345,8 +345,38 @@ AT+JOIN
 
 **See also**: [`AT+MODE`](#atmode), [`AT+JOINDC`](#atjoindc)
 
-# ~~AT+JOINDC~~
-Not yet implemented.
+# AT+JOINDC
+
+Enable or disable OTAA Join duty cycling.
+
+Uplink messages sent synchronously by a large number of devices in response to a common external event, e.g., network outage, have the potential to trigger a network-wide synchronization, also known as the [thundering herd problem](https://en.wikipedia.org/wiki/Thundering_herd_problem). In LoRaWAN networks, OTAA Join is one of such messages. A large number of devices transmitting (and retransmitting) OTAA Join requests synchronously could overload the available radio channels or the LoRaWAN network server.
+
+The [LoRaWAN specification](https://lora-alliance.org/wp-content/uploads/2020/11/lorawantm_specification_-v1.1.pdf) in Section "7 Retransmissions back-off" defines two mechanisms designed to mitigate RF or network overload:
+1. Additional duty cycling of Join requests;
+1. Join retransmission randomization.
+
+Join requests transmitted by LoRaWAN devices are subject to additional duty cycling restrictions, in addition to any duty cycling already enforced by the region (band). The additional duty cycling restrictions placed on Join request transmissions can be summarized as follows:
+1. The aggregate transmission time in the 1st hour since device start must not exceed 36 seconds;
+1. The aggregate transmission time between the 2nd and 11th hour since device start must not exceed 36 seconds;
+1. The aggregate transmission time over the most recent 24 hours after the 11th hour must not exceed 8.7 seconds.
+
+When retransmitting a Join request, LoRaWAN-compliant devices are also required to postpone the retransmission by a small randomized delay to prevent network-wide synchronized transmissions.
+
+This AT command can be used to enable or disable the additional Join duty cycling restrictions. Note: The command only controls Join request duty cycling; it does not influence retransmission randomization which is always in effect.
+
+**Warning: All LoRaWAN-compliant devices must implement Join duty cycling and retransmission randomization. Please exercise caution when disabling Join duty cycling.**
+
+Join duty cycling is enabled by default in all regions, irrespective of whether the region (band) enforces RF duty cycling. This settings is independent of `AT+DUTYCYCLE`. Disabling one does not disable the other and vice versa.
+
+```txt
+AT+JOINDC?
++OK=1
+
+AT+JOINDC=0
++OK
+```
+
+**See also**: [`AT+JOIN`](#atjoin), [`AT+DUTYCYCLE`](#atdutycycle)
 
 # AT+LNCHECK
 
