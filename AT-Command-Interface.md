@@ -1271,3 +1271,5 @@ AT$CERT?
 AT$CERT=1
 +OK
 ```
+
+**Supported since**: v1.1.0
