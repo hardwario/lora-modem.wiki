@@ -1255,3 +1255,19 @@ AT$LOGLEVEL?
 AT$LOGLEVEL=2
 +OK
 ```
+
+# AT$CERT
+
+Enable or disable the LoRaWAN certification port.
+
+Port 224 is reserved in the LoRaWAN specification for device certification, i.e., compliance with the LoRaWAN specification. This AT command can be used to enable or disable support for port 224 in the modem.
+
+The certification port is disabled by default.
+
+```txt
+AT$CERT?
++OK=0
+
+AT$CERT=1
++OK
+```
