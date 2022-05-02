@@ -377,6 +377,7 @@ AT+JOINDC=0
 ```
 
 **Supported since**: v1.1.0
+
 **See also**: [`AT+JOIN`](#atjoin), [`AT+DUTYCYCLE`](#atdutycycle)
 
 # AT+LNCHECK
