@@ -328,7 +328,7 @@ AT+APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 # AT+JOIN
 
-Join a LoRaWAN network.
+Join LoRaWAN network in over-the-air-activation (OTAA) mode.
 
 If the modem is in OTAA mode (AT+MODE=1), this command sends a Join LoRaWAN request to the network (Join Server). The Join request will be sent with data rate 0. If the modem is in ABP mode (AT+MODE=0), this command does nothing.
 
