@@ -156,7 +156,7 @@ Configure the region to be used by the modem. When used as a getter, the command
 |--------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
 | Region | AS923 | AU915 | CN470 | CN779 | EU433 | EU868 | KR920 | IN865 | US915 | RU864 |
 
-When you select the same region as the currently active region, the modem will only respond with `+OK`. When you select a different region, the modem will perform a partial factory reset indicated by `+EVENT=0,1`, followed by a reboot indicated by `+EVENT=0,0`. A partial factory reset configures factory defaults for all LoRaWAN-related parameters, but leaves system parameters such as the UART port baud rate unmodified.
+When you select the same region as the currently active region, the modem will only respond with `+OK`. When you select a different region, the modem will perform a partial factory reset indicated by `+EVENT=0,1`, followed by a reboot indicated by `+EVENT=0,0`. A partial factory reset configures factory defaults for most LoRaWAN-related parameters, but leaves security keys, the DevNonce value, and system parameters such as the UART port baud rate unmodified.
 
 ```txt
 AT+BAND?
