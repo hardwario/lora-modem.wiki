@@ -328,7 +328,9 @@ AT+APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 # AT+JOIN
 
-Join a LoRaWAN network in OTAA mode. If the modem is in OTAA mode (AT+MODE=1), this command sends a Join LoRaWAN request to the network (Join Server). The Join request will be sent with data rate 0. If the modem is in ABP mode (AT+MODE=0), this command does nothing.
+Join a LoRaWAN network.
+
+If the modem is in OTAA mode (AT+MODE=1), this command sends a Join LoRaWAN request to the network (Join Server). The Join request will be sent with data rate 0. If the modem is in ABP mode (AT+MODE=0), this command does nothing.
 
 This is an asynchronous command. The modem responds with `+OK` or `+ERR` immediately. An ok response indicates that the Join request was successfully enqueued and could be sent. An error response indicates that the modem could not send a Join request at this time, e.g., due to duty cycling restrictions or some other operation in progress.
 
