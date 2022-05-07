@@ -336,7 +336,7 @@ This is an asynchronous command. The modem responds with `+OK` or `+ERR` immedia
 
 Upon receiving a Join accept from the Join Server, the modem sends `+EVENT=1,1`. If the Join Server does not respond in time, the modem sends `+EVENT=1,0` to the application to indicate that the Join request timed out.
 
-Since lora-modem-abz v1.1.0, Join requests are retransmitted up to eight times. Thus, a single `AT+JOIN` can generate up to nine Join request transmissions in total. This also means that it will take longer to receive an +EVENT1,{0,1}, up to a minute if no Join answer is received from the network. The default number of Join transmissions is set to nine to make sure that the Join is transmitted at least once in each eight-channel subband in regions that use all 64 channels such as US915, plus one extra transmission in the 500 kHz channel subband.
+Since lora-modem-abz v1.1.0, Join requests are retransmitted up to eight times. Thus, a single `AT+JOIN` can generate up to nine Join transmissions in total. This also means that it will take longer to receive an +EVENT1,{0,1}, up to a minute if no Join answer is received from the network. The default number of Join transmissions is set to nine to make sure that the Join is transmitted at least once in each eight-channel subband in regions that use all 64 channels such as US915, plus one extra transmission in the 500 kHz channel subband.
     
 The application can control the maximum number of Join retransmissions via an optional parameter to `AT+JOIN`. To disable retransmissions use `AT+JOIN=0`. To only retransmit once use `AT+JOIN=1`, etc. The maximum number of retransmissions that can be configured via the optional parameter is 15. This parameter is a custom extension of this firmware.
     
