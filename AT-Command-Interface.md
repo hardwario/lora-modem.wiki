@@ -1011,13 +1011,29 @@ $CHANNELS: 1,868500000,0,0,5,1
 
 # AT$VER
 
-Show extended LoRa modem firmware version.
+Show extended modem firmware version.
 
-This command returns an extended version string which includes the firmware of the LoRa modem firmware, as well as the version of the embedded LoRaMac-node library the firmware is based upon. The output also includes the build date and time of the firmware.
+This command returns an extended version string which provides additional information about the firmware. The string consists of eight comma-delimited components, from left to right:
+
+**Modem firmware version**. This component contains the version of the modem firmware. The version string has the following format: `v1.0.2-10-g08e86e66 (modified)`. `v1.0.2` represents the firmware release version. If the firmware is based on unreleased code from the `git` repository, a suffix like `-10-g08e86e66` will be present. The suffix includes the number of commits since the most recent release and the `git` commit id of the most recent commit (following `g`). The optional `(modified)` suffix indicates that the `git` clone the firmware was built from contained local (uncommitted) modifications.
+
+**Build date**. This component represents the build date and time of the firmware.
+
+**LoRaMac-node version**. This component represents the version of the embedded [LoRaMac-node](https://github.com/Lora-net/LoRaMac-node) library. The string has the same format as the modem version string. The number of commits and the `git` commit id of the most recent commit represent [custom modifications](https://github.com/janakj/LoRaMac-node) applied to vanilla LoRaMac-node in our fork of the library.
+
+**Supported LoRaWAN 1.1 (or newer) version**. This component represents the most recent LoRaWAN 1.1 (or newer) protocol version supported by the modem. This is the protocol version that will be used when the modem is joined to a LoRaWAN 1.1 (or newer) network server.
+
+**Supported LoRaWAN 1.0 fallback version**. This component represents the most recent LoRaWAN 1.0 protocol version supported by the modem. This is the protocol version that will be used when modem modem is joined to a network server that only supports LoRaWAN 1.0.
+
+**Supported LoRaWAN ABP version**. Since the modem cannot negotiate a mutually-supported LoRaWAN protocol version with the network server, the protocol version to be used in ABP mode must be manually configured. This component represents the LoRaWAN protocol version the modem will use in ABP mode.
+
+**Supported version of LoRaWAN Regional Parameters**. This component represents the version of the [LoRaWAN Regional Parameters](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/) specification supported by the modem.
+
+**Enabled regions**. This component lists all regions enabled in the modem firmware. Please note that this does not necessarily mean that all the listed regions are supported by the hardware (LoRa radio). If a region is listed here, its regional parameters are included in the modem firmware and the region can be activated with `AT+BAND`. It does NOT mean that the LoRa radio can operate in the band.
 
 ```txt
 AT$VER?
-+OK=v1.0.2 [LoRaMac v4.6.0-14-ga727ba7e],2022-Apr-20 03:48:03 EDT
++OK=v1.0.2-10-g08e86e66 (modified),2022-May-07 16:11:42 EDT,v4.6.0-20-g0e4d8127,1.1.1,1.0.4,1.0.4,RP002-1.0.1,AS923 AU915 CN470 CN779 EU433 EU868 IN865 KR920 RU864 US915
 ```
 
 **See also**: [`AT+VER`](#atver)
