@@ -813,9 +813,9 @@ AT+PCTX 1,5\rhello
 
 Return current uplink and downlink frame counters.
 
-The format of the returned value is: `<uplink>,<downlink>`. Each counter is an unsigned 32-bit integer. The downlink counter is selected based on the LoRaWAN protocol version used by the network server for the device. If your device uses LoRaWAN 1.0 then the downlink counter contains the value of `FCntDown` which increments for all downlinks in LoRaWAN 1.0. If your device uses LoRaWAN 1.1 then the downlink counter contains the value of `AFCntDown` which is only incremented for downlinks with a non-zero port number (i.e., carrying application payload).
+The format of the returned value is: `<uplink>,<downlink>`. Each counter is an unsigned 32-bit integer. The downlink counter is selected based on the LoRaWAN protocol version used by the network server for the device. If your device uses LoRaWAN 1.0 then the downlink counter contains the value of `FCntDown` which increments for all downlinks in LoRaWAN 1.0. If your device uses LoRaWAN 1.1 then the downlink counter contains the value of `AFCntDown` which is only incremented for downlinks with a non-zero port number, i.e., downlink messages carrying application payload.
 
-The value of 4294967295 (UINT32_MAX) indicates that no uplink or downlink has been sent or received yet. The original Murata Modem firmware returns zeros in this case.
+The downlink counter value of 4294967295 (UINT32_MAX) indicates that no downlink has been received yet. Since v1.1.0 the firmware returns 0 instead to remain compatible with the original Murata Modem firmware.
 
 ```txt
 AT+FRMCNT?
