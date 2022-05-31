@@ -3,3 +3,5 @@ The modem draws approximately 1.4 uA in Stop mode with the firmware compiled in 
 When sleeping is disabled entirely via AT+SLEEP=0, the modem draws 10 mA when idle.
 
 In low-power sleep mode (with the Stop mode disabled), the modem draws 4.5 mA when idle.
+
+With full transmit power the peak power consumption of the modem can exceed 100 mA.
