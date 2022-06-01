@@ -1299,3 +1299,18 @@ AT$CERT=1
 ```
 
 **Supported since**: v1.1.0
+
+# AT$SESSION
+
+Obtain information about the currently active LoRaWAN network session.
+
+This AT command can be used to obtain the parameters of the currently active LoRaWAN network association, including the network type, activation mode, LoRaWAN protocol version, network ID, and device ID. The command returns a list of comma-separated values.
+
+The first represents the network type and is either "public" or "private". The second value represents the LoRaWAN activation mode and can be one of "None", "OTAA", "ABP", "?". The third value represents the LoRaWAN protocol version being used. The fourth value is the ID of the network. The fifth value is the address of the device (DevAddr). The third through fifth values will only be present if the activation mode is not "None".
+
+```txt
+AT$SESSION?
+OK=public,OTAA,1.1.1,00000013,260C5A7F
+```txt
+
+**See also**: [`AT+NWK`](#atnwk), [`AT+MODE`](#atmode), [`AT+NETID`](#atnetid), [`AT+DEVADDR`](#atdevaddr)
