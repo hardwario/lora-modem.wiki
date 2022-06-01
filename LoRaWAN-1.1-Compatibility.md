@@ -8,6 +8,8 @@ The erratum modifies the encryption algorithm for the FOpts header field. If you
 
 The Things Network (TTN) network server as of v3.18.2 does not seem to implement the modification. Thus, if you use the firmware with TTN, make sure to select 1.0.4 as the protocol version for the device. Until TTN implements the modification, the firmware cannot be used with TTN in LoRaWAN 1.1 mode. The modification will be most likely included in LoRaWAN 1.1.1 (not yet published). Hopefully, TTN will implement the modification at that point.
 
+Update from May 31, 2022: TTN stack v3.19.2 or newer implements the FOpts, FCntDown errata and the modem can be used when LoRaWAN 1.1.0 is selected as the protocol version for the device in TTN.
+
 The [ChirpStack](https://github.com/brocaar/chirpstack-network-server) network server [implements](https://github.com/brocaar/lorawan/blob/master/phypayload.go#L904-L947) the modification. Thus, it should be possible to use the firmware in LoRaWAN 1.1 mode with ChirpStack.
 
 
