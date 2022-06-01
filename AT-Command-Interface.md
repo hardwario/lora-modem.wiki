@@ -1311,6 +1311,8 @@ The first represents the network type and is either "public" or "private". The s
 ```txt
 AT$SESSION?
 OK=public,OTAA,1.1.1,00000013,260C5A7F
-```txt
+```
+
+**Supported since**: v1.2.0
 
 **See also**: [`AT+NWK`](#atnwk), [`AT+MODE`](#atmode), [`AT+NETID`](#atnetid), [`AT+DEVADDR`](#atdevaddr)
