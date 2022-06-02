@@ -1272,7 +1272,9 @@ Use 0 to output the maximum amount of logging information. Use 5 to disable logg
 
 The default value depends on the firmware compilation mode. When compiled in DEBUG mode, the default value is 0. When compiled in RELEASE mode, the default value is 5.
 
-_Note: This setting is not saved in NVM (EEPROM). It will revert to the default value upon reboot._
+_Note 1: This setting is not saved in NVM (EEPROM). It will revert to the default value upon reboot._
+
+_Note 2: This AT command is only available in debug builds of the firmware._
 
 ```txt
 AT$LOGLEVEL?
