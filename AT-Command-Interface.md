@@ -1042,20 +1042,20 @@ AT$VER?
 
 Show debugging information.
 
-This is an internal AT command meant primarily to aid debugging. The output shows whether or not the MCU is allowed to enter the low-power STop mode, as well as the state of the LoRa transceiver.
+This is an internal AT command meant primarily to aid debugging. The output shows whether or not the MCU is allowed to enter the low-power Sleep or Stop mode, as well as the state of the LoRa transceiver.
 
 ```txt
 AT$DBG
-$DBG: "stop_mode_mask",8
-$DBG: "radio_state",0
+$DBG: sleep_lock=0 stop_lock=8 radio_state=0
 +OK
 ```
+_Note: This AT command is only available in debug builds of the firmware._
 
 # AT$HALT
 
 Halt the modem.
 
-Upon receiving this AT command, the modem will stop processing AT commands and incoming LoRa messages. The modem must be rebooted via the external reset pin or power-cycled to resume operation. The modem sends `+EVENT=0,3` to the application prior to halting.
+Upon receiving this AT command, the modem will stop processing AT commands and incoming LoRa messages and will enter a low-power mode. The modem must be rebooted via the external reset pin or power-cycled to resume operation. The modem sends `+EVENT=0,3` to the application prior to halting.
 
 ```txt
 AT$HALT
