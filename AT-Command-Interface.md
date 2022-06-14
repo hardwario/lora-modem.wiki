@@ -137,7 +137,7 @@ AT+REBOOT
 
 Re-initialize all modem parameters to factory defaults. Upon restoring all parameters, the modem automatically performs a reboot. A successful reset to factory defaults is signaled with `+EVENT=0,1`. A successful reboot is indicated with `+EVENT=0,0`.
 
-Since v1.1.0, `AT+FACNEW` does NOT reset the DevNonce value by default. The value from before the factory reset is preserved. This ensures that the device can rejoin the network with an OTAA Join upon factory reset. If you wish to reset the DevNonce value to zero during factory reset, use the variant `AT+FACNEW=1` (this is a custom extension). 
+Since v1.1.0, `AT+FACNEW` does NOT reset the DevNonce value by default. The value from before the factory reset is preserved. This ensures that the device can rejoin the network with an OTAA Join upon factory reset. If you wish to reset the DevNonce value to zero during factory reset, use the variant `AT+FACNEW 1` (this is a custom extension). 
 
 ```txt
 AT+FACNEW
