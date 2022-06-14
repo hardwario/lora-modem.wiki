@@ -129,7 +129,7 @@ Restart the modem.
 
 This command can be used to restart the modem. By default (when invoked without any arguments), the command performs a clean restart, where the modem first waits for all active tasks to complete and then it schedules the restart. In this case, the modem returns `+OK` to indicate that a restart has been scheduled. Once the restart has been performed, the modem sends an asynchronous notification: `+EVENT=0,0`. 
 
-To perform a hard restart without waiting for anything, the application can invoke the command as `AT+REBOOT 1`. In this case, the modem will restart immediately. Note that the modem does NOT return a `+OK` in this case. The modem sends a `+EVENT=0,0` upon hard restart.
+To perform a hard restart without waiting for anything, the application can invoke the command as `AT+REBOOT 1`. In this case, the modem will restart immediately. Note that the modem does NOT return a `+OK` in this case. The modem sends a `+EVENT=0,0` upon hard restart. _The hard restart option is a custom extension not present in the original Type ABZ firmware_.
 
 ```txt
 AT+REBOOT
