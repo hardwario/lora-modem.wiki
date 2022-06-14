@@ -1018,7 +1018,7 @@ $CHANNELS: 1,868500000,0,0,5,1
 
 Show extended modem firmware version.
 
-This command returns an extended version string which provides additional information about the firmware. The string consists of eight comma-delimited components, from left to right:
+This command returns an extended version string which provides additional information about the firmware. The string consists of nine comma-delimited components, from left to right:
 
 **1. Modem firmware version**. This component contains the version of the modem firmware. The version string has the following format: `v1.0.2-10-g08e86e66 (modified)`. `v1.0.2` represents the firmware release version. If the firmware is based on unreleased code from the `git` repository, a suffix like `-10-g08e86e66` will be present. The suffix includes the number of commits since the most recent release and the `git` commit id of the most recent commit (following `g`). The optional `(modified)` suffix indicates that the `git` clone the firmware was built from contained local (uncommitted) modifications.
 
@@ -1036,9 +1036,11 @@ This command returns an extended version string which provides additional inform
 
 **8. Enabled regions**. This component lists all regions enabled in the modem firmware. Please note that this does not necessarily mean that all the listed regions are supported by the hardware (LoRa radio). If a region is listed here, its regional parameters are included in the modem firmware and the region can be activated with `AT+BAND`. It does NOT mean that the LoRa radio can operate in the band.
 
+**9. Build mode**. This component shows the build (compilation) mode of the firmware. It will be set to "debug" if the firmware has been compiled in debugging mode and to "release" if the firmware has been compiled in release mode. If the compilation mode cannot be determined, e.g., in custom builds, the string will be set to "?".
+
 ```txt
 AT$VER?
-+OK=v1.0.2-10-g08e86e66 (modified),2022-May-07 16:11:42 EDT,v4.6.0-20-g0e4d8127,1.1.1,1.0.4,1.0.4,RP002-1.0.1,AS923 AU915 CN470 CN779 EU433 EU868 IN865 KR920 RU864 US915
++OK=v1.0.2-10-g08e86e66 (modified),2022-May-07 16:11:42 EDT,v4.6.0-20-g0e4d8127,1.1.1,1.0.4,1.0.4,RP002-1.0.1,AS923 AU915 CN470 CN779 EU433 EU868 IN865 KR920 RU864 US915,release
 ```
 
 **See also**: [`AT+VER`](#atver)
