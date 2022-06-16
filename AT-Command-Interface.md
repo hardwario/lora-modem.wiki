@@ -90,6 +90,8 @@ The rest of this page documents individual AT commands.
 
 Configure the baud rate of the AT interface UART port. This command can only be used to configure the baud rate of the port. Other parameters such as data bits, parity, or stop bits cannot be configured. Only the following baud rate values are supported: 4800, 9600, 19200, 38400. The configured value is permanently stored in NVM (EEPROM). _The modem will switch to the newly configured baud rate after reboot._
 
+The default configuration of the UART port after factory reset is 19200 8N1.
+
 ```txt
 AT+UART?
 +OK=19200,8,1,0,0
