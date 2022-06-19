@@ -295,7 +295,7 @@ AT+NWKSKEY=0EBE7178CC09F92B6F66C641AC8E89EF
 
 Get or set the LoRaWAN application session key (AppSKey). The application session key is a 128-bit symmetric key that secures communication between the device and the application server. In OTAA mode, the key automatically negotiated between the device and the network during Join. Thus, there is no need for the application to use this command. In ABP mode, a unique key must be provided by the application during provisioning.
 
-You can generate a new random NwkSKey with OpenSSL as follows:
+You can generate a new random AppSKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
@@ -316,7 +316,7 @@ Get or set the LoRaWAN root application key (AppKey). The AppKey is a 128-bit sy
 
 This AT command is designed for LoRaWAN 1.0 activation. LoRaWAN 1.1 introduced an additional root key called NwkKey. Since the underlying implementation is LoRaWAN 1.1 compatible, this command configures both AppKey and NwkKey with the same value. If you wish to configure the two keys individually, use `AT$APPKEY` or `AT$NWKKEY` instead.
 
-You can generate a new random NwkSKey with OpenSSL as follows:
+You can generate a new random AppKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
@@ -399,7 +399,7 @@ AT+JOINDC=0
 
 Perform a link check between the modem and the network. This command sends a LoRaWAN LinkCheckReq MAC command to the network server. The command can be sent either immediately or together with the next regular uplink transmission. By default, when `AT+LNCHECK` is invoked without parameters or as `AT+LNCHECK=0`, the modem sends the LinkCheckReq MAC command immediately in a dedicated unconfirmed uplink to port 0 with no payload. If you wish to send the request as part of the next regular uplink instead, invoke the command as `AT+LNCHECK=1`.
 
-Upon receiving the request, the network server sends a LinkCheckAns back which includes the link margin and the number of gateways that received the request. Upon receiving the answer, the modem notififies the application with `+EVENT=2,1` folllowed by `+ANS=<margin>,<gw-count>`. If no response is received, the modem only sends `+EVENT=2,0` to indicate that the request timed out.
+Upon receiving the request, the network server sends a LinkCheckAns back which includes the link margin and the number of gateways that received the request. Upon receiving the answer, the modem notifies the application with `+EVENT=2,1` followed by `+ANS=<margin>,<gw-count>`. If no response is received, the modem only sends `+EVENT=2,0` to indicate that the request timed out.
 
 The margin value represent the strength of the device's signal relative to the demodulation floor at the gateway. The value is dB. A value of 0 indicates that the gateway can barely receive uplinks from the device. A value of 12 indicates that the uplink was received 12 dB above the demodulation floor. The range of the margin value is 0 to 254.
 
@@ -437,7 +437,7 @@ The syntax of the value expected and returned by `AT+RFPOWER` is `<mode>,<index>
 
 The meaning of the index value is region specific.
 
-In the US915 region, the index value selects the maximum RF output power relative to the fixed maximum of 30 dBm. Please note that in the US915 region the maximum allowed RF output power also depends on the number of active channels (channel mask) and the selected data rate. Thus, the actual RF output power may actually be lower than the values listed in the following table. With SF8/500kHz the RF output power is limisted to 25 dBm. With less than 50 channels active, the output power is further capped to 21 dBm.
+In the US915 region, the index value selects the maximum RF output power relative to the fixed maximum of 30 dBm. Please note that in the US915 region the maximum allowed RF output power also depends on the number of active channels (channel mask) and the selected data rate. Thus, the actual RF output power may actually be lower than the values listed in the following table. With SF8/500kHz the RF output power is limited to 25 dBm. With less than 50 channels active, the output power is further capped to 21 dBm.
 
 In all other regions, the index values selects an RF output power relative to the MaxEIRP value configured through the AT command `AT+MAXEIRP`. Please note that not all values may be available in all regions.
 
@@ -554,7 +554,7 @@ AT+DR=0
 
 Get or set the time offsets of various receive windows.
 
-This AT command can be used to query or set the time offset of the receive window 1 (RX1), receive window 2 (RX2), JoinAccept window 1 (JoinAccept RX1), and JoinAccept window 2 (JoinAccept RX2). The times are encoded into a comma-delimited value as follows: `<RX1>,<RX2>,<JoinAccept RX1>,<JoinAccept RX2>`. All times represent the number of milliseconds since the end of the preceeding uplink transmission.
+This AT command can be used to query or set the time offset of the receive window 1 (RX1), receive window 2 (RX2), JoinAccept window 1 (JoinAccept RX1), and JoinAccept window 2 (JoinAccept RX2). The times are encoded into a comma-delimited value as follows: `<RX1>,<RX2>,<JoinAccept RX1>,<JoinAccept RX2>`. All times represent the number of milliseconds since the end of the preceding uplink transmission.
 
 The network server can change these values remotely using the `RXTimingSetupReq` MAC command.
 
@@ -715,7 +715,7 @@ The uplink will be sent to the port number configured through the AT command `AT
 
 The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
 
-If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
@@ -746,7 +746,7 @@ The uplink will be sent to the port number configured through the AT command `AT
 
 The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
 
-If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
@@ -776,7 +776,7 @@ The uplink will be transmitted up to `AT+REP` times. The modem notifies the appl
 
 The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
 
-If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
@@ -805,7 +805,7 @@ The uplink will be transmitted up to `AT+RTYNUM` times. The modem notifies the a
 
 The application must sent the entire payload over the UART port within the time configured through `AT+TO` (1 second by default). If the modem does not receive the whole payload in time, it respond with `+OK` and sends an incomplete uplink payload consisting of all the bytes received before the timeout. This behavior matches the Murata Modem firmware.
 
-If `AT+DFORMAT` is set to 1, the application is expected to trasmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
+If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload encoded in a hexadecimal format. The parameter `<bytes>` still represents the size of the payload in bytes in this case, not the number of hexadecimal characters.
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
@@ -1002,7 +1002,7 @@ This AT command provides additional information about each channel currently con
   * `<RX1 frequency>` will be non-zero if an alternative RX1 frequency has been defined for the channel;
   * `<min data rate>` represents the minimum data rate allowed on the channel;
   * `<max data rate>` represents the maximum data rate allowed on the channel;
-  * `<band>` represents the logical band within the region the channel belogs to.
+  * `<band>` represents the logical band within the region the channel belongs to.
 
 Please note that the output may not include all channels. The channels that are not enabled upon factory reset will have their center frequency initially set to zero and such channels will be omitted from the output. They will show up once re-enabled.
 
@@ -1091,7 +1091,7 @@ AT$JOINEUI=0101010101010101
 
 Get or set the LoRaWAN 1.1 root network key (NwkKey). The NwkKey is a 128-bit symmetric key that is used to derive a network session key (NwkSKey) during LoRaWAN OTAA Join.
 
-This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the NwkKey only. It does not touch the AppKey. If you wish to configure both keys simulatenously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
+This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the NwkKey only. It does not touch the AppKey. If you wish to configure both keys simultaenously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
 
 You can generate a new random NwkKey with OpenSSL as follows:
 ```sh
@@ -1112,7 +1112,7 @@ AT$NWKKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 Get or set the LoRaWAN 1.1 root application key (AppKey). The AppKey is a 128-bit symmetric key that is used to derive an application session key (AppsSKey) during LoRaWAN OTAA Join.
 
-This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the AppKey only. It does not touch the NwkKey. If you wish to configure both keys simulatenously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
+This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the AppKey only. It does not touch the NwkKey. If you wish to configure both keys simultaneously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
 
 You can generate a new random AppKey with OpenSSL as follows:
 ```sh
@@ -1133,7 +1133,7 @@ AT$APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 Get or set the LoRaWAN 1.1 forwarding network session integrity key (FNwkSIntKey).
 
-In LoRaWAN 1.1, the key used to check the integrity of LoRaWAN messages was split into two: FNwkSIntKey and SNwkSIntKey. This arragement enables LoRaWAN network roaming where the device communicates with its "serving" LoRaWAN network by the way of a "forwarding" LoRaWAN network. The forwarding network then uses the FNwkSIntKey to verify the integrity (MIC) of uplink messages before it forwards the message to the serving network. The serving network then uses the SNwkSIncKey to verify the integrity of the network and to compute the MIC of downlink messages sent to the device.
+In LoRaWAN 1.1, the key used to check the integrity of LoRaWAN messages was split into two: FNwkSIntKey and SNwkSIntKey. This arrangement enables LoRaWAN network roaming where the device communicates with its "serving" LoRaWAN network by the way of a "forwarding" LoRaWAN network. The forwarding network then uses the FNwkSIntKey to verify the integrity (MIC) of uplink messages before it forwards the message to the serving network. The serving network then uses the SNwkSIncKey to verify the integrity of the network and to compute the MIC of downlink messages sent to the device.
 
 The FNwkSIntKey is a 128-bit symmetric key. In LoRaWAN 1.1 OTAA activation, the FNwkSIntKey is automatically derived upon a successful Join. In ABP activation the key must be manually configured into the device and the network.
 
@@ -1156,7 +1156,7 @@ AT$FNWKSINTKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 Get or set the LoRaWAN 1.1 serving network session integrity key (SNwkSIntKey).
 
-In LoRaWAN 1.1, the key used to check the integrity of LoRaWAN messages was split into two: FNwkSIntKey and SNwkSIntKey. This arragement enables LoRaWAN network roaming where the device communicates with its "serving" LoRaWAN network by the way of a "forwarding" LoRaWAN network. The forwarding network then uses the FNwkSIntKey to verify the integrity (MIC) of uplink messages before it forwards the message to the serving network. The serving network then uses the SNwkSIncKey to verify the integrity of the network and to compute the MIC of downlink messages sent to the device.
+In LoRaWAN 1.1, the key used to check the integrity of LoRaWAN messages was split into two: FNwkSIntKey and SNwkSIntKey. This arrangement enables LoRaWAN network roaming where the device communicates with its "serving" LoRaWAN network by the way of a "forwarding" LoRaWAN network. The forwarding network then uses the FNwkSIntKey to verify the integrity (MIC) of uplink messages before it forwards the message to the serving network. The serving network then uses the SNwkSIncKey to verify the integrity of the network and to compute the MIC of downlink messages sent to the device.
 
 The SNwkSIntKey is a 128-bit symmetric key. In LoRaWAN 1.1 OTAA activation, the SNwkSIntKey is automatically derived upon a successful Join. In ABP activation the key must be manually configured into the device and the network.
 
