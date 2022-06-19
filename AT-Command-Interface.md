@@ -1096,6 +1096,8 @@ This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsne
 You can generate a new random NwkKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
+
+The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 ```
 
 ```txt
@@ -1118,6 +1120,8 @@ You can generate a new random AppKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
+
+The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
 ```txt
 AT$APPKEY?
@@ -1142,6 +1146,8 @@ You can generate a new random FNwkSIntKey with OpenSSL as follows:
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
 
+The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
+
 ```txt
 AT$FNWKSINTKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
@@ -1165,6 +1171,8 @@ You can generate a new random SNwkSIntKey with OpenSSL as follows:
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
 
+The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
+
 ```txt
 AT$SNWKSINTKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
@@ -1187,6 +1195,8 @@ You can generate a new random NwkSEncKey with OpenSSL as follows:
 ```sh
 openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d = -f 2
 ```
+
+The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
 ```txt
 AT$NWKSENCKEY?
