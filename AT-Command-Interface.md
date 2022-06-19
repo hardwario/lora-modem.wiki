@@ -1331,7 +1331,7 @@ The first represents the network type and is either "public" or "private". The s
 
 ```txt
 AT$SESSION?
-OK=public,OTAA,1.1.1,00000013,260C5A7F
++OK=public,OTAA,1.1.1,00000013,260C5A7F
 ```
 
 **Supported since**: v1.2.0
