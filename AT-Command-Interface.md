@@ -515,7 +515,7 @@ AT+ADR=0
 
 Get or set the data rate to be used by the device for uplink messages.
 
-The command accepts an integer index value within the range of 0 (inclusive) to 15 (inclusive). Each index value maps to a combination of modulation type, spread factor, and channel bandwidth. The mappings are defined in LoRaWAN regional parameters [RP002-1.0.1](https://lora-alliance.org/wp-content/uploads/2020/11/rp_2-1.0.1.pdf):
+The command accepts an integer index value within the range of 0 (inclusive) to 15 (inclusive). Each index value maps to a combination of modulation type, spread factor, and channel bandwidth. The mappings are defined in LoRaWAN regional parameters [RP002-1.0.3](https://lora-alliance.org/wp-content/uploads/2021/05/RP002-1.0.3-FINAL-1.pdf):
 
 | Index | AS923             | AU915             | CN470             | CN779             | EU433             | EU868             | KR920             | IN865             | US915             | RU864             |
 |-------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|-------------------|
