@@ -1038,7 +1038,7 @@ This command returns an extended version string which provides additional inform
 
 **8. Enabled regions**. This component lists all regions enabled in the modem firmware. Please note that this does not necessarily mean that all the listed regions are supported by the hardware (LoRa radio). If a region is listed here, its regional parameters are included in the modem firmware and the region can be activated with `AT+BAND`. It does NOT mean that the LoRa radio can operate in the band.
 
-**9. Build mode**. This component shows the build (compilation) mode of the firmware. It will be set to "debug" if the firmware has been compiled in debugging mode and to "release" if the firmware has been compiled in release mode. If the compilation mode cannot be determined, e.g., in custom builds, the string will be set to "?".
+**9. Build type**. This component shows the build (compilation) mode of the firmware. It will be set to "debug" if the firmware has been compiled in debugging mode and to "release" if the firmware has been compiled in release mode. If the compilation mode cannot be determined, e.g., in custom builds, the string will be set to "?".
 
 ```txt
 AT$VER?
