@@ -144,7 +144,11 @@ AT+REBOOT
 
 Re-initialize all modem parameters to factory defaults. Upon restoring all parameters, the modem automatically performs a reboot. A successful reset to factory defaults is signaled with `+EVENT=0,1`. A successful reboot is indicated with `+EVENT=0,0`.
 
-Since v1.1.0, `AT+FACNEW` does NOT reset the DevNonce value by default. The value from before the factory reset is preserved. This ensures that the device can rejoin the network with an OTAA Join upon factory reset. If you wish to reset the DevNonce value to zero during factory reset, use the variant `AT+FACNEW 1` (this is a custom extension). 
+This AT command takes an optional `flags` integer argument that can be used to select additional settings to reset to factory defaults. When omitted or set to 0, no additional settings will be reset. When bit 0 is set, the DevNonce setting will be reset to zero. When bit 1 is set, the DevEUI setting will also be reset to a default value. To reset both, invoke the command as `AT+FACNEW 3`.
+
+Since v1.1.0, `AT+FACNEW` does NOT reset the DevNonce setting by default. The value from before the factory reset is preserved. This ensures that the device can rejoin the network with an OTAA Join upon factory reset.
+
+Since v1.1.2, `AT+FACNEW` does NOT reset the device EUI (DevEUI) by default. If you wish to reset this setting, the bit 1 in the `flags` parameter must be set. The DevEUI is reset to a value derived from the MCU's unique ID, i.e., the factory default DevEUI value is different on each modem.
 
 ```txt
 AT+FACNEW
