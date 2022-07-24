@@ -1338,6 +1338,53 @@ AT$SESSION?
 +OK=public,OTAA,1.1.1,00000013,260C5A7F
 ```
 
-**Supported since**: v1.2.0
+**Supported since**: v1.1.2
 
 **See also**: [`AT+NWK`](#atnwk), [`AT+MODE`](#atmode), [`AT+NETID`](#atnetid), [`AT+DEVADDR`](#atdevaddr)
+
+# AT$CW
+
+Start continuous carrier wave (CW) transmission.
+
+This command takes three parameters `<frequency>,<power>,<time>` and activates the radio transmitter at the given center frequency (in Hz) with the given transmission power (in dBm) for the given number of seconds. The radio will transmit a continuous carrier wave only without modulation. The modem returns a `+OK` immediately to indicate that all parameters have acceptable values. The transmission continues until the modem emits a `+EVENT=9,0`.
+
+The modem also performs automatic reboot at the end of the transmission. This is indicated with a `+EVENT=0,0`.
+
+This command is primarily intended for device certification.
+
+```txt
+AT$CW 868300000,10,60
++OK
+
++EVENT=9,0
+
++EVENT=0,0
+```
+
+**Supported since**: v1.1.3
+
+**See also**: [`AT$CM`](#atcm)
+
+# AT$CM
+
+Start continuous modulated frequency shift keying (FSK) transmission.
+
+This command takes five comma-separated parameters `<frequency>,<deviation>,<datarate>,<power>,<time>` and starts a continuous modulated FSK transmission of alternating ones and zeroes. The parameter `frequency` determines the center (channel) frequency in Hz. The parameter `deviation` determines the frequency deviation for FSK in Hz. The parameter `datarate` determines the baud rate in Bd (typically 4800). The parameter `power` indicates the transmission power in dBm. The parameter `time` configures the transmission time in seconds. The modem returns a `+OK` immediately to indicate that all parameters have acceptable values. The transmission continues until the modem emits a `+EVENT=9,1`.
+
+The modem also performs automatic reboot at the end of the transmission. This is indicated with a `+EVENT=0,0`.
+
+This command is primarily intended for device certification.
+
+The following example starts an FSK transmission of ones and zeroes on the 868.3 MHz channel with a frequency deviation of 250 kHz and a 4800 baud rate. The data will be transmitted with 10 dBm for 60 seconds:
+```txt
+AT$CM 868300000,250000,4800,10,60
++OK
+
++EVENT=9,1
+
++EVENT=0,0
+```
+
+**Supported since**: v1.1.3
+
+**See also**: [`AT$CW`](#atcw)
