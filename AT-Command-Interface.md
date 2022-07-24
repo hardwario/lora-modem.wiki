@@ -1352,6 +1352,7 @@ The modem also performs automatic reboot at the end of the transmission. This is
 
 This command is primarily intended for device certification.
 
+The following example starts a continuous CW transmission on the 868.3 MHz channel with a transmission power of 10 dBm for 60 seconds:
 ```txt
 AT$CW 868300000,10,60
 +OK
