@@ -53,17 +53,19 @@ event        = %s"EVENT" "=" number "," number CRLF CRLF       ; See above for n
 ack          = (%s"ACK" / %s"NOACK") CRLF CRLF
 answer       = %s"ANS" "=" number [params] CRLF CRLF           ; See above for number and params
 ```
-| Event      | Meaning                       |
-|------------|-------------------------------|
-| +EVENT=0,0 | Modem rebooted                |
-| +EVENT=0,1 | Factory reset                 |
-| +EVENT=0,2 | Modem switched to bootloader  |
-| +EVENT=0,3 | Modem halted                  |
-| +EVENT=1,0 | Join failed                   |
-| +EVENT=1,1 | Join succeeded                |
-| +EVENT=2,0 | Server did not respond        |
-| +EVENT=2,1 | Received response from server |
-| +EVENT=2,2 | Uplink retransmitted          |
+| Event      | Meaning                                     |
+|------------|---------------------------------------------|
+| +EVENT=0,0 | Modem rebooted                              |
+| +EVENT=0,1 | Factory reset                               |
+| +EVENT=0,2 | Modem switched to bootloader                |
+| +EVENT=0,3 | Modem halted                                |
+| +EVENT=1,0 | Join failed                                 |
+| +EVENT=1,1 | Join succeeded                              |
+| +EVENT=2,0 | Server did not respond                      |
+| +EVENT=2,1 | Received response from server               |
+| +EVENT=2,2 | Uplink retransmitted                        |
+| +EVENT=9,0 | Continuous wave transmission ended          |
+| +EVENT=9,1 | Continuous modulated FSK transmission ended |
 
 The modem implements three types of AT commands: **getters**, **setters**, and **asynchronous**. A single AT command can support all three types simultaneously, or just a subset of the types.
 
