@@ -67,9 +67,9 @@ answer       = %s"ANS" "=" number [params] CRLF CRLF           ; See above for n
 | +EVENT=9,0 | Continuous wave transmission ended          |
 | +EVENT=9,1 | Continuous modulated FSK transmission ended |
 
-The modem implements three types of AT commands: **getters**, **setters**, and **asynchronous**. A single AT command can support all three types simultaneously, or just a subset of the types.
+The modem implements three types of AT commands: **getters**, **setters**, and **actions**. A single AT command can support all three types simultaneously, or just a subset of the types.
 
-**Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands returns a value immediately in the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters return a longer value on separate lines between the command and an `+OK` response which terminates the output, for example:
+**Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands return a value immediately with the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters and actions can return a longer value spreading over multiple lines between the AT command and an `+OK` response which terminates the output, for example:
 ```txt
 AT$CHANNELS?
 $CHANNELS: 0,902300000,0,0,3,0
@@ -80,9 +80,9 @@ $CHANNELS: 0,909100000,0,0,3,0
 
 **Setter** AT commands are of the form `AT<name>=<value>`, for example, `AT+UART=9600`. The syntax of the value is command-specific. Setter commands return no value via the `+OK` response. Setters are generally used to modify modem parameters. Since a setter must report the status of the operation immediately, they cannot be used to perform operations that require network communication.
 
-**Asynchronous** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An asynchronous command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some asynchronous commands also accept arbitrary data (payload) following the CR character that terminates the command. Asynchronous commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an asynchronous command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.
+**Action** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An action command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some action commands also accept arbitrary data (payload) following the CR character that terminates the command. Action commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an action command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.
 
-Two meta commands can be used to display a list of all AT commands implemented in the modem: `AT$HELP` and `AT+CLAC`. The first returns a list of all implemented AT commands followed by a short description of each. The second returns AT command names only. _Note that the output of `AT$HELP` and `AT+CLAC` is not terminated with `+OK`. That's an exception; these commands are meant to be used interactively from the terminal by the user._
+Two meta commands can be used to display a list of all AT commands implemented in the modem: `AT$HELP` and `AT+CLAC`. The first returns a list of all implemented AT commands followed by a short description of each. The second returns AT command names only. _Note: In firmware versions <= 1.1.3, `AT$HELP` and `AT+CLAC` do not terminate the output with `+OK`. In newer firmware versions the commands terminate the output with `+OK`._
 
 The modem implements two sets of AT commands. The commands that start with the prefix `AT+` are designed to be compatible with the AT commands implemented by the Murata Modem firmware in the [Type ABZ-93](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093) line of modules. The commands that start with the prefix `AT$` are custom extension AT commands designed specifically for this firmware. The extension commands generally provide additional functionality not found in the `AT+` set.
 
@@ -397,7 +397,7 @@ AT+JOINDC=0
 +OK
 ```
 
-**Supported since**: v1.1.0
+**Supported since**: 1.1.0
 
 **See also**: [`AT+JOIN`](#atjoin), [`AT+DUTYCYCLE`](#atdutycycle)
 
@@ -1028,7 +1028,7 @@ Show extended modem firmware version.
 
 This command returns an extended version string which provides additional information about the firmware. The string consists of nine comma-delimited components, from left to right:
 
-**1. Modem firmware version**. This component contains the version of the modem firmware. The version string has the following format: `v1.0.2-10-g08e86e66 (modified)`. `v1.0.2` represents the firmware release version. If the firmware is based on unreleased code from the `git` repository, a suffix like `-10-g08e86e66` will be present. The suffix includes the number of commits since the most recent release and the `git` commit id of the most recent commit (following `g`). The optional `(modified)` suffix indicates that the `git` clone the firmware was built from contained local (uncommitted) modifications.
+**1. Modem firmware version**. This component contains the version of the modem firmware. The version string has the following format: `1.0.2-10-g08e86e66 (modified)`. `1.0.2` represents the firmware release version. If the firmware is based on unreleased code from the `git` repository, a suffix like `-10-g08e86e66` will be present. The suffix includes the number of commits since the most recent release and the `git` commit id of the most recent commit (following `g`). The optional `(modified)` suffix indicates that the `git` clone the firmware was built from contained local (uncommitted) modifications.
 
 **2. Build date**. This component represents the build date and time of the firmware.
 
@@ -1048,8 +1048,10 @@ This command returns an extended version string which provides additional inform
 
 ```txt
 AT$VER?
-+OK=v1.0.2-10-g08e86e66 (modified),2022-May-07 16:11:42 EDT,v4.6.0-20-g0e4d8127,1.1.1,1.0.4,1.0.4,RP002-1.0.1,AS923 AU915 CN470 CN779 EU433 EU868 IN865 KR920 RU864 US915,release
++OK=1.0.2-10-g08e86e66 (modified),2022-May-07 16:11:42 EDT,4.6.0-20-g0e4d8127,1.1.1,1.0.4,1.0.4,RP002-1.0.1,AS923 AU915 CN470 CN779 EU433 EU868 IN865 KR920 RU864 US915,release
 ```
+
+_Note: In firmware versions <= 1.1.3 the modem firmware and LoRaMac-node version strings are prefixed with "v"._
 
 **See also**: [`AT+VER`](#atver)
 
@@ -1097,7 +1099,7 @@ AT$JOINEUI=0101010101010101
 
 Get or set the LoRaWAN 1.1 root network key (NwkKey). The NwkKey is a 128-bit symmetric key that is used to derive a network session key (NwkSKey) during LoRaWAN OTAA Join.
 
-This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the NwkKey only. It does not touch the AppKey. If you wish to configure both keys simultaenously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
+This AT command is designed for [LoRaWAN 1.1 activation](https://www.thethingsnetwork.org/docs/lorawan/end-device-activation/#over-the-air-activation-in-lorawan-11). Unlike `AT+APPKEY`, this command configures the NwkKey only. It does not touch the AppKey. If you wish to configure both keys simultaneously for LoRaWAN 1.0 activation, use `AT+APPKEY` instead.
 
 You can generate a new random NwkKey with OpenSSL as follows:
 ```sh
@@ -1325,7 +1327,7 @@ AT$CERT=1
 +OK
 ```
 
-**Supported since**: v1.1.0
+**Supported since**: 1.1.0
 
 # AT$SESSION
 
@@ -1340,7 +1342,7 @@ AT$SESSION?
 +OK=public,OTAA,1.1.1,00000013,260C5A7F
 ```
 
-**Supported since**: v1.1.2
+**Supported since**: 1.1.2
 
 **See also**: [`AT+NWK`](#atnwk), [`AT+MODE`](#atmode), [`AT+NETID`](#atnetid), [`AT+DEVADDR`](#atdevaddr)
 
@@ -1364,7 +1366,7 @@ AT$CW 868300000,10,60
 +EVENT=0,0
 ```
 
-**Supported since**: v1.1.3
+**Supported since**: 1.1.3
 
 **See also**: [`AT$CM`](#atcm)
 
@@ -1388,6 +1390,6 @@ AT$CM 868300000,250000,4800,10,60
 +EVENT=0,0
 ```
 
-**Supported since**: v1.1.3
+**Supported since**: 1.1.3
 
 **See also**: [`AT$CW`](#atcw)
