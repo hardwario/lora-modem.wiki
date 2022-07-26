@@ -74,9 +74,9 @@ The modem implements three types of AT commands: **getters**, **setters**, and *
 **Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands return a value immediately with the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters and actions can return a longer value spreading over multiple lines between the AT command and an `+OK` response which terminates the output, for example:
 ```txt
 AT$CHANNELS?
-$CHANNELS: 0,902300000,0,0,3,0
+0,902300000,0,0,3,0
 ...
-$CHANNELS: 0,909100000,0,0,3,0
+0,909100000,0,0,3,0
 +OK
 ```
 
@@ -1004,7 +1004,7 @@ AT+NETID=00000013
 Return a list of available channels and their parameters.
 
 This AT command provides additional information about each channel currently configured in the modem. The output is provided line-by-line, with one channel per line, and is terminated with `+OK`. The format of each line is as follows:
-`$CHANNELS: <enabled>,<frequency>,<RX1 frequency>,<min data rate>,<max data rate>,<band>`, where:
+`<enabled>,<frequency>,<RX1 frequency>,<min data rate>,<max data rate>,<band>`, where:
   * `<enabled>` is 1 if the channel is enabled and 0 if it is disabled;
   * `<frequency>` represents the center frequency of the channel in Hz;
   * `<RX1 frequency>` will be non-zero if an alternative RX1 frequency has been defined for the channel;
@@ -1021,6 +1021,8 @@ $CHANNELS: 1,868300000,0,0,5,1
 $CHANNELS: 1,868500000,0,0,5,1
 +OK
 ```
+
+_Note: In firmware versions <= 1.1.3 each output line was prefixed with "$CHANNELS: ". The prefix was dropped in later firmware versions._
 
 **See also**: [`AT+CHMASK`](#atchmask)
 
@@ -1065,10 +1067,12 @@ This is an internal AT command meant primarily to aid debugging. The output show
 
 ```txt
 AT$DBG
-$DBG: sleep_lock=0 stop_lock=8 radio_state=0
+sleep_lock=0 stop_lock=8 radio_state=0
 +OK
 ```
-_Note: This AT command is only available in debug builds of the firmware._
+_Note 1: This AT command is only available in debug builds of the firmware._
+
+_Note 2: In firmware versions <= 1.1.3 the output line was prefixed with "$DBG: ". The prefix was dropped in later firmware versions._
 
 # AT$HALT
 
