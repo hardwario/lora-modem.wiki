@@ -14,7 +14,9 @@ data    = 1*OCTET                         ; The number of octets is determined b
 ```
 The modem acknowledges all AT commands with a response. The following rules describe the general syntax of the response:
 ```abnf
-response = "+" (success / failure) CRLF CRLF
+response = inline-response / multi-line-response
+multi-line-response = 1*(response-line CRLF) "+" %s"OK" CRLF CRLF
+inline-response = "+" (success / failure) CRLF CRLF
 success  = %s"OK" ["=" value]
 failure  = %s"ERR" = code
 value    = 1*OCTET                        ; OCTET can expand to anything except CR and LF
