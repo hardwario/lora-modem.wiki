@@ -1395,3 +1395,43 @@ AT$CM 868300000,250000,4800,10,60
 **Supported since**: 1.1.3
 
 **See also**: [`AT$CW`](#atcw)
+
+# AT+CLAC
+
+List all supported AT commands.
+
+This AT command displays a list of all supported AT commands, one per line.
+
+```txt
+AT+CLAC
+AT+UART
+AT+VER
+...
+AT$HELP
++OK
+```
+
+_Note 1: Although this AT command starts with `AT+`, it is not part of the original Murata Modem firmware. It is a custom extension of the open firmware and the `AT+` prefix has been retained for compatibility with cellular modem AT command interfaces._
+
+_Note 2: In firmware versions <= 1.1.3 the output of this AT command was NOT terminated with `+OK`._
+
+**See also**: [`AT$HELP`](#athelp)
+
+# AT$HELP
+
+Show help text for all supported AT commands.
+
+This AT command lists all supported AT commands, one per line, and a short help text for each command.
+
+```txt
+AT$HELP
+AT+UART Configure UART interface
+AT+VER Firmware version and build time
+...
+AT$HELP This help
++OK
+```
+
+_Note: In firmware versions <= 1.1.3 the output of this AT command was NOT terminated with `+OK`._
+
+**See also**: [`AT+CLAC`](#atclac)
