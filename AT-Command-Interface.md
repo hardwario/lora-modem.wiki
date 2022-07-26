@@ -16,7 +16,7 @@ The modem acknowledges all AT commands with a response. The following rules desc
 ```abnf
 response           = inline-response / multiline-response
 inline-response    = "+" (success / failure) CRLF CRLF
-multiline-response = 1*(0*OCTET CRLF) "+" %s"OK" CRLF CRLF
+multiline-response = 1*(0*OCTET CRLF) %s"+OK" CRLF CRLF
 success            = %s"OK" ["=" value]
 failure            = %s"ERR" = code
 value              = 1*OCTET              ; OCTET can expand to anything except CR and LF
