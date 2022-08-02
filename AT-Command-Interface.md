@@ -188,7 +188,7 @@ AT+BAND=5
 
 _Note 1: Attempts to configure band 2, 3, or 4 in the original Murata Modem firmware return `+ERR=-15`. The open firmware can configure those bands (if enabled during build which is the default), but since the transceiver in the module only supports 868 MHz and 915 MHz bands, the module will not be able to transmit in those bands._
 
-_Note 2: Band number 9 has a different meaning in the original Murata Modem firmware and in the open firmware. In Murata Modem band 9 was a modified version of US915 designed to help devices cope with 8-channel gateways in older versions of LoRaWAN. Since this is no longer needed with recent LoRaWAN gateway, band 9 is assigned to RU864 in the open firmware._
+_Note 2: Band 9 has a different meaning in the original Murata Modem firmware and in the open firmware. In Murata Modem, band 9 was a modified version of US915 called US915-hybrid. That pseudo-region was designed to help devices cope with older 8-channel US915 gateways unable to configure a channel subset into the device. This trick is no longer needed with recent LoRaWAN gateways and band 9 is thus assigned to RU864 in the open firmware._
 
 # AT+CLASS
 
