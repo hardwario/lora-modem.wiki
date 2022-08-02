@@ -166,7 +166,8 @@ AT+FACNEW
 
 # AT+BAND
 
-Configure the region to be used by the modem. When used as a getter, the command returns the id (number) of the currently activated region. The following table summarizes the regions supported by the firmware. _Note: The transceiver in the Type ABZ module only supports 868 MHz and 915 MHz frequency bands. Thus, the module will not be able to transmit in, e.g., EU433 even though you could select the region in the firmware._
+Configure the region to be used by the modem. When used as a getter, the command returns the id (number) of the currently activated region. The following table summarizes the regions supported by the firmware.
+
 | ID     | 0     | 1     | 2     | 3     | 4     | 5     | 6     | 7     | 8     | 9     |
 |--------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
 | Region | AS923 | AU915 | CN470 | CN779 | EU433 | EU868 | KR920 | IN865 | US915 | RU864 |
@@ -184,6 +185,8 @@ AT+BAND=5
 
 +EVENT=0,0
 ```
+
+_Note: Attempts to configure band 2, 3, or 4 in the original Murata Modem firmware return `+ERR=-15`. The open firmware can configure those bands, but since the transceiver in the module only supports 868 MHz and 915 MHz bands, the module will not be able to transmit in those bands._
 
 # AT+CLASS
 
