@@ -1023,7 +1023,7 @@ AT+RSSITH=-60
 
 Configure carrier sense time (CST) for the listen before talk (LBT) feature.
 
-In regions that employ the listen before talk (LBT) feature (KR920 and selected AS923 channel plans), this AT command can be used to get or set the carrier sense time in milliseconds. The CST value represents the duration in milliseconds for which the receiver will listen on the channel to determine whether it is free before transmitting.
+In regions that employ the listen before talk (LBT) feature (KR920 and selected AS923 channel plans), this AT command can be used to get or set the carrier sense time (CST). The CST value represents the duration in milliseconds for which the receiver will listen on the channel to determine whether it is free before transmitting.
 
 If the currently active region does not use LBT, this AT command returns `+ERR=-17`. If the currently active region uses LBT but the selected channel plan does not (this is the case for most AS923 channel plans), the AT command returns 0.
 
