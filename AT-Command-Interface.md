@@ -980,7 +980,9 @@ Not yet implemented.
 
 Query the duty cycling state.
 
-If the end-device is configured in a region with duty cycling, has duty cycling enabled, and is currently enforcing a duty cycling quiet period, this AT command returns the number of milliseconds until the end of the quiet period. In all other cases the command returns 0. In other words, the end-device cannot transmit if this command returns a non-zero value.
+If the end-device is configured in a region with duty cycling, has duty cycling enabled, and is currently enforcing a duty cycling quiet period, this AT command returns the number of milliseconds until the end of the quiet period. In all other cases the command returns 0.
+
+The end-device cannot transmit as long as this AT command returns a non-zero value.
 
 ```txt
 AT+BACKOFF?
