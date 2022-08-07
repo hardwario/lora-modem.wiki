@@ -435,7 +435,7 @@ Query or configure RF channel parameters.
 
 When used as a getter, this AT command returns a list of all currently active RF channels. The format of the data is as follows:
 ```txt
-<count>[;<number>,<freq>,<min_dr>,<max_dr>...]
+<count>[;<number>,<freq>,<min_dr>,<max_dr>[;...]]
 ```
 The field `<count>` represents the total number of RF channels in the output. Individual RF channels are delimited with a semicolon. Each RF channel starts with the logical channel `<number>` counted from 0, followed by the channel's frequency in Hz, the minimum allowed data rate, and the maximum allowed data rate.
 
@@ -824,8 +824,36 @@ AT+CTX 5\rhello
 
 [1] LoRa Developer Portal, "[Data Packet Transmissions](https://lora-developers.semtech.com/documentation/tech-papers-and-guides/the-book/data-packet-transmissions)", Accessed: April 2022
 
-# ~~AT+MCAST~~
-Not yet implemented.
+# AT+MCAST
+
+Configure active multicast addresses and related security keys.
+
+When used as a getter, this AT command returns a list of all currently active multicast addresses:
+```txt
+AT+MCAST?
++OK=1;0,00E4304D,2B7E151628AED2A6ABF7158809CF4F3C,2B7E151628AED2A6ABF7158809CF4F3C
+```
+
+The format of the data is: `<count>[;<number>,<address>,<nwkskey>,<appskey>[;...]]`, where `<count>` represents the total number of addresses in the output. The data related to individual multicast addresses are delimited by semicolons. The field `<number>` represents the logical number of the address counted from 0, `<address>` is the 32-bit multicast address in a hexadecimal format with the most-significant byte printed first, `<nwkskey>` is the network session key and `<appskey>` is the application session key used for that address.
+
+When used as a setter, this AT command can be used to add, modify, or delete individual multicast addresses. To add a new multicast address, pick a logical number not shown in the output of `AT+MCAST?` and provide the multicast address and both keys, for example:
+```txt
+AT+MCAST=0,00E4304D,2B7E151628AED2A6ABF7158809CF4F3C,2B7E151628AED2A6ABF7158809CF4F3C
++OK
+```
+The first parameter is the logical number of the multicast address starting from 0. The second parameter is the 32-bit multicast address in a hexadecimal format with the most-significant byte sent first. The third parameters is the 128-bit network session key in a hexadecimal format. The fourth parameter is the 128-bit application session key in a hexadecimal format.
+
+To delete an active multicast address, set the address to `00000000` and omit the security keys:
+```txt
+AT+MCAST=0,00000000
++OK
+```
+
+_Note 1: The original Murata Modem firmware supports up to 8 multicast addresses. The open modem firmware supports only up to 4 multicast addresses._
+
+_Note 2: The ability to delete a multicast address by setting the address to 00000000 is an extension of the open firmware. This feature does not appear to be supported by the original Murata Modem firmware._
+
+**Supported since**: 1.2.0
 
 # AT+PUTX
 
