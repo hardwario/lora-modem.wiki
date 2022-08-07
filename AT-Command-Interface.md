@@ -186,7 +186,7 @@ AT+BAND=5
 +EVENT=0,0
 ```
 
-_Note 1: Attempts to configure bands 2, 3, or 4 in the original Murata Modem firmware return `+ERR=-15`. Since version 1.2.0, those bands are also disabled in the official build of the open firmware. However, the open firmware can configure those bands if explicitly enabled at build time. Since the transceiver in the module only supports 868 MHz and 915 MHz bands, the module may not be able to transmit in those bands._
+_Note 1: Attempts to configure bands 2, 3, or 4 in the original Murata Modem firmware return `+ERR=-15`. Since version 1.2.0, those bands are also disabled in the official build of the open firmware. However, the open firmware can configure those bands if explicitly enabled at build time. Note that the transceiver frontend in the TypeABZ module has been tuned for the 868 MHz and 915 MHz bands only._
 
 _Note 2: Band 9 has a different meaning in the original Murata Modem firmware and in the open firmware. In Murata Modem, band 9 was a modified version of US915 called US915-hybrid. That pseudo-region was designed to help devices cope with older 8-channel US915 gateways unable to configure a channel subset into the device. This trick is no longer needed with recent LoRaWAN gateways and band 9 is thus assigned to RU864 in the open firmware to keep the numbering consistent with the LoRaMac-node library._
 
