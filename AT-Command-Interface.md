@@ -362,7 +362,7 @@ The modem applies a small randomly generated delay before each retransmission in
 
 Please note that the number of retransmissions configured via `AT+REP` and `AT+RTYNUM` do not apply to OTAA Joins.
 
-This AT command takes two optional parameters: `AT+JOIN [<data_rate>[,<transmissions>]`. The first parameter controls the data rate used to transmit the Join request. The value must be between 0 and 15 and is region-specific. The default value is 0. The second parameter controls how many times the Join request is transmitted. This value must be between 1 and 16. The default value is 9. If you only wish to change the number of transmission, set the first parameter to 9 (the default).
+This AT command takes two optional parameters: `AT+JOIN [<data_rate>[,<transmissions>]]`. The first parameter controls the data rate used to transmit the Join request. The value must be between 0 and 15 and is region-specific. The default value is 0. The second parameter controls how many times the Join request will be transmitted. This value must be between 1 and 16. The default value is 9. If you only wish to change the number of transmissions, set the first parameter to 0 (the default).
     
 _The optional parameters are a custom extension of this firmware. They are not supported by the original Murata Modem firmware._
     
