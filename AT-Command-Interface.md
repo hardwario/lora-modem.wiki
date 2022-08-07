@@ -976,8 +976,20 @@ Not yet implemented.
 # ~~AT+CST~~
 Not yet implemented.
 
-# ~~AT+BACKOFF~~
-Not yet implemented.
+# AT+BACKOFF
+
+Query the duty cycling state.
+
+If the end-device is configured in a region with duty cycling, has duty cycling enabled, and is currently enforcing a duty cycling quiet period, this AT command returns the number of milliseconds until the end of the quiet period. In all other cases the command returns 0. In other words, the end-device cannot transmit if this command returns a non-zero value.
+
+```txt
+AT+BACKOFF?
++OK=0
+```
+
+**Available since**: 1.2.0
+
+**See also**: [`AT+DUTYCYCLE`](#atdutycycle)
 
 # AT+CHMASK
 
