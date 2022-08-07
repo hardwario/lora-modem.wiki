@@ -998,11 +998,44 @@ AT+MAXEIRP=30
 
 **See also**: [`AT+RFPOWER`](#atrfpower)
 
-# ~~AT+RSSITH~~
-Not yet implemented.
+# AT+RSSITH
 
-# ~~AT+CST~~
-Not yet implemented.
+Configure the RSSI free channel threshold for the listen before talk (LBT) feature.
+
+In regions that employ the listen before talk (LBT) feature (KR920 and selected AS923 channel plans), this AT command can be used to get or set the RSSI free channel threshold value in dBm. The RF channel is considered free (without carrier) if its RSSI is below the threshold.
+
+_Note: If the currently active region does not use LBT, this AT command returns `+ERR=-17`. If the region uses LBT but the selected channel plan does not (this is the case for more AS923 channel plans), the AT command returns 0.
+
+```txt
+AT+RSSITH?
++OK=-65
+
+AT+RSSITH=-60
++OK
+```
+
+**Supported since**: 1.2.0
+
+**See also**: [`AT+CST`](#atcst)
+
+
+# AT+CST
+
+Configure carrier sense time (CST) for the listen before talk (LBT) feature.
+
+_Note: If the currently active region does not use LBT, this AT command returns `+ERR=-17`.
+
+```txt
+AT+CST?
++OK=6
+
+AT+CST=7
++OK
+```
+
+**Supported since**: 1.2.0
+
+**See also**: [`AT+RSSITH`](#atrssith)
 
 # AT+BACKOFF
 
