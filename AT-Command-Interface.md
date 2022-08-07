@@ -589,13 +589,13 @@ AT+DELAY=5000,6000,5000,6000
 
 # AT+ADRACK
 
-Configure how often to verify that the network still receives the device's uplinks.
+Configure how often to verify that the network can still hear the device.
 
-When the device has adaptive data rate (ADR) enabled, the network server can configure a lower transmission power or a more efficient data rate into the device to optimize power consumption and channel utilization. In this case, the device needs to periodically verify that the network can still receive its uplinks with these settings. To request an uplink confirmation, the device sets the `ADRAckReq` bit in the uplink after every `ADR_ACK_LIMIT` uplinks not confirmed by the network. The network is required to respond with a downlink frame within the next `ADR_ACK_DELAY` frames. If the downlink is not received, the device assumes the network cannot hear its uplinks and reverts the settings configured through ADR.
+With the adaptive data rate (ADR) enabled, the network server can configure a lower transmission power or a more efficient data rate into the end-device, e.g., to optimize power consumption or channel utilization. In this case, the device needs to periodically verify that the network can still receive its uplinks by requesting periodic confirmations. To request a confirmation, the device sets the `ADRAckReq` bit after every `ADR_ACK_LIMIT` unconfirmed uplinks. The network is required to respond with a downlink within the next `ADR_ACK_DELAY` frames. If the downlink is not received, the device assumes the network cannot receive its transmissions and reverts the settings configured through ADR.
 
-This AT command can be used to get or set the `ADR_ACK_LIMIT` and `ADR_ACK_DELAY` parameters. The command takes two comma-delimited values. The first value represents `ADR_ACK_LIMIT`. The second value represents `ADR_ACK_DELAY`. Both values are in terms of number of frames.
+This AT command can be used to get or set the `ADR_ACK_LIMIT` and `ADR_ACK_DELAY` parameters. The command takes and returns two comma-delimited values. The first value represents `ADR_ACK_LIMIT`. The second value represents `ADR_ACK_DELAY`. Both values are in terms of number of uplink frames.
 
-The default value is `64,32`, i.e., the device requests confirmation every 64 unconfirmed uplinks and assumes that the network will schedule a downlink within the next 32 frames.
+The default value is `64,32`, i.e., the device requests a downlink every 64 unconfirmed uplinks and expects the downlink to arrive within the next 32 frames.
 
 ```txt
 AT+ADRACK?
