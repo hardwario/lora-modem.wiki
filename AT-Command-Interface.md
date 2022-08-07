@@ -597,6 +597,8 @@ This AT command can be used to get or set the `ADR_ACK_LIMIT` and `ADR_ACK_DELAY
 
 The default value is `64,32`, i.e., the device requests a downlink every 64 unconfirmed uplinks and expects the downlink to arrive within the next 32 frames.
 
+_Note: The network server can override the values configured with this AT command through ADR._
+
 ```txt
 AT+ADRACK?
 +OK=64,32
