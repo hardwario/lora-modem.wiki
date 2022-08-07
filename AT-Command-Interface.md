@@ -1004,7 +1004,7 @@ Configure the RSSI free channel threshold for the listen before talk (LBT) featu
 
 In regions that employ the listen before talk (LBT) feature (KR920 and selected AS923 channel plans), this AT command can be used to get or set the RSSI free channel threshold value in dBm. The RF channel is considered free (without carrier) if its RSSI is below the threshold.
 
-_Note: If the currently active region does not use LBT, this AT command returns `+ERR=-17`. If the region uses LBT but the selected channel plan does not (this is the case for more AS923 channel plans), the AT command returns 0._
+If the currently active region does not use LBT, this AT command returns `+ERR=-17`. If the currently active region uses LBT but the selected channel plan does not (this is the case for most AS923 channel plans), the AT command returns 0.
 
 ```txt
 AT+RSSITH?
