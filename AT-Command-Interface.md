@@ -350,18 +350,22 @@ AT+APPKEY=2B7E151628AED2A6ABF7158809CF4F3C
 
 Join LoRaWAN network in over-the-air-activation (OTAA) mode.
 
-If the modem is in OTAA mode (AT+MODE=1), this command sends a Join LoRaWAN request to the network (Join Server). The Join request will be sent with data rate 0. If the modem is in ABP mode (AT+MODE=0), this command does nothing.
+If the modem is in OTAA mode (AT+MODE=1), this command sends a Join LoRaWAN request to the network (Join Server). If the modem is in ABP mode (AT+MODE=0), this command does nothing.
 
 This is an asynchronous command. The modem responds with `+OK` or `+ERR` immediately. An ok response indicates that the Join request was successfully enqueued and could be sent. An error response indicates that the modem could not send a Join request at this time, e.g., due to duty cycling restrictions or some other operation in progress.
 
 Upon receiving a Join accept from the Join Server, the modem sends `+EVENT=1,1`. If the Join Server does not respond in time, the modem sends `+EVENT=1,0` to the application to indicate that the Join request timed out.
 
-Since lora-modem-abz 1.1.0, Join requests are retransmitted up to eight times. Thus, a single `AT+JOIN` can generate up to nine Join transmissions in total. This also means that it will take longer to receive an `+EVENT=1,{0,1}`, up to a minute if no Join answer is received from the network. The default number of Join transmissions is set to nine to make sure that the Join is transmitted at least once in each eight-channel subband in regions that use all 64 channels such as US915, plus one extra transmission in the 500 kHz channel subband.
-    
-Please note that the number of retransmissions configured via `AT+REP` and `AT+RTYNUM` do not apply to OTAA Joins. The application can control the maximum number of Join retransmissions via an optional parameter to `AT+JOIN`. To disable retransmissions use `AT+JOIN 0`. To only retransmit once use `AT+JOIN 1`, etc. The maximum number of retransmissions that can be configured via the optional parameter is 15. _This parameter is a custom extension of this firmware and is not supported by the original Type ABZ firmware._
-    
+Since firmware version 1.1.0, Join requests are transmitted up to nine times. This also means that it will take longer to receive an `+EVENT=1,{0,1}`, up to a minute if no Join answer is received from the network. The default number of Join transmissions is set to nine to make sure that the Join is transmitted at least once in each eight-channel sub-band in regions that use all 64 channels, such as US915, plus one extra transmission in the 500 kHz channel sub-band.
+
 The modem applies a small randomly generated delay before each retransmission in accordance with Section 7 of LoRaWAN Specification v1.1. The random number generator is seeded from the LoRa radio which generates a random seed on each device. The random delay is between 100 ms and 500 ms.
 
+Please note that the number of retransmissions configured via `AT+REP` and `AT+RTYNUM` do not apply to OTAA Joins.
+
+This AT command takes two optional parameters: `AT+JOIN [<data_rate>[,<transmissions>]`. The first parameter controls the data rate used to transmit the Join request. The value must be between 0 and 15 and is region-specific. The default value is 0. The second parameter controls how many times the Join request is transmitted. This value must be between 1 and 16. The default value is 9. If you only wish to change the number of transmission, set the first parameter to 9 (the default).
+    
+_The optional parameters are a custom extension of this firmware. They are not supported by the original Murata Modem firmware._
+    
 _Note: Join requests are subject to additional duty cycling restrictions even in regions that otherwise do not use duty cycling. See the documentation for `AT+JOINDC` for more details._
 
 ```txt
