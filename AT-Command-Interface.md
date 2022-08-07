@@ -150,9 +150,9 @@ Re-initialize all modem parameters to factory defaults. Upon restoring all param
 
 This AT command takes an optional `flags` integer argument that can be used to select additional settings to reset to factory defaults. When omitted or set to 0, no additional settings will be reset. When bit 0 is set, the DevNonce setting will be reset to zero. When bit 1 is set, the DevEUI setting will also be reset to a default value. To reset both, invoke the command as `AT+FACNEW 3`.
 
-Since v1.1.0, `AT+FACNEW` does NOT reset the DevNonce setting by default. The value from before the factory reset is preserved. This ensures that the device can rejoin the network with an OTAA Join upon factory reset.
+Since 1.1.0, `AT+FACNEW` does NOT reset the DevNonce setting by default. The value from before the factory reset is preserved. This ensures that the device can rejoin the network with an OTAA Join upon factory reset.
 
-Since v1.1.2, `AT+FACNEW` does NOT reset the device EUI (DevEUI) by default. If you wish to reset this setting, the bit 1 in the `flags` parameter must be set. The DevEUI is reset to a value derived from the MCU's unique ID, i.e., the factory default DevEUI value is different on each modem.
+Since 1.1.2, `AT+FACNEW` does NOT reset the device EUI (DevEUI) by default. If you wish to reset this setting, the bit 1 in the `flags` parameter must be set. The DevEUI is reset to a value derived from the MCU's unique ID, i.e., the factory default DevEUI value is different on each modem.
 
 ```txt
 AT+FACNEW
@@ -356,7 +356,7 @@ This is an asynchronous command. The modem responds with `+OK` or `+ERR` immedia
 
 Upon receiving a Join accept from the Join Server, the modem sends `+EVENT=1,1`. If the Join Server does not respond in time, the modem sends `+EVENT=1,0` to the application to indicate that the Join request timed out.
 
-Since lora-modem-abz v1.1.0, Join requests are retransmitted up to eight times. Thus, a single `AT+JOIN` can generate up to nine Join transmissions in total. This also means that it will take longer to receive an `+EVENT=1,{0,1}`, up to a minute if no Join answer is received from the network. The default number of Join transmissions is set to nine to make sure that the Join is transmitted at least once in each eight-channel subband in regions that use all 64 channels such as US915, plus one extra transmission in the 500 kHz channel subband.
+Since lora-modem-abz 1.1.0, Join requests are retransmitted up to eight times. Thus, a single `AT+JOIN` can generate up to nine Join transmissions in total. This also means that it will take longer to receive an `+EVENT=1,{0,1}`, up to a minute if no Join answer is received from the network. The default number of Join transmissions is set to nine to make sure that the Join is transmitted at least once in each eight-channel subband in regions that use all 64 channels such as US915, plus one extra transmission in the 500 kHz channel subband.
     
 Please note that the number of retransmissions configured via `AT+REP` and `AT+RTYNUM` do not apply to OTAA Joins. The application can control the maximum number of Join retransmissions via an optional parameter to `AT+JOIN`. To disable retransmissions use `AT+JOIN 0`. To only retransmit once use `AT+JOIN 1`, etc. The maximum number of retransmissions that can be configured via the optional parameter is 15. _This parameter is a custom extension of this firmware and is not supported by the original Type ABZ firmware._
     
@@ -587,8 +587,27 @@ AT+DELAY=5000,6000,5000,6000
 
 **See also**: [`AT+JOIN`](#atjoin)
 
-# ~~AT+ADRACK~~
-Not yet implemented.
+# AT+ADRACK
+
+Configure how often to verify that the network still receives the device's uplinks.
+
+When the device has adaptive data rate (ADR) enabled, the network server can configure a lower transmission power or a more efficient data rate into the device to optimize power consumption and channel utilization. In this case, the device needs to periodically verify that the network can still receive its uplinks with these settings. To request an uplink confirmation, the device sets the `ADRAckReq` bit in the uplink after every `ADR_ACK_LIMIT` uplinks not confirmed by the network. The network is required to respond with a downlink frame within the next `ADR_ACK_DELAY` frames. If the downlink is not received, the device assumes the network cannot hear its uplinks and reverts the settings configured through ADR.
+
+This AT command can be used to get or set the `ADR_ACK_LIMIT` and `ADR_ACK_DELAY` parameters. The command takes two comma-delimited values. The first value represents `ADR_ACK_LIMIT`. The second value represents `ADR_ACK_DELAY`. Both values are in terms of number of frames.
+
+The default value is `64,32`, i.e., the device requests confirmation every 64 unconfirmed uplinks and assumes that the network will schedule a downlink within the next 32 frames.
+
+```txt
+AT+ADRACK?
++OK=64,32
+
+AT+ADRACK=64,32
++OK
+```
+
+**Supported since**: 1.2.0
+
+**See also**: [`AT+ADR`](#atadr)
 
 # AT+RX2
 
@@ -841,7 +860,7 @@ Return current uplink and downlink frame counters.
 
 The format of the returned value is: `<uplink>,<downlink>`. Each counter is an unsigned 32-bit integer. The downlink counter is selected based on the LoRaWAN protocol version used by the network server for the device. If your device uses LoRaWAN 1.0 then the downlink counter contains the value of `FCntDown` which increments for all downlinks in LoRaWAN 1.0. If your device uses LoRaWAN 1.1 then the downlink counter contains the value of `AFCntDown` which is only incremented for downlinks with a non-zero port number, i.e., downlink messages carrying application payload.
 
-The downlink counter value of 4294967295 (UINT32_MAX) indicates that no downlink has been received yet. Since v1.1.0 the firmware returns 0 instead to remain compatible with the original Murata Modem firmware.
+The downlink counter value of 4294967295 (UINT32_MAX) indicates that no downlink has been received yet. Since 1.1.0 the firmware returns 0 instead to remain compatible with the original Murata Modem firmware.
 
 ```txt
 AT+FRMCNT?
