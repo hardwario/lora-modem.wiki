@@ -1021,9 +1021,9 @@ Please note that the output may not include all channels. The channels that are 
 
 ```txt
 AT$CHANNELS?
-$CHANNELS: 1,868100000,0,0,5,1
-$CHANNELS: 1,868300000,0,0,5,1
-$CHANNELS: 1,868500000,0,0,5,1
+1,868100000,0,0,5,1
+1,868300000,0,0,5,1
+1,868500000,0,0,5,1
 +OK
 ```
 
