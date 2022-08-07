@@ -429,8 +429,29 @@ AT+LNCHECK
 +ANS=2,26,2
 ```
 
-# ~~AT+RFPARAM~~
-Not yet implemented.
+# AT+RFPARAM
+
+Query or configure RF channel parameters.
+
+When used as a getter, this AT command returns a list of all currently active RF channels. The format of the data is as follows:
+```txt
+<count>[;<number>,<freq>,<min_dr>,<max_dr>...]
+```
+The field `<count>` represents the total number of RF channels in the output. Individual RF channels are delimited with a semicolon. Each RF channel starts with the logical channel `<number>` counted from 0, followed by the channel's frequency in Hz, the minimum allowed data rate, and the maximum allowed data rate.
+
+When used as a setter, this AT command can be used to configure the parameters of an individual RF channel. The setter takes three parameters delimited by commas: `<number>`,`<freq>`,`<min_dr>`,`<max_dr>`, where number is the logical number of the channel counted from 0, `<freq>` is the center frequency of the channel, `<min_dr>` is the minimum data rate and `<max_dr>` is the maximum data rate. Note that you can configure a new RF channel by using a logical channel number that does not appear in the output of `AT+RFPARAM?`. The maximum logical number is region-specific. To delete an existing channel, set its center frequency to 0 Hz.
+
+```txt
+AT+RFPARAM?
++OK=3;0,868100000,0,5;1,868300000,0,5;2,868500000,0,5
+
+AT+RFPARAM=3,867100000,0,5
++OK
+```
+
+**Supported since**: 1.2.0
+
+**See also**: [`AT+CHMASK`](#atchmask), [`AT+DR`](#atdr)
 
 # AT+RFPOWER
 
