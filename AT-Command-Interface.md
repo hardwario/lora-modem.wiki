@@ -447,9 +447,9 @@ When used as a setter, this AT command can be used to configure the parameters o
 
 To configure a new RF channel, pick a logical channel number that does not appear in the output of `AT+RFPARAM?`.
 
-To delete an existing channel, set its center frequency to 0 Hz.
+To delete an existing channel, specify only the channel's logical number and omit all other parameters: `AT+RFPARAM=<number>`. This operation is a custom extension of the open firmware and may not be supported by the original Murata Modem firmware. 
 
-The maximum number of active logical channels is region-specific.
+The maximum number of active RF channels is region-specific.
 
 ```txt
 AT+RFPARAM?
