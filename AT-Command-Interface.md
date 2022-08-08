@@ -847,15 +847,15 @@ AT+MCAST=0,00E4304D,2B7E151628AED2A6ABF7158809CF4F3C,2B7E151628AED2A6ABF7158809C
 ```
 The first parameter is the logical number of the multicast address starting from 0. The second parameter is the 32-bit multicast address in a hexadecimal format with the most-significant byte sent first. The third parameter is the 128-bit network session key in a hexadecimal format. The fourth parameter is the 128-bit application session key in a hexadecimal format.
 
-To delete an active multicast address, set the address to `00000000` and omit the security keys:
+To delete an active multicast address, specify only the address' logical number and omit all other parameters:
 ```txt
-AT+MCAST=0,00000000
+AT+MCAST=0
 +OK
 ```
 
 _Note 1: The original Murata Modem firmware supports up to 8 multicast addresses. The open modem firmware supports only up to 4 multicast addresses._
 
-_Note 2: The ability to delete a multicast address by setting the address to 00000000 is an extension of the open firmware. This feature does not appear to be supported by the original Murata Modem firmware._
+_Note 2: The ability to delete a multicast address is an extension of the open firmware. This feature does not appear to be supported by the original Murata Modem firmware._
 
 **Supported since**: 1.2.0
 
