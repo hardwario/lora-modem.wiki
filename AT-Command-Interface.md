@@ -443,7 +443,7 @@ When used as a getter, this AT command returns a list of all currently active RF
 ```
 The field `<count>` represents the total number of RF channels in the output. Individual RF channels are delimited with a semicolon. Each RF channel starts with the logical channel `<number>` counted from 0, followed by the channel's frequency in Hz, the minimum allowed data rate, and the maximum allowed data rate.
 
-When used as a setter, this AT command can be used to configure the parameters of an individual RF channel. The setter takes three parameters delimited by commas: `<number>`,`<freq>`,`<min_dr>`,`<max_dr>`, where number is the logical number of the channel counted from 0, `<freq>` is the center frequency of the channel, `<min_dr>` is the minimum data rate and `<max_dr>` is the maximum data rate.
+When used as a setter, this AT command can be used to configure the parameters of an individual RF channel. The setter takes three parameters delimited by commas: `<number>`,`<freq>`,`<min_dr>`,`<max_dr>`, where number is the logical number of the channel counted from 0, `<freq>` is the center frequency of the channel, `<min_dr>` is the minimum data rate and `<max_dr>` is the maximum data rate. Note that not all channels can be configured. Each region reserves a small number of channels with low logical numbers that cannot be reconfigured.
 
 To configure a new RF channel, pick a logical channel number that does not appear in the output of `AT+RFPARAM?`.
 
