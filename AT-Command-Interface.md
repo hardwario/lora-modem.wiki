@@ -107,16 +107,15 @@ AT+UART=9600
 
 # AT+VER
 
-Return the emulated version of Murata Modem firmware and the build date of the (open) firmware.
+Return the version and build date of the emulated Murata Modem firmware.
 
-The `AT+` commands implemented by the open firmware emulate a certain version of the Murata Modem firmware shipped with Type ABZ modules. The version string returned by this AT command indicates which version is being emulated. The only currently emulated Murata Modem firmware version is 1.1.06.
-The syntax of the build date value is also designed to be compatible with the Murata Modem firmware.
+The `AT+` commands implemented by the open firmware emulate a certain version of the Murata Modem firmware shipped with Type ABZ modules. The string returned by this AT command indicates which Murata Modem version is being emulated. Both the version and the build date are intentionally set to match the emulated Murata Modem. The only currently emulated Murata Modem firmware version is 1.1.06.
 
-To obtain the (real) version of the open firmware, use the command `AT$VER` instead.
+To obtain the real version of the open firmware, use the command `AT$VER` instead.
 
 ```txt
 AT+VER?
-+OK=1.1.06,Mar 31 2022 12:35:07
++OK=1.1.06,Aug 24 2020 16:11:57
 ```
 
 **See also**: [`AT$VER`](#atver-1)
