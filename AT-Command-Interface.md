@@ -1064,33 +1064,35 @@ AT+BACKOFF?
 
 Get or set the LoRaWAN channel mask.
 
-The LoRaWAN channel mask determines the set of channels the modem is allowed to use to transmit uplinks. In the AT interface, the channel mask is represented with a hexadecimal string where each bit corresponds to one channel. When the bit is set to 1, the corresponding channel is enabled. When the bit is set to 0, the corresponding channel is disabled. The length of the string is fixed and depends on the region (see the below table). The left-most byte in the string represents channels 0-8. The least significant bit within the byte represents channel 0. Thus, the string `030000000000000000000000` enables channels 0 and 1 only. A valid channel mask must have at least two channels enabled.
+The LoRaWAN channel mask determines the set of channels the modem is allowed to use to transmit uplinks. The length of the channel mask (maximum number of supported channels) depends on the active region. Most regions can activate up to 16 channels, AU915 and US915 can activate up to 72 channels, CN470 can activate 96 channels. See the table below for channel mask sizes and default values for each region.
+
+In the AT interface, a channel mask is represented with a hexadecimal string where each bit corresponds to one channel. When the bit is set to 1, the corresponding channel is enabled. When the bit is set to 0, the corresponding channel is disabled. The left-most byte in the string represents channels 0-8. The least significant bit within the byte represents channel 0. Thus, the channel mask `0300` enables channels 0 and 1 only. A channel mask must have at least two channels enabled in order to be valid.
 
 Please note that the channel mask can be updated by the network server in a Join answer.
 
-The length and default value of the channel mask depends on the active region:
-| Region | Channel mask             |
-|--------|--------------------------|
-| AS923  | 0300                     |
-| AU915  | FFFFFFFFFFFFFFFFFF000000 |
-| CN470  | FFFFFFFFFFFFFFFF00000000 |
-| CN779  | 0700                     |
-| EU433  | 0700                     |
-| EU868  | 0700                     |
-| KR920  | 0700                     |
-| IN865  | 0700                     |
-| US915  | FFFFFFFFFFFFFFFFFF000000 |
-| RU864  | 0300                     |
+The size and default value of the channel mask depending on the active region:
+| Region | Default channel mask     | Max. channels |
+|--------|--------------------------|---------------|
+| AS923  | 0300                     | 16            |
+| AU915  | FFFFFFFFFFFFFFFFFF       | 72            |
+| CN470  | FFFFFFFFFFFFFFFF00000000 | 96            |
+| CN779  | 0700                     | 16            |
+| EU433  | 0700                     | 16            |
+| EU868  | 0700                     | 16            |
+| KR920  | 0700                     | 16            |
+| IN865  | 0700                     | 16            |
+| US915  | FFFFFFFFFFFFFFFFFF       | 72            |
+| RU864  | 0300                     | 16            |
 
 ```txt
 AT+CHMASK?
-+OK=FFFFFFFFFFFFFFFFFF000000
++OK=FFFFFFFFFFFFFFFFFF
 
-AT+CHMASK=00FF000000000000000000000
+AT+CHMASK=00FF00000000000000
 +OK
 ```
 
-**See also**: [`AT$CHANNELS`](#atchannels), [`AT$CHMASK`](#atchmask-1)
+**See also**: [`AT$CHMASK`](#atchmask-1)
 
 
 # AT+RTYNUM
