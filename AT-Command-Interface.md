@@ -50,10 +50,10 @@ An `+OK` response indicates that the command was understood and has been accepte
 The modem also generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
 ```abnf
 notification = "+" (recv / event / ack / answer)
-recv         = %s"RECV" "=" number "," number CRLF CRLF [data] ; See above for number and data
-event        = %s"EVENT" "=" number "," number CRLF CRLF       ; See above for number
+recv         = %s"RECV" "=" number "," number CRLF CRLF [data] CRLF ; See above for number and data
+event        = %s"EVENT" "=" number "," number CRLF CRLF            ; See above for number
 ack          = (%s"ACK" / %s"NOACK") CRLF CRLF
-answer       = %s"ANS" "=" number [params] CRLF CRLF           ; See above for number and params
+answer       = %s"ANS" "=" number [params] CRLF CRLF                ; See above for number and params
 ```
 | Event      | Meaning                                     |
 |------------|---------------------------------------------|
