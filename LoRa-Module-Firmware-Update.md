@@ -19,7 +19,7 @@ bcf flash --device </dev/ttyUSBx> --unprotect --slow <firmware.bin>
 where `firmware.bin` is the firmware binary file you wish to flash and `/dev/ttyUSBx` is the character device for your USB-UART converter. 
 
 The proprietary Murata firmware protects the system flash memory on first boot. If you are replacing the proprietary firmware, the command line option `--unprotect` is necessary to unlock the flash before the update. The command line option `--slow` configures `bcf` with the baud rate 115200 which gives more reliable results. If everything goes well, the `bcf` tool should show the following:
-```txt
+```
 Unprotect Read  OK
 Unprotect Write OK
 Erase  [####################] 100.0%
