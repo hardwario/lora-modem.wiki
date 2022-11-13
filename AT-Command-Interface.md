@@ -82,7 +82,7 @@ The `+ANS` notification is currently only generated in response to LoRaWAN MAC l
 The modem implements three types of AT commands: **getters**, **setters**, and **actions**. A single AT command can support all three types simultaneously, or just a subset of the types.
 
 **Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands return a value immediately with the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters and actions can return a longer value spreading over multiple lines between the AT command and an `+OK` response which terminates the output, for example:
-```txt
+```
 AT$CHANNELS?
 0,902300000,0,0,3,0
 ...
@@ -106,7 +106,7 @@ Configure the baud rate of the AT interface UART port. This command can only be 
 
 The default configuration of the UART port after factory reset is 19200 8N1.
 
-```txt
+```
 AT+UART?
 +OK=19200,8,1,0,0
 
@@ -123,7 +123,7 @@ The `AT+` commands implemented by the open firmware emulate a certain version of
 
 To obtain the real version of the open firmware, use the command `AT$VER` instead.
 
-```txt
+```
 AT+VER?
 +OK=1.1.06,Aug 24 2020 16:11:57
 ```
@@ -133,7 +133,7 @@ AT+VER?
 # AT+DEV
 
 Return the model of the Type ABZ module hardware. This command always returns the string "ABZ".
-```txt
+```
 AT+DEV?
 +OK=ABZ
 ```
@@ -146,7 +146,7 @@ This command can be used to restart the modem. By default (when invoked without 
 
 To perform a hard restart without waiting for anything, the application can invoke the command as `AT+REBOOT 1`. In this case, the modem will restart immediately. Note that the modem does NOT return a `+OK` in this case. The modem sends a `+EVENT=0,0` upon hard restart. _The hard restart option is a custom extension not present in the original Type ABZ firmware_.
 
-```txt
+```
 AT+REBOOT
 +OK
 
@@ -163,7 +163,7 @@ Since 1.1.0, `AT+FACNEW` does NOT reset the DevNonce setting by default. The val
 
 Since 1.1.2, `AT+FACNEW` does NOT reset the device EUI (DevEUI) by default. If you wish to reset this setting, the bit 1 in the `flags` parameter must be set. The DevEUI is reset to a value derived from the MCU's unique ID, i.e., the factory default DevEUI value is different on each modem.
 
-```txt
+```
 AT+FACNEW
 +OK
 
@@ -183,7 +183,7 @@ Configure the region to be used by the modem. When used as a getter, the command
 
 When you select the same region as the currently active region, the modem will only respond with `+OK`. When you select a different region, the modem will perform a partial factory reset indicated by `+EVENT=0,1`, followed by a reboot indicated by `+EVENT=0,0`. A partial factory reset configures factory defaults for most LoRaWAN-related parameters, but leaves security keys, the DevNonce value, and system parameters such as the UART port baud rate unmodified.
 
-```txt
+```
 AT+BAND?
 +OK=8
 
@@ -212,7 +212,7 @@ The following table summarizes the supported classes and their IDs.
 
 The LoRaWAN class of the device can only be switched while the device is idle, i.e., when the device has no uplink or downlink operation in progress.
 
-```txt
+```
 AT+CLASS?
 +OK=0
 
@@ -226,7 +226,7 @@ AT+CLASS=2
 
 Configure or query the LoRaWAN network activation mode to be used by the device. The value 1 switches the modem into the over the air activation (OTAA) mode. The value 0 switches the modem into the activation by provisioning (ABP) mode. The default mode is ABP.
 
-```txt
+```
 AT+MODE?
 +OK=0
 
@@ -252,7 +252,7 @@ In the AT command interface, the DevAddr is encoded in a hexadecimal format with
 
 Upon factory reset, and whenever the DevAddr consists of all zeroes, the modem generates a random DevAddr in the second range from above during start.
 
-```txt
+```
 AT+DEVADDR?
 +OK=00C86190
 
@@ -266,7 +266,7 @@ Configure the LoRaWAN device EUI (DevEUI). The DevEUI is a 64-bit globally uniqu
 
 *Note: In the original Type ABZ firmware factory reset does not change the DevEUI. Our implementation restores the DevEUI to the value derived from the unique MCU identifier.*
 
-```txt
+```
 AT+DEVEUI?
 +OK=3632313961398608
 
@@ -280,7 +280,7 @@ Query or set the LoRaWAN AppEUI. In recent LoRaWAN specifications, the parameter
 
 The default value is 0101010101010101.
 
-```txt
+```
 AT+DEVEUI?
 +OK=0101010101010101
 
@@ -304,7 +304,7 @@ When used to obtain the currently configured value, the command returns the valu
 
 In the AT command interface the key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
-```txt
+```
 AT+NWKSKEY?
 +OK=0EBE7178CC09F92B6F66C641AC8E89EF
 
@@ -324,7 +324,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 
 In the AT command interface the key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
-```txt
+```
 AT+APPSSKEY?
 +OK=0EBE7178CC09F92B6F66C641AC8E89EF
 
@@ -345,7 +345,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 
 When used to obtain the currently configured value, the command returns the value of AppKey.
 
-```txt
+```
 AT+APPKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
 
@@ -377,7 +377,7 @@ _The optional parameters are a custom extension of this firmware. They are not s
     
 _Note: Join requests are subject to additional duty cycling restrictions even in regions that otherwise do not use duty cycling. See the documentation for `AT+JOINDC` for more details._
 
-```txt
+```
 AT+JOIN
 +OK
 
@@ -409,7 +409,7 @@ This AT command can be used to enable or disable the additional Join duty cyclin
 
 Join duty cycling is enabled by default in all regions, irrespective of whether the region (band) enforces RF duty cycling. This settings is independent of `AT+DUTYCYCLE`. Disabling one does not disable the other and vice versa.
 
-```txt
+```
 AT+JOINDC?
 +OK=1
 
@@ -433,7 +433,7 @@ The gw-count value represents the number of gateways that successfully received 
 
 _Note: Link check requests are not retransmitted. The modem will send only one link check request for each `AT+LNCHECK`._
 
-```txt
+```
 AT+LNCHECK
 +OK
 
@@ -447,7 +447,7 @@ AT+LNCHECK
 Query or configure RF channel parameters.
 
 When used as a getter, this AT command returns a list of all currently active RF channels. The format of the data is as follows:
-```txt
+```
 <count>[;<number>,<freq>,<min_dr>,<max_dr>[;...]]
 ```
 The field `<count>` represents the total number of RF channels in the output. Individual RF channels are delimited with a semicolon. Each RF channel starts with the logical channel `<number>` counted from 0, followed by the channel's frequency in Hz, the minimum allowed data rate, and the maximum allowed data rate.
@@ -460,7 +460,7 @@ To delete an existing channel, specify only the channel's logical number and omi
 
 The maximum number of active RF channels is region-specific.
 
-```txt
+```
 AT+RFPARAM?
 +OK=3;0,868100000,0,5;1,868300000,0,5;2,868500000,0,5
 
@@ -516,7 +516,7 @@ The range is from 0 to 14. In regions with a lower maximum power, higher index v
 
 Upon factory reset, the device is configured for the EU868 region, with maximum EIRP set to 16 dBm, and with an RFPOWER index of 1. This configuration translates to the default transmit power of 14 dBm (25 mW).
 
-```txt
+```
 AT+RFPOWER?
 +OK=0,1
 
@@ -534,7 +534,7 @@ Each LoRa packets begins with a preamble used to synchronize the transmitter and
 
 This AT command can be used to configure the synchronization word used by the device. A value of 1 selects the synchronization word for LoRaWAN (0x34). A value of 0 selects the synchronization word used for private networks (0x12). In most cases, if you are connecting to LoRaWAN-compatible network, you should use 1 here. This is also the default value.
 
-```txt
+```
 AT+NWK?
 +OK=1
 
@@ -550,7 +550,7 @@ When set to 1, the device indicates support for ADR in uplinks and will adjust t
 
 The default value is 1 (ADR enabled).
 
-```txt
+```
 AT+ADR?
 +OK=1
 
@@ -593,7 +593,7 @@ Note: When ADR is enabled, the network server may change the value configured th
 
 The default value after factory reset is 0.
 
-```txt
+```
 AT+DR?
 +OK=2
 
@@ -617,7 +617,7 @@ _Note 2: The RX2 value must be greater than RX1. The JoinAccept RX2 value must b
 
 The default value upon factory reset is 5000,6000,1000,2000.
 
-```txt
+```
 AT+DELAY?
 +OK=5000,6000,5000,6000
 
@@ -639,7 +639,7 @@ The default value is `64,32`, i.e., the device requests a downlink every 64 unco
 
 _Note: The network server can override the values configured with this AT command through ADR._
 
-```txt
+```
 AT+ADRACK?
 +OK=64,32
 
@@ -659,7 +659,7 @@ The network server can update these values remotely through the `RXParamSetupReq
 
 The default value upon factory reset is 869525000,0 (the default region is EU868).
 
-```txt
+```
 AT+RX2?
 +OK=923300000,8
 
@@ -677,7 +677,7 @@ If your device operates in a region that enforces duty cycling, this command can
 
 The default value depends on the currently active region. It is 1 in regions that enforce duty cycling and 0 in regions that do not use duty cycling.
 
-```txt
+```
 AT+DUTYCYCLE?
 +OK=1
 
@@ -693,7 +693,7 @@ This setting only affects the MCU. It does not prevent the SX1276 transceiver fr
 
 _Warning: Disabling sleep will have a negative impact on the battery life of the device. This setting is intended for development and debugging purposes only. During normal operation it should always be on._
 
-```txt
+```
 AT+SLEEP?
 +OK=1
 
@@ -707,7 +707,7 @@ Configure the default port number used by `AT+UTX` and `AT+CTX`. These two comma
 
 The value must be in <1, 222>. The default port number is 2.
 
-```txt
+```
 AT+PORT?
 +OK=2
 
@@ -727,7 +727,7 @@ _Note: This parameter overrides the number of retransmissions remotely configure
 
 The configured value must be in the range <1, 15>. The default value is 1.
 
-```txt
+```
 AT+REP?
 +OK=1
 
@@ -747,7 +747,7 @@ _Note: With the hexadecimal format turned on, the payload length in `AT+PUTX`, `
 
 The default value is 0 (binary format).
 
-```txt
+```
 AT+DFORMAT?
 +OK=0
 
@@ -767,7 +767,7 @@ The minimum value for this parameter is a function of the baud rate of the UART 
 
 The value must be in the range <1, 65535> (milliseconds). The default value is 1000 milliseconds.
 
-```txt
+```
 AT+TO?
 +OK=1000
 
@@ -793,7 +793,7 @@ If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
-```txt
+```
 AT+UTX 5\rhello
 +OK
 
@@ -824,7 +824,7 @@ If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
-```txt
+```
 AT+CTX 5\rhello
 +OK
 
@@ -842,7 +842,7 @@ AT+CTX 5\rhello
 Configure active multicast addresses and related security keys.
 
 When used as a getter, this AT command returns a list of all currently active multicast addresses:
-```txt
+```
 AT+MCAST?
 +OK=1;0,00E4304D,2B7E151628AED2A6ABF7158809CF4F3C,2B7E151628AED2A6ABF7158809CF4F3C
 ```
@@ -850,14 +850,14 @@ AT+MCAST?
 The format of the data is: `<count>[;<number>,<address>,<nwkskey>,<appskey>[;...]]`, where `<count>` represents the total number of addresses in the output. The data related to individual multicast addresses are delimited by semicolons. The field `<number>` represents the logical number of the address counted from 0, `<address>` is the 32-bit multicast address in a hexadecimal format with the most-significant byte printed first, `<nwkskey>` is the network session key and `<appskey>` is the application session key used for that address.
 
 When used as a setter, this AT command can be used to add, modify, or delete individual multicast addresses. To add a new multicast address, pick a logical number not shown in the output of `AT+MCAST?` and provide the multicast address and both keys, for example:
-```txt
+```
 AT+MCAST=0,00E4304D,2B7E151628AED2A6ABF7158809CF4F3C,2B7E151628AED2A6ABF7158809CF4F3C
 +OK
 ```
 The first parameter is the logical number of the multicast address starting from 0. The second parameter is the 32-bit multicast address in a hexadecimal format with the most-significant byte sent first. The third parameter is the 128-bit network session key in a hexadecimal format. The fourth parameter is the 128-bit application session key in a hexadecimal format.
 
 To delete an active multicast address, specify only the address' logical number and omit all other parameters:
-```txt
+```
 AT+MCAST=0
 +OK
 ```
@@ -882,7 +882,7 @@ If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
-```txt
+```
 AT+PUTX 1,5\rhello
 +OK
 
@@ -911,7 +911,7 @@ If `AT+DFORMAT` is set to 1, the application is expected to transmit the payload
 
 The maximum size of the payload depends on the current LoRaWAN data rate. The size could be reduced further if the modem needs to piggyback any MAC commands onto the uplink. If the payload does not fit in the uplink, the modem responds with `+ERR=-12`. If any MAC commands waited to be piggybacked, the modem internally sends an empty uplink to "flush" the MAC commands even when it returns `+ERR=-12` to the application. This is to ensure that the next uplink transmission will have as much space as possible dedicated to application payload.
 
-```txt
+```
 AT+PCTX 1,5\rhello
 +OK
 
@@ -932,7 +932,7 @@ The format of the returned value is: `<uplink>,<downlink>`. Each counter is an u
 
 The downlink counter value of 4294967295 (UINT32_MAX) indicates that no downlink has been received yet. Since 1.1.0 the firmware returns 0 instead to remain compatible with the original Murata Modem firmware.
 
-```txt
+```
 AT+FRMCNT?
 +OK=1,0
 ```
@@ -943,7 +943,7 @@ Return the maximum length of payload for the current data rate.
 
 This AT command returns the maximum length of payload in bytes that can be sent in uplinks with the current data rate. The value will be generally between 11 and 242 bytes. Please note that the returned value does not take into account MAC commands scheduled to be piggy-backed onto the next uplink. Thus, if stack has MAC commands scheduled to be sent, you may still receive an error even if your payload fits into the length returned by this AT command. In that case, the stack will send an empty uplink (with only the MAC commands) internally. Thus, if you try to resend your payload, the second attempt should succeed.
 
-```txt
+```
 AT+MSIZE?
 +OK=11
 ```
@@ -958,7 +958,7 @@ This command returns two integer values delimited by a comma: `<rssi>,<snr>`. Th
 
 The returned values correspond to the most recently received packet. This can be any packet: application downlink, JoinAccept, ADR request, device status request, or confirmed uplink acknowledgement.
 
-```txt
+```
 AT+RFQ?
 +OK=-27,8
 ```
@@ -975,7 +975,7 @@ The default value is region-specific:
 | Default value | 1,0   | 1,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   | 0,0   |
 
 
-```txt
+```
 AT+DWELL?
 +OK=0,0
 
@@ -1001,7 +1001,7 @@ Note that the MaxEIRP can be larger than the actual maximum transmit power of th
 
 The AT command returns the current MaxEIRP value which can be a value configured by the network server via ADR. When used to set MaxEIRP, the command updates both the current and default MaxEIRP values. The default MaxEIRP is the value that will be used when ADR is inactive or disabled.
 
-```txt
+```
 AT+MAXEIRP?
 +OK=32
 
@@ -1019,7 +1019,7 @@ In regions that employ the listen before talk (LBT) feature (KR920 and selected 
 
 If the currently active region does not use LBT, this AT command returns `+ERR=-17`. If the currently active region uses LBT but the selected channel plan does not (this is the case for most AS923 channel plans), the AT command returns 0.
 
-```txt
+```
 AT+RSSITH?
 +OK=-65
 
@@ -1040,7 +1040,7 @@ In regions that employ the listen before talk (LBT) feature (KR920 and selected 
 
 If the currently active region does not use LBT, this AT command returns `+ERR=-17`. If the currently active region uses LBT but the selected channel plan does not (this is the case for most AS923 channel plans), the AT command returns 0.
 
-```txt
+```
 AT+CST?
 +OK=6
 
@@ -1060,7 +1060,7 @@ If the end-device is configured in a region with duty cycling, has duty cycling 
 
 The end-device cannot transmit as long as this AT command returns a non-zero value.
 
-```txt
+```
 AT+BACKOFF?
 +OK=0
 ```
@@ -1093,7 +1093,7 @@ The size and default value of the channel mask depending on the active region:
 | US915  | FFFFFFFFFFFFFFFFFF       | 72            |
 | RU864  | 0300                     | 16            |
 
-```txt
+```
 AT+CHMASK?
 +OK=FFFFFFFFFFFFFFFFFF
 
@@ -1114,7 +1114,7 @@ _Note: This parameter overrides the number of retransmissions remotely configure
 
 The configured value must be in the range <1, 15>. The default value is 8.
 
-```txt
+```
 AT+RTYNUM?
 +OK=8
 
@@ -1136,7 +1136,7 @@ This parameter is primarily used in LoRaWAN roaming. When a device wishes to Joi
 
 Upon OTAA Join, the ID of the device's home network is encoded in DevAddr which is assigned to the device by its home network. Thus, the forwarding network knows where to forward the uplink based on the device's DevAddr and NetID is no longer used.
 
-```txt
+```
 AT+NETID?
 +OK=00000013
 
@@ -1159,7 +1159,7 @@ This AT command provides additional information about each channel currently con
 
 Please note that the output may not include all channels. The channels that are not enabled upon factory reset will have their center frequency initially set to zero and such channels will be omitted from the output. They will show up once re-enabled.
 
-```txt
+```
 AT$CHANNELS?
 1,868100000,0,0,5,1
 1,868300000,0,0,5,1
@@ -1195,7 +1195,7 @@ This command returns an extended version string which provides additional inform
 
 **9. Build type**. This component shows the build (compilation) mode of the firmware. It will be set to "debug" if the firmware has been compiled in debugging mode and to "release" if the firmware has been compiled in release mode. If the compilation mode cannot be determined, e.g., in custom builds, the string will be set to "?".
 
-```txt
+```
 AT$VER?
 +OK=1.0.2-10-g08e86e66 (modified),2022-May-07 16:11:42 EDT,4.6.0-20-g0e4d8127,1.1.1,1.0.4,1.0.4,RP002-1.0.1,AS923 AU915 CN470 CN779 EU433 EU868 IN865 KR920 RU864 US915,release
 ```
@@ -1210,7 +1210,7 @@ Show debugging information.
 
 This is an internal AT command meant primarily to aid debugging. The output shows whether or not the MCU is allowed to enter the low-power Sleep or Stop mode, as well as the state of the LoRa transceiver.
 
-```txt
+```
 AT$DBG
 sleep_lock=0 stop_lock=8 radio_state=0
 +OK
@@ -1225,7 +1225,7 @@ Halt the modem.
 
 Upon receiving this AT command, the modem will stop processing AT commands and incoming LoRa messages and will enter a low-power mode. The modem must be rebooted via the external reset pin or power-cycled to resume operation. The modem sends `+EVENT=0,3` to the application prior to halting.
 
-```txt
+```
 AT$HALT
 +OK
 
@@ -1236,7 +1236,7 @@ AT$HALT
 
 This AT command is an alias for [`AT+APPEUI`](#atappeui).
 
-```txt
+```
 AT$JOINEUI?
 +OK=0101010101010101
 
@@ -1259,7 +1259,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 ```
 
-```txt
+```
 AT$NWKKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
 
@@ -1282,7 +1282,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 
 The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
-```txt
+```
 AT$APPKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
 
@@ -1307,7 +1307,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 
 The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
-```txt
+```
 AT$FNWKSINTKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
 
@@ -1332,7 +1332,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 
 The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
-```txt
+```
 AT$SNWKSINTKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
 
@@ -1357,7 +1357,7 @@ openssl enc -aes-128-cbc -k secret -P -md sha1 2>/dev/null | grep ^key= | cut -d
 
 The key is encoded in a hexadecimal format. The default value after factory reset is 2B7E151628AED2A6ABF7158809CF4F3C.
 
-```txt
+```
 AT$NWKSENCKEY?
 +OK=2B7E151628AED2A6ABF7158809CF4F3C
 
@@ -1375,7 +1375,7 @@ _The modem maintains two values for each setting that can be remotely controlled
 
 This is an extended version of `AT+CHMASK` that makes it possible to get or set the current and default channel masks separately. The first value represents the current value. The second value represents the default value.
 
-```txt
+```
 AT$CHMASK?
 +OK=FFFFFFFFFFFFFFFF,FFFFFFFFFFFFFFFF
 
@@ -1393,7 +1393,7 @@ _The modem maintains two values for each setting that can be remotely controlled
 
 This is an extended version of `AT+RX2` that makes it possible to configure the current and default values separately. The format of the values is the same as in `AT+RX2`. The first two comma-delimited values belong to the current value, the last two values belong to the default (region) value.
 
-```txt
+```
 AT$RX2?
 +OK=923300000,8,923300000,8
 
@@ -1411,7 +1411,7 @@ _The modem maintains two values for each setting that can be remotely controlled
 
 This is an extended version of `AT+DR` that makes it possible to configure the current and default values separately. The first value represents the current value, the second value represents the default value. Please see the section on [`AT+DR`](#atdr) for more information.
 
-```txt
+```
 AT$DR?
 +OK=0,0
 
@@ -1429,7 +1429,7 @@ _The modem maintains two values for each setting that can be remotely controlled
 
 This is an extended version of `AT+RFPOWER` that makes it possible to configure the current and default values separately. The first two values correspond to the current setting value, the last two values correspond to the default setting value. Please see the section on [`AT+RFPOWER`](#atrfpower) for more information.
 
-```txt
+```
 AT$RFPOWER?
 +OK=0,1,0,0
 
@@ -1454,7 +1454,7 @@ _Note 1: This setting is not saved in NVM (EEPROM). It will revert to the defaul
 
 _Note 2: This AT command is only available in debug builds of the firmware._
 
-```txt
+```
 AT$LOGLEVEL?
 +OK=0
 
@@ -1470,7 +1470,7 @@ Port 224 is reserved in the LoRaWAN specification for device certification, i.e.
 
 The certification port is disabled by default.
 
-```txt
+```
 AT$CERT?
 +OK=0
 
@@ -1488,7 +1488,7 @@ This AT command can be used to obtain the parameters of the currently active LoR
 
 The first represents the network type and is either "public" or "private". The second value represents the LoRaWAN activation mode and can be one of "None", "OTAA", "ABP", "?". The third value represents the LoRaWAN protocol version being used. The fourth value is the ID of the network. The fifth value is the address of the device (DevAddr). The third through fifth values will only be present if the activation mode is not "None".
 
-```txt
+```
 AT$SESSION?
 +OK=public,OTAA,1.1.1,00000013,260C5A7F
 ```
@@ -1508,7 +1508,7 @@ The modem also performs automatic reboot at the end of the transmission. This is
 This command is primarily intended for device certification.
 
 The following example starts a continuous CW transmission on the 868.3 MHz channel with a transmission power of 10 dBm for 60 seconds:
-```txt
+```
 AT$CW 868300000,10,60
 +OK
 
@@ -1532,7 +1532,7 @@ The modem also performs automatic reboot at the end of the transmission. This is
 This command is primarily intended for device certification.
 
 The following example starts an FSK transmission of ones and zeroes on the 868.3 MHz channel with a frequency deviation of 250 kHz and a 4800 baud rate. The data will be transmitted with 10 dBm for 60 seconds:
-```txt
+```
 AT$CM 868300000,250000,4800,10,60
 +OK
 
@@ -1552,13 +1552,13 @@ Manage the contents of NVM user data registers.
 The modem provides 64 general-purpose NVM registers to the application. The registers can be used to persistently store arbitrary data in the Type ABZ module's EEPROM. The registers are numbered from 0 to 63. Each register stores a single byte (a value from 0 to 255). All registers are reset back to 0 on factory reset (`AT+FACNEW`).
 
 To write a value into a NVM register, pass two arguments to `AT$NVM`. The first argument contains the register number (0-63). The second argument contains the decimal value (0-255) to be written into the register. The following command writes the value 42 into NVM register 0:
-```txt
+```
 AT$NVM 0,42
 +OK
 ```
 
 To read the value of a NVM register, pass only a single argument with the register number (0-63). The following command returns the value stored in NVM register 0:
-```txt
+```
 AT$NVM 0
 +OK=42
 ```
@@ -1571,7 +1571,7 @@ List all supported AT commands.
 
 This AT command displays a list of all supported AT commands, one per line.
 
-```txt
+```
 AT+CLAC
 AT+UART
 AT+VER
@@ -1592,7 +1592,7 @@ Show help text for all supported AT commands.
 
 This AT command lists all supported AT commands, one per line, and a short help text for each command.
 
-```txt
+```
 AT$HELP
 AT+UART Configure UART interface
 AT+VER Firmware version and build time
