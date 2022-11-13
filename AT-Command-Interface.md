@@ -1545,6 +1545,26 @@ AT$CM 868300000,250000,4800,10,60
 
 **See also**: [`AT$CW`](#atcw)
 
+# AT$NVM
+
+Manage the contents of NVM user data registers.
+
+The modem provides 64 general-purpose NVM registers to the application. The registers can be used to persistently store arbitrary data in the Type ABZ module's EEPROM. The registers are numbered from 0 to 63. Each register stores a single byte (a value from 0 to 255). All registers are reset back to 0 on factory reset (`AT+FACNEW`).
+
+To write a value into a NVM register, pass two arguments to `AT$NVM`. The first argument contains the register number (0-63). The second argument contains the decimal value (0-255) to be written into the register. The following command writes the value 42 into NVM register 0:
+```txt
+AT$NVM 0,42
++OK
+```
+
+To read the value of a NVM register, pass only a single argument with the register number (0-63). The following command returns the value stored in NVM register 0:
+```txt
+AT$NVM 0
++OK=42
+```
+
+**Supported since**: 1.3.0
+
 # AT+CLAC
 
 List all supported AT commands.
