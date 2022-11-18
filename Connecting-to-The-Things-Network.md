@@ -2,7 +2,6 @@
 
 **Note**: I originally wrote this guide for Hardwario Tower [online documentation](https://tower.hardwario.com/). It was left behind when the online documentation was migrated to a new content management system and the original link stopped working. I have decided to include the text in this wiki to preserve it. --Jan
 
-
 This guide provides step-by-step instructions for connecting Hardwario LoRa devices to The Things Network (TTN). It covers the installation of a LoRaWAN gateway, configuration of a Hardwario LoRa device for TTN, connecting the device to TTN, and uploading a payload formatter to TTN.
 
 _Note: This guide applies to all firmware in the Hardwario Playground with the prefix `twr-lora`. The examples are based on TTN console v3.16.0. The guide was originally written in November 2021 and uses the AT command interface and TTN console available at that time._
@@ -32,15 +31,13 @@ Press and hold the setup button at the top of the gateway for 10 seconds, or unt
 
 Once connected, navigate in your browser to [http://192.168.4.1](http://192.168.4.1). The browser should load the gateway’s setup page. Select the name of your Wi-Fi network from the list of scanned Wi-Fi networks by clicking on the + button on the line:
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/ttig-wifi-setup.png
-   :width: 90%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/ttig-wifi-setup.png">
 
 When prompted, enter the password for the Wi-Fi network. Click the button "Save & Reboot". The gateway will blink green until it successfully connects to the configured Wi-Fi network. Once the LED turns solid green, the gateway is connected to Wi-Fi and to TTN.
 
 Login to the [TTN console](https://console.cloud.thethings.network) and select a cluster from the left hand side menu. On the next screen, click on "Go to gateways".  On the next screen, click on the button "Claim gateway". You will be presented with the following form:
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/claim-gateway.png
-   :width: 75%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/claim-gateway.png" width="600">
 
 If not auto-filled, enter your TTN account username into the field "Collaborator ID". Enter the gateway EUI created earlier into the field "Gateway EUI". Enter the Wi-Fi password from the sticker on the gateway into the field "Claim authentication code". Set a unique name for the gateway in "Gateway ID" and select the appropriate frequency plan for your region in the dropdown "Frequency plan". Click on the button "Claim gateway" to complete the process. You should be then redirected to the overview page for the gateway.
 
@@ -64,8 +61,7 @@ A TTN application is a logical group of related LoRa devices and associated data
 
 Log in to the [TTN console](https://console.cloud.thethings.network), select the appropriate cluster from the left hand side menu, and click on "Go to applications". Click on the button "Add application" to create a new application. Fill out the form with application name and unique application ID and then click on the button "Create application". You will be redirected to the overview page for the newly created application that looks like this:
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/application-overview.png
-   :width: 90%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/application-overview.png" width="1024">
 
 ## Configure Hardwario LoRa Device for TTN
 
@@ -161,13 +157,11 @@ Note the three values. DevEUI is the unique identifier (address) of your device.
 
 Switch to the TTN console. Navigate to the overview screen for your newly created TTN application. Select "End devices" from the left hand side menu. Click the button "Add end device". You will be redirected to the following screen:
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/register-device.png
-   :width: 90%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/register-device.png" width="1024">
 
 The Hardwario LoRa module is not included in the TTN LoRaWAN device repository. Thus, we need to register the device manually. Select the tab "Manually":
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/register-device-manually.png
-   :width: 90%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/register-device-manually.png" width="1024">
 
 In the dropdown "Frequency plan" select the appropriate frequency plan for your region. Most likely, this will be one of the plans marked with "(used by TTN)". The frequency plan must match the frequency plan that you configured in the Hardwario LoRa module with the command `AT$BAND`.
 
@@ -175,8 +169,7 @@ In the dropdown "LoRaWAN version" select "MAC V1.0.2". Select "PHY v1.0.2 REV B"
 
 Paste the DevEUI, AppEUI, and AppKey values obtained through the AT command interface earlier into the corresponding form fields. The completely filled out form should look like this:
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/register-device-manually-filled.png
-   :width: 90%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/register-device-manually-filled.png" width="1024">
 
 Click on "Register end device" to complete the registration process.
 
@@ -215,8 +208,7 @@ A payload formatter function can be defined for a particular LoRa device, or for
 
 To define a new application payload formatter, navigate to the overview screen for your TTN application. Select "Payload formatters" and "Uplink" in the left hand side menu. In the dropdown "Formatter type" select "JavaScript". The TTN console will present you with a JavaScript formatter template that looks as follows:
 
-.. thumbnail:: ../_static/tutorials/connect-to-ttn/payload-formatter.png
-   :width: 90%
+<img src="https://github.com/hardwario/lora-modem-abz/wiki/images/payload-formatter.png" width="1024">
 
 Whenever a LoRa device within the application sends a message to TTN, the function decodeUplink will be invoked with the LoRa message in the parameter input. The property bytes contains the binary payload generated by the device, for example, the state of various sensors. The formatter function converts the binary payload into a JavaScript object and the object is returned in the property data.
 
