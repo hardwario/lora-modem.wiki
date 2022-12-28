@@ -46,6 +46,7 @@ An `+OK` response indicates that the command was understood and has been accepte
 | -18  | Cannot transmit due to duty cycling            |
 | -19  | Channel unavailable due to LBT or error        |
 | -20  | Too many link check requests                   |
+| -50  | Access to LoRaWAN security keys denied         |
 
 The modem also generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
 ```abnf
@@ -1564,6 +1565,26 @@ AT$NVM 0
 ```
 
 **Supported since**: 1.3.0
+
+# AT$LOCKKEYS
+
+Prevent the application from reading LoRaWAN security keys.
+
+This AT command can be used to prevent the application from reading LoRaWAN security keys over the AT command interface. After this command has been invoked, any attempt to read LoRaWAN security keys via the ATCI will return an error (-50, access denied). This setting remains in effect until the next reset to factory defaults.
+
+After `AT$LOCKKEYS` has been invoked, the following AT commands return `+ERR=-50`: `AT+APPKEY?`, `AT+APPSKEY?`, `AT+NWKSKEY?`, `AT$NWKKEY?`, 
+`AT$APPKEY?`, `AT$FNWKSINTKEY?`, `AT$SNWKSINTKEY?`, `AT$NWKSENCKEY?`
+
+_Note: This command provides only minimal accidental protection. If the application has access to USART1, USART2, or SPI ports on the modem, it could simply downgrade the modem's firmware to read the keys, or it could switch into the STM32 bootloader mode to directly read the EEPROM. LoRaWAN security keys are stored in the EEPROM in an unencrypted form._
+
+```
+AT$LOCKKEYS
++OK
+```
+
+**Supported since**: 1.3.0
+
+**See also**: [`AT+APPKEY`](#atappkey), [`AT+APPSKEY`](#atappskey), [`AT+NWKSKEY`](#atnwkskey), [`AT$NWKKEY`](#atnwkkey), [`AT$APPKEY`](#atappkey-1), [`AT$FNWKSINTKEY`](#atfnwksintkey), [`AT$SNWKSINTKEY`](#atsnwksintkey), [`AT$NWKSENCKEY`](#atnwksenckey), [`AT+FACNEW`](#atfacnew)
 
 # AT+CLAC
 
