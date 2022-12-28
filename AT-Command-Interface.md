@@ -1580,6 +1580,9 @@ _Note: This command provides only minimal accidental protection. If the applicat
 ```
 AT$LOCKKEYS
 +OK
+
+AT+APPKEY?
++ERR=-50
 ```
 
 **Supported since**: 1.3.0
