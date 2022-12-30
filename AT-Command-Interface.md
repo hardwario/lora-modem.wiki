@@ -1,4 +1,4 @@
-The modem provides an AT command interface on the Type ABZ module's low-power UART port (pins 23 and 24). By default and upon a factory reset, the port is configured as 19200 8-N-1 (8 data bits, no parity, 1 stop bit).
+The modem provides an AT command interface on the Type ABZ module's low-power UART port (pins 23 and 24). By default and upon a factory reset, the port is configured as 19200 8-N-1 (8 data bits, no parity, one stop bit).
 
 All commands start with the case-sensitive prefix `AT` and are terminated with a carriage return (ASCII 0x0D). The following rules in the augmented Backus-Naur form (ABNF) \[[RFC 5234](https://datatracker.ietf.org/doc/html/rfc5234), [RFC 7405](https://datatracker.ietf.org/doc/html/rfc7405)\] describe the general syntax of all AT commands:
 ```abnf
@@ -48,7 +48,7 @@ An `+OK` response indicates that the command was understood and has been accepte
 | -20  | Too many link check requests                   |
 | -50  | Access to LoRaWAN security keys denied         |
 
-The modem also generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
+The modem generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
 ```abnf
 notification = "+" (recv / event / ack / answer)
 recv         = %s"RECV" "=" number "," number CRLF CRLF [data] CRLF ; See above for number and data
@@ -58,9 +58,9 @@ answer       = %s"ANS" "=" number [params] CRLF CRLF                ; See above 
 ```
 _Note: The modem can generate asynchronous notifications at any time. For example, the application should be ready to receive asynchronous notifications between an `AT` command and the response to that command (`+OK` or `+ERR`)._
 
-The modem generates a `+RECV` notification for each downlink message it receives from the network. The first number represents the destination port number. The second parameter represents the size of the payload (data) in bytes. This notification respects the `AT+DFORMAT` setting. If set to 1, the payload will be encoded in a hexadecimal format. If set to 0, the payload will be sent in binary form. The size parameter is always in bytes, regardless of the `AT+DFORMAT` setting. The payload is delimited from the notification with a pair of CRLF. The modem transmits another CRLF sequence at the end of the payload. The CRLF sequences are excluded from the payload size value.
+The modem generates a `+RECV` notification for each downlink message it receives from the network. The first number represents the destination port number. The second parameter defines the payload size (data) in bytes. This notification respects the `AT+DFORMAT` setting. If set to 1, the payload will be encoded in a hexadecimal format. If set to 0, the payload will be sent in binary form. The size parameter is always in bytes, regardless of the `AT+DFORMAT` setting. The payload is delimited from the notification with a pair of CRLF. The modem transmits another CRLF sequence at the end of the payload. The CRLF sequences are excluded from the payload size value.
 
-The modem generates `+EVENT` notifications in response to internal state changes. Each notification carries a pair of numbers delimited with a comma. The first number represents the subsystem that generated the event. The second number represents the type of the event. The following table summarizes those values:
+The modem generates `+EVENT` notifications in response to internal state changes. Each notification carries a pair of numbers delimited with a comma. The first number represents the subsystem that generated the event. The second number represents the type of event. The following table summarizes those values:
 
 | Event      | Meaning                                     |
 |------------|---------------------------------------------|
@@ -76,11 +76,11 @@ The modem generates `+EVENT` notifications in response to internal state changes
 | +EVENT=9,0 | Continuous wave transmission ended          |
 | +EVENT=9,1 | Continuous modulated FSK transmission ended |
 
-The `+ACK` and `+NOACK` notifications are generated in response to confirmed uplink messages. The former indicates that the uplink was confirmed by the network server. The latter indicates that the uplink was not confirmed. These notifications carry no parameters or values.
+The modem generates `+ACK` and `+NOACK` notifications in response to confirmed uplink messages. The former indicates that the network server confirmed the uplink. The latter means that the network server did not confirm the uplink. These notifications carry no parameters or values.
 
-The `+ANS` notification is currently only generated in response to LoRaWAN MAC link check commands. The parameters of this notification are documented in the [`AT+LNCHECK`](#atlncheck) section.
+The `+ANS` notification is only generated in response to LoRaWAN MAC link check commands. The parameters of this notification are documented in the [`AT+LNCHECK`](#atlncheck) section.
 
-The modem implements three types of AT commands: **getters**, **setters**, and **actions**. A single AT command can support all three types simultaneously, or just a subset of the types.
+The modem implements three classes of AT commands: **getters**, **setters**, and **actions**. A single AT command can support all three types simultaneously or just a subset of the types.
 
 **Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands return a value immediately with the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters and actions can return a longer value spreading over multiple lines between the AT command and an `+OK` response which terminates the output, for example:
 ```
@@ -91,21 +91,21 @@ AT$CHANNELS?
 +OK
 ```
 
-**Setter** AT commands are of the form `AT<name>=<value>`, for example, `AT+UART=9600`. The syntax of the value is command-specific. Setter commands return no value via the `+OK` response. Setters are generally used to modify modem parameters. Since a setter must report the status of the operation immediately, they cannot be used to perform operations that require network communication.
+**Setter** AT commands are of the form `AT<name>=<value>`, for example, `AT+UART=9600`. The syntax of the value is command-specific. Setter commands return no value via the `+OK` response. Setters are generally used to modify modem parameters. Since a setter must report the status of the operation immediately, it cannot be used to perform operations that require network communication.
 
-**Action** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An action command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some action commands also accept arbitrary data (payload) following the CR character that terminates the command. Action commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an action command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.
+**Action** AT commands are of the form `AT<name> [params]`, for example, `AT+LNCHECK`. An action command can accept a variable number of comma-delimited parameters separated from the command by a single space (ASCII 0x20). Some action commands accept arbitrary data (payload) following the CR character that terminates the command. Action commands are generally used to perform operations that do not complete immediately, e.g., uplink transmission, factory reset, reboot, etc. The modem acknowledges the reception of an action command with `+OK`. This response only indicates that the modem enqueued the command for processing. The status of the operation will be reported via separate event notifications, for example, `+EVENT=2,1`.
 
-Two meta commands can be used to display a list of all AT commands implemented in the modem: `AT$HELP` and `AT+CLAC`. The first returns a list of all implemented AT commands followed by a short description of each. The second returns AT command names only. _Note: In firmware versions <= 1.1.3, `AT$HELP` and `AT+CLAC` did not terminate the output with `+OK`. In newer firmware versions the two commands terminate the output with `+OK`._
+Two meta-commands can be used to display a list of all AT commands implemented in the modem: `AT$HELP` and `AT+CLAC`. The first returns a list of all implemented AT commands followed by a short description of each. The second returns AT command names only. _Note: In firmware versions <= 1.1.3, `AT$HELP` and `AT+CLAC` did not terminate the output with `+OK`. In newer firmware versions, the two commands terminate the output with `+OK`._
 
-The modem implements two sets of AT commands. The commands that start with the prefix `AT+` are designed to be compatible with the AT commands implemented by the Murata Modem firmware in the [Type ABZ-93](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093) line of modules. The commands that start with the prefix `AT$` are custom extension AT commands designed specifically for this firmware. The extension commands generally provide additional functionality not found in the `AT+` set.
+The modem implements two sets of AT commands. The commands that start with the prefix `AT+` are designed to be compatible with the AT commands implemented by the Murata Modem firmware in the [Type ABZ-93](https://www.murata.com/en-us/products/connectivitymodule/lpwa/overview/lineup/type-abz-093) line of modules. The commands that start with the prefix `AT$` are custom extension AT commands explicitly designed for this firmware. The extension commands generally provide additional functionality not found in the `AT+` set.
 
 The rest of this page documents individual AT commands.
 
 # AT+UART
 
-Configure the baud rate of the AT interface UART port. This command can only be used to configure the baud rate of the port. Other parameters such as data bits, parity, or stop bits cannot be configured. Only the following baud rate values are supported: 4800, 9600, 19200, 38400. The configured value is permanently stored in NVM (EEPROM). _The modem will switch to the newly configured baud rate after reboot._
+Configure the baud rate of the AT interface UART port. This command can only be used to configure the port's baud rate. Other parameters, such as data bits, parity, or stop bits, cannot be configured. Only the following baud rate values are supported: 4800, 9600, 19200, 38400. The configured value is permanently stored in NVM (EEPROM). _The modem will switch to the newly configured baud rate after reboot._
 
-The default configuration of the UART port after factory reset is 19200 8N1.
+The default configuration of the UART port after the factory reset is 19200 8N1.
 
 ```
 AT+UART?
