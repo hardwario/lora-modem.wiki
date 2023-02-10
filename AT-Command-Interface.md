@@ -68,6 +68,7 @@ The modem generates `+EVENT` notifications in response to internal state changes
 | +EVENT=0,1 | Factory reset                               |
 | +EVENT=0,2 | Modem switched to bootloader                |
 | +EVENT=0,3 | Modem halted                                |
+| +EVENT=0,9 | ATCI UART port attached                     |
 | +EVENT=1,0 | Join failed                                 |
 | +EVENT=1,1 | Join succeeded                              |
 | +EVENT=2,0 | Server did not respond                      |
@@ -1588,6 +1589,19 @@ AT+APPKEY?
 **Supported since**: 1.3.0
 
 **See also**: [`AT+APPKEY`](#atappkey), [`AT+APPSKEY`](#atappskey), [`AT+NWKSKEY`](#atnwkskey), [`AT$NWKKEY`](#atnwkkey), [`AT$APPKEY`](#atappkey-1), [`AT$FNWKSINTKEY`](#atfnwksintkey), [`AT$SNWKSINTKEY`](#atsnwksintkey), [`AT$NWKSENCKEY`](#atnwksenckey), [`AT+FACNEW`](#atfacnew)
+
+# AT$DETACH
+
+Detach the UART port used by the AT command interface.
+
+```
+AT$DETACH
++OK
+```
+
+**Supported since**: 1.3.0
+
+**See also**: [`AT+UART`](#atuart)
 
 # AT+CLAC
 
