@@ -70,8 +70,7 @@ The modem generates `+EVENT` notifications in response to internal state changes
 | +EVENT=0,1  | Factory reset                               |
 | +EVENT=0,2  | Modem switched to bootloader                |
 | +EVENT=0,3  | Modem halted                                |
-| +EVENT=0,9  | The GPIO pins used by ATCI are detached     |
-| +EVENT=0,10 | The GPIO pins used by ATCI are attached     |
+| +EVENT=0,9  | The GPIOs used by ATCI have been reattached |
 | +EVENT=1,0  | Join failed                                 |
 | +EVENT=1,1  | Join succeeded                              |
 | +EVENT=2,0  | Server did not respond                      |
