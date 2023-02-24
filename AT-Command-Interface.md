@@ -1,4 +1,4 @@
-The modem provides an AT command interface (ATCI) on the Type ABZ module's low-power UART port (pins 23 and 24). By default and upon a factory reset, the port is configured as 19200 8-N-1 (8 data bits, no parity, one stop bit).
+The modem provides an AT command interface (ATCI) on the Type ABZ module's low-power UART port (PA2&3, pins 23 and 24). By default and upon a factory reset, the port is configured as 19200 8-N-1 (8 data bits, no parity, one stop bit).
 
 **MKRWAN1310 Builds**: Firmware build variants for the Arduino MKRWAN1310 board can detach (disconnect) from the GPIO pins used by the ATCI UART port. This is controlled by the GPIO pin PB12. When low, the modem disconnects the ATCI UART port. When high, the ATCI UART port is connected. This feature allows the MKRWAN1310 host MCU to communicate with the on-board flash. The modem firmware sends `+EVENT=0,9` and `+EVENT=0,10` events (see below) to indicate when the ATCI is attached/detached. 
 
