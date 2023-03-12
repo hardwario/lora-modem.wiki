@@ -1592,6 +1592,32 @@ AT+APPKEY?
 
 **See also**: [`AT+APPKEY`](#atappkey), [`AT+APPSKEY`](#atappskey), [`AT+NWKSKEY`](#atnwkskey), [`AT$NWKKEY`](#atnwkkey), [`AT$APPKEY`](#atappkey-1), [`AT$FNWKSINTKEY`](#atfnwksintkey), [`AT$SNWKSINTKEY`](#atsnwksintkey), [`AT$NWKSENCKEY`](#atnwksenckey), [`AT+FACNEW`](#atfacnew)
 
+# AT$DETACH
+
+Detach (disconnect) from the GPIO ports used by the AT command interface.
+
+The AT command interface uses the STM32 LPUART1 peripheral which is mapped to GPIO ports PA2 and PA3. These ports are mapped to pins 23 and 24 on the TypeABZ module. The Arduino [MKRWAN1310](https://store-usa.arduino.cc/collections/mkr-family/products/arduino-mkr-wan-1310) modem, which contains the TypeABZ module, shares the lines connected go GPIO PA2,3 with a SPI interface. The host MCU uses the SPI interface to communicate with an on-board flash memory. During normal operation, i.e., while LPUART1 is connected to the GPIO pins, the host MCU cannot use the SPI interface and thus cannot communicate with the on-board flash.
+
+This AT command can be used to instruct the TypeABZ modem to detach (disconnect) from the GPIO ports used by LPUART1. Before detaching, the modem checks the state of GPIO PB12. If the pin is high, the modem detaches and confirms the operation with an `+OK` response. If GPIO PB12 is low, the modem generates an error (`+ERR=-51`). The AT command interface (LPUART1 port) remains detached until the host MCU pulls GPIO PB12 low.
+
+When the AT command interface is detached, all data written to the modem is lost. All data to be transmitted by the modem over the ATCI, e.g., received downlinks, is buffered. The buffered data will be transmitted as soon as the port is attached again. While in the detached state, the LoRaWAN modem eventually enters a sleep mode to conserve power.
+
+Follow these steps to communicate with the on-board flash on the MKRWAN1310 board:
+1. Set TypeABZ's GPIO PB12 high
+1. Send `AT$DETACH` to the modem
+1. Wait for `+OK`
+1. Communicate with the on-board flash via SPI
+1. When done, set TypeABZ's GPIO PB12 low
+
+_Note: This AT command is only available in the build variants for the Arduino MKRWAN13100 board._
+
+```
+AT$DETACH
++OK
+```
+
+**Supported since**: 1.3.0
+
 # AT+CLAC
 
 List all supported AT commands.
