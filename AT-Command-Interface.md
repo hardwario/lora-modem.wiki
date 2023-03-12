@@ -1,6 +1,6 @@
 The modem provides an AT command interface (ATCI) on the Type ABZ module's low-power UART port (PA2&3, pins 23 and 24). By default and upon a factory reset, the port is configured as 19200 8-N-1 (8 data bits, no parity, one stop bit).
 
-**MKRWAN1310 Builds**: Firmware build variants for the Arduino MKRWAN1310 board can detach (disconnect) from the GPIO pins used by the ATCI UART port. This feature allows the MKRWAN1310 host MCU to communicate with the on-board flash. To detach, the host issues the AT command `AT$DETACH` while holding GPIO PB12 high. To reattach, the host pulls GPIO PB12 low.
+**MKRWAN1310 Builds**: Firmware build variants for the Arduino MKRWAN1310 board can detach (disconnect) from the GPIO pins used by the ATCI UART port. See [`AT$DETACH`](#atdetach) for more details.
 
 All commands start with the case-sensitive prefix `AT` and are terminated with a carriage return (ASCII 0x0D). The following rules in the augmented Backus-Naur form (ABNF) \[[RFC 5234](https://datatracker.ietf.org/doc/html/rfc5234), [RFC 7405](https://datatracker.ietf.org/doc/html/rfc7405)\] describe the general syntax of all AT commands:
 ```abnf
@@ -49,6 +49,7 @@ An `+OK` response indicates that the command was understood and has been accepte
 | -19  | Channel unavailable due to LBT or error        |
 | -20  | Too many link check requests                   |
 | -50  | Access to LoRaWAN security keys denied         |
+| -51  | Request to detach ATCI rejected (PB12 is low)  |
 
 The modem generates asynchronous notifications in response to network activity or internal state changes. The following rules describe the general syntax of asynchronous notifications:
 ```abnf
@@ -1604,7 +1605,7 @@ When the AT command interface is detached, all data written to the module is los
 
 Follow these steps to communicate with the on-board flash on the MKRWAN1310 board:
 1. Set TypeABZ's GPIO PB12 high
-1. Send `AT$DETACH` to the modem
+1. Send `AT$DETACH` to the TypeABZ module
 1. Wait for `+OK`
 1. Communicate with the on-board flash via SPI
 1. When done, set TypeABZ's GPIO PB12 low
