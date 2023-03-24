@@ -8,7 +8,9 @@ The "detachable LPUART" and "factory reset pin" features are not needed. Firmwar
 
 # Hardwario Chester
 
-The Chester platform has a TypeABZ-78 module, i.e., the open MCU variant based on STM32L082. This device can use the same build variant as the Tower kit LoRa Module.
+The Chester platform has a TypeABZ-78 module, i.e., the open MCU variant based on STM32L082. This platform uses GPIO PA12 (pin 1) to control power to VDD_TCXO (pin 48). The factory reset pin GPIO PB15 (pin 14) is disconnected. USART1 (GPIO PA9+10, pins 18+19) is connected to the host MCU. The SWD interface (GPIO PA13+14, pins 41+42) is connected to an SWD port. SX1276 DIO4 (pin 10) is connected to GPIO PA5 (pin 21). BOOT (pin 43) and MCU_NRST (pin 34) are connected to the host MCU.
+
+The "detachable LPUART" and "factory reset pin" features are not needed. Firmware flashing can take place over USART1, USART2, or SWD.
 
 # Arduino MKR WAN 1300
 # Arduino MRK WAN 1310
