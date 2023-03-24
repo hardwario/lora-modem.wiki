@@ -1,3 +1,9 @@
+| Build Variant | Factory Reset Pin | TCXO Control | Detachable LPUART |
+|---------------|-------------------|--------------|-------------------|
+| tower         | Disabled          | GPIO PA12    | Disabled          |
+| mkrwan1300    | Disabled          | Always on    | Disabled          |
+| mrkwan1310    | Disabled          | GPIO PB6     | Enabled           |
+
 # Hardwario Tower LoRa Module
 
 The Tower [LoRa Module](https://shop.hardwario.com/lora-module/) has a TypeABZ-78 module, i.e., the open MCU variant based on STM32L082. The schematic can be found [here](https://github.com/hardwario/twr-hardware/blob/master/out/bc-module-lora/bc-module-lora-rev-1-4-sch.pdf).
