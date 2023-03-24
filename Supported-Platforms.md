@@ -7,5 +7,8 @@ This platform uses GPIO PA12 (pin 1) to control power to VDD_TCXO (pin 48). The 
 The "detachable LPUART" and "factory reset pin" features are not needed. Firmware flashing can take place over USART1, USART2, or SWD.
 
 # Hardwario Chester
+
+The Chester platform has a TypeABZ-78 module, i.e., the open MCU variant based on STM32L082. This device can use the same build variant as the Tower kit LoRa Module.
+
 # Arduino MKR WAN 1300
 # Arduino MRK WAN 1310
