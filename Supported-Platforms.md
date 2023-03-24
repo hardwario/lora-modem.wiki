@@ -1,0 +1,11 @@
+# Hardwario Tower LoRa Module
+
+The Tower [LoRa Module](https://shop.hardwario.com/lora-module/) has a TypeABZ-78 module, i.e., the open MCU variant based on STM32L082. The schematic can be found [here](https://github.com/hardwario/twr-hardware/blob/master/out/bc-module-lora/bc-module-lora-rev-1-4-sch.pdf).
+
+This platform uses GPIO PA12 (pin 1) to control power to VDD_TCXO (pin 48). The factory reset pin GPIO PB15 (pin 14) is disconnected. USART1 (GPIO PA9+10, pins 18+19) is connected to an unpopulated header on the top of the PCB. The SWD interface (GPIO PA13+14, pins 41+42) is connected to an unpopulated SWD connector on the bottom of the PBC. SX1276 DIO4 (pin 10) is connected to GPIO PA5 (pin 21).
+
+The "detachable LPUART" and "factory reset pin" features are not needed. Firmware flashing can take place over USART1, USART2, or SWD.
+
+# Hardwario Chester
+# Arduino MKR WAN 1300
+# Arduino MRK WAN 1310
