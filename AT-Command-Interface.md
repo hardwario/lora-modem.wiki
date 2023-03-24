@@ -1,6 +1,6 @@
 The modem provides an AT command interface (ATCI) on the Type ABZ module's low-power UART port (GPIO PA2 and 3, pins 23 and 24). By default and upon a factory reset, the port is configured as 19200 8-N-1 (8 data bits, no parity, one stop bit).
 
-**MKRWAN1310 Builds**: Firmware build variants for the Arduino MKRWAN1310 board can detach (disconnect) from the GPIO pins used by the ATCI UART port. See [`AT$DETACH`](#atdetach) for more details.
+**MKR WAN 1310 Builds**: Firmware build variants for the Arduino MKR WAN 1310 board can detach (disconnect) from the GPIO pins used by the ATCI UART port. See [`AT$DETACH`](#atdetach) for more details.
 
 All commands start with the case-sensitive prefix `AT` and are terminated with a carriage return (ASCII 0x0D). The following rules in the augmented Backus-Naur form (ABNF) \[[RFC 5234](https://datatracker.ietf.org/doc/html/rfc5234), [RFC 7405](https://datatracker.ietf.org/doc/html/rfc7405)\] describe the general syntax of all AT commands:
 ```abnf
@@ -1597,20 +1597,20 @@ AT+APPKEY?
 
 Detach (disconnect) from the GPIO ports used by the AT command interface.
 
-The AT command interface uses the STM32 LPUART1 peripheral which is connected to GPIO ports PA2 and PA3. These ports are mapped to pins 23 and 24 on the TypeABZ module. The Arduino [MKRWAN1310](https://store-usa.arduino.cc/collections/mkr-family/products/arduino-mkr-wan-1310) modem, which contains an TypeABZ module, shares the PA2 and PA3 lines with a SPI interface. The MKRWAN1310 host MCU uses the SPI interface to communicate with an on-board flash memory. During normal operation, i.e., while LPUART1 is connected to the GPIO pins, the host MCU cannot use the SPI interface and thus cannot communicate with the on-board flash.
+The AT command interface uses the STM32 LPUART1 peripheral which is connected to GPIO ports PA2 and PA3. These ports are mapped to pins 23 and 24 on the TypeABZ module. The Arduino [MKR WAN 1310](https://store-usa.arduino.cc/collections/mkr-family/products/arduino-mkr-wan-1310) modem, which contains an TypeABZ module, shares the PA2 and PA3 lines with a SPI interface. The MKR WAN 1310 host MCU uses the SPI interface to communicate with an on-board flash memory. During normal operation, i.e., while LPUART1 is connected to the GPIO pins, the host MCU cannot use the SPI interface and thus cannot communicate with the on-board flash.
 
 This AT command can be used to instruct the TypeABZ module to detach (disconnect) from the GPIO ports used by LPUART1. Before detaching, the module checks the state of the GPIO pin PB12. If the pin is high, the module detaches and confirms the operation with an `+OK` response. If GPIO PB12 is low, the module generates an error (`+ERR=-51`). The AT command interface (LPUART1 port) remains detached until the host MCU pulls GPIO PB12 low.
 
 When the AT command interface is detached, all data written to the module is lost. All data to be transmitted by the module over the ATCI, e.g., received downlinks, is buffered. The buffered data will be transmitted as soon as the port is attached again. While in the detached state, the TypeABZ module eventually enters a sleep mode to conserve power.
 
-Follow these steps to communicate with the on-board flash on the MKRWAN1310 board:
+Follow these steps to communicate with the on-board flash on the MKR WAN 1310 board:
 1. Set TypeABZ's GPIO PB12 high
 1. Send `AT$DETACH` to the TypeABZ module
 1. Wait for `+OK`
 1. Communicate with the on-board flash via SPI
 1. When done, set TypeABZ's GPIO PB12 low
 
-_Note: This AT command is only available in the build variants for the Arduino MKRWAN13100 board._
+_Note: This AT command is only available in the build variants for the Arduino MKR WAN 13100 board._
 
 ```
 AT$DETACH
