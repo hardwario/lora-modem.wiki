@@ -21,3 +21,7 @@ VDD_TCXO (pin 48) is hardwired to VDD, i.e., the TCXO IC is permanently powered 
 The [MKR WAN 1310](https://docs.arduino.cc/hardware/mkr-wan-1310) platform has a TypeABZ module. The schematic does not show which variant it is, but we assume it's the open MCU variant based on STM32L082. The schematic is available [here](https://docs.arduino.cc/static/16c3cc56c1a31a199cb5c41b128a0b48/schematics.pdf).
 
 This platform uses GPIO PB6 (pin 39) to control power to VDD_TCXO (pin 48). The factory reset pin GPIO PB15 (pin 14) is connected to the host MCU and shares lines with a SPI bus. USART1 (GPIO PA9+10, pins 18+19) is disconnected. The SWD interface (GPIO PA13+14, pins 41+42) is connected to SWD test points. SX1276 DIO4 (pin 10) is connected to GPIO PA5 (pin 21). BOOT (pin 43) and MCU_NRST (pin 34) are connected to the host MCU.
+
+# ST B-L072Z-LRWAN1 Discovery Kit
+
+The [B-L072Z-LRWAN1](https://www.st.com/en/evaluation-tools/b-l072z-lrwan1.html) platform has a TypeABZ-091 module, i.e., the open MCU variant based on STM32L072. The schematic is available in the [user manual](https://www.st.com/resource/en/user_manual/um2115-discovery-kit-for-lorawan-sigfox-and-lpwan-protocols-with-stm32l0-stmicroelectronics.pdf).
