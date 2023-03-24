@@ -1,8 +1,8 @@
-| Build Variant | Factory Reset Pin | TCXO Control | Detachable LPUART |
-|---------------|-------------------|--------------|-------------------|
-| tower         | Disabled          | GPIO PA12    | Disabled          |
-| mkrwan1300    | Disabled          | Always on    | Disabled          |
-| mrkwan1310    | Disabled          | GPIO PB6     | Enabled           |
+| Build Variant | Factory Reset Pin | TCXO Control | Detachable LPUART | Debug Log |
+|---------------|-------------------|--------------|-------------------|-----------|
+| tower         | Disabled          | GPIO PA12    | Disabled          | USART1    |
+| mkrwan1300    | Disabled          | Always on    | Disabled          | USART2    |
+| mrkwan1310    | Disabled          | GPIO PB6     | Enabled           | USART2    |
 
 # Hardwario Tower LoRa Module
 
