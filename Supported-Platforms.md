@@ -30,10 +30,10 @@ The control of VDD_TCXO (pin 48) on this platform is selectable with jumper JP9.
 
 # Firmware Build Variants
 
-| Name          | Factory Reset Pin | TCXO Control | Detachable LPUART | Debug Log |
-|---------------|-------------------|--------------|-------------------|-----------|
-| tower         | Disabled          | GPIO PA12    | Disabled          | USART1    |
-| chester       | Disabled          | GPIO PA12    | Disabled          | USART1    |
-| mkrwan1300    | Disabled          | Always on    | Disabled          | USART2    |
-| mrkwan1310    | Disabled          | GPIO PB6     | Enabled           | USART2    |
-| bl072zlrwan1  | Disabled          | GPIO PA12    | Disabled          | USART1    |
+| Name          | Factory Reset Pin | TCXO Control | Detachable LPUART | Debug Log  |
+|---------------|-------------------|--------------|-------------------|------------|
+| tower         | Disabled          | GPIO PA12    | Disabled          | USART1     |
+| chester       | Disabled          | GPIO PA12    | Disabled          | USART1     |
+| mkrwan1300    | Disabled          | Always on    | Disabled          | Segger RTT |
+| mrkwan1310    | Disabled          | GPIO PB6     | Enabled           | Segger RTT |
+| bl072zlrwan1  | Disabled          | GPIO PA12    | Disabled          | USART1     |
