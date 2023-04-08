@@ -3,18 +3,16 @@ The Hardwario [LoRa Module](https://shop.hardwario.com/lora-module) embeds the T
 You will need the following:
 1. A recent version of the [lora-modem-abz](https://github.com/hardwario/lora-modem-abz/releases) firmware
 2. A USB-UART converter with support for 3.3 V levels, e. g., [UC00A from Cytron](https://www.cytron.io/p-uc00a-ftdi-usb-to-uart-converter)
-3. A breadboard and a bunch of male-male jumper wires
+3. A bunch of jumper wires
 
 If you have a USB-UART converter with configurable voltage levels, make sure you have 3.3 V selected. Connect the LoRa Module to the USB-UART converter as shown in the following diagram. There is no need to solder to make the connection. The connector holes on the LoRa module are gold plated. It is sufficient to stick breadboard male jumper wires through and fix them in place for good contact.
 [[/images/lora-module-uart.png|ALT TEXT]]
 
-In this configuration, the LoRa module is powered from the USB-UART converter. The BOOT pin is permanently connected to VCC (3.3 V) to force the module to enter the STM bootloader on the next reset. The RESET pin remains initially unconnected (floating). RXD pin on the USB-UART converter is connected to the TXD pin on the module. The TXD pin on the USB-UART converter is connected to the RXD pin on the module.
-
-Power on the USB-UART converter and briefly connect the RESET pin to GND. Then disconnect the RESET pin again (let it float). Please note that the STM bootloader has an internal timeout. Thus, you should perform the reset shortly before executing the following command.
+In this configuration, the LoRa module is powered from the USB-UART converter. The BOOT input on the modem is connected to the DTR signal on the USB-UART converter. The RESET input on the modem is connected to the RTS signal on the USB-UART converter. RXD pin on the USB-UART converter is connected to the TXD pin on the module. The TXD pin on the USB-UART converter is connected to the RXD pin on the module.
 
 Use the Hardwario [firmware flashing tool](https://tower.hardwario.com/en/latest/tools/hardwario-firmware-flashing-tool/) to upgrade the firmware as follows:
 ```txt
-bcf flash --device </dev/ttyUSBx> --unprotect --slow <firmware.bin> 
+bcf flash -m LoRa --device </dev/ttyUSBx> --unprotect --slow <firmware.bin> 
 ```
 where `firmware.bin` is the firmware binary file you wish to flash and `/dev/ttyUSBx` is the character device for your USB-UART converter. 
 
