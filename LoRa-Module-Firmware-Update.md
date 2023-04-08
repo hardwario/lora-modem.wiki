@@ -12,11 +12,11 @@ In this configuration, the LoRa module is powered from the USB-UART converter. T
 
 Use the Hardwario [firmware flashing tool](https://tower.hardwario.com/en/latest/tools/hardwario-firmware-flashing-tool/) to upgrade the firmware as follows:
 ```txt
-bcf flash -m LoRa --device </dev/ttyUSBx> --unprotect --slow <firmware.bin> 
+bcf flash -m LoRa --device </dev/ttyUSBx> --unprotect <firmware.bin> 
 ```
 where `firmware.bin` is the firmware binary file you wish to flash and `/dev/ttyUSBx` is the character device for your USB-UART converter. 
 
-The proprietary Murata firmware protects the system flash memory on first boot. If you are replacing the proprietary firmware, the command line option `--unprotect` is necessary to unlock the flash before the update. The command line option `--slow` configures `bcf` with the baud rate 115200 which gives more reliable results. If everything goes well, the `bcf` tool should show the following:
+The proprietary Murata firmware protects the system flash memory on first boot. If you are replacing the proprietary firmware, the command line option `--unprotect` is necessary to unlock the flash before the update. If everything goes well, the `bcf` tool should show the following:
 ```
 Unprotect Read  OK
 Unprotect Write OK
