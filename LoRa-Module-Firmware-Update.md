@@ -10,7 +10,7 @@ If you have a USB-UART converter with configurable voltage levels, make sure you
 
 In this configuration, the LoRa module is powered from the USB-UART converter. The BOOT input on the modem is connected to the DTR signal on the USB-UART converter. The RESET input on the modem is connected to the RTS signal on the USB-UART converter. RXD pin on the USB-UART converter is connected to the TXD pin on the module. The TXD pin on the USB-UART converter is connected to the RXD pin on the module.
 
-Use the Hardwario [firmware flashing tool](https://tower.hardwario.com/en/latest/tools/hardwario-firmware-flashing-tool/) to update the firmware. _The upstream version does not support the '-m LoRa' yet. Install a modified version from my Github fork_: `pip install https://github.com/janakj/bch-firmware-tool@reset-boot`.
+Use the Hardwario [firmware flashing tool](https://tower.hardwario.com/en/latest/tools/hardwario-firmware-flashing-tool/) to update the firmware. _The upstream version does not support the '-m LoRa' option yet. Install a modified version from my Github fork_: `pip install https://github.com/janakj/bch-firmware-tool@reset-boot`.
 ```txt
 bcf flash -m LoRa --device </dev/ttyUSBx> --unprotect <firmware.bin> 
 ```
