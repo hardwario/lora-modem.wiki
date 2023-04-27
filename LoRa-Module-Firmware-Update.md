@@ -12,7 +12,7 @@ In this configuration, the LoRa module is powered from the USB-UART converter. T
 
 Use the Hardwario [firmware flashing tool](https://tower.hardwario.com/en/latest/tools/hardwario-firmware-flashing-tool/) to update the firmware. _The upstream version does not support the '-m LoRa' option yet. Install a modified version from my Github fork_: `pip install https://github.com/janakj/bch-firmware-tool@reset-boot`.
 ```txt
-bcf flash -m LoRa --device </dev/ttyUSBx> --unprotect <firmware.bin> 
+bcf flash --device </dev/ttyUSBx> --unprotect <firmware.bin> 
 ```
 where `firmware.bin` is the firmware binary file you wish to flash and `/dev/ttyUSBx` is the character device for your USB-UART converter. 
 
