@@ -906,7 +906,7 @@ AT+PUTX 1,5\rhello
 
 Send confirmed uplink message to the LoRaWAN network.
 
-The syntax of the command is: `AT+CTX <port>,<bytes> CR <data>`, where `<port>` is the destination port number (<1, 223>) `<bytes>` is the number of bytes in the payload (<1, 242>), CR is carriage return (ASCII 13), and `<data>` is the payload. That is, the commands takes one argument which is the size of the payload in bytes. The payload follows immediately after the carriage return character that terminates the AT command.
+The syntax of the command is: `AT+PCTX <port>,<bytes> CR <data>`, where `<port>` is the destination port number (<1, 223>) `<bytes>` is the number of bytes in the payload (<1, 242>), CR is carriage return (ASCII 13), and `<data>` is the payload. That is, the commands takes one argument which is the size of the payload in bytes. The payload follows immediately after the carriage return character that terminates the AT command.
 
 The uplink will be transmitted up to `AT+RTYNUM` times. The modem notifies the application of each retransmission by `+EVENT=2,2`. Any downlink message received by the modem from the network stops the retransmissions and the modem sends `+ACK` to the application. If no acknowledgement is received after `AT+RTYNUM` transmissions, the modem generates `+NOACK`. The value of `AT+RTYNUM` overrides retransmission count configured by the network server through ADR.
 
