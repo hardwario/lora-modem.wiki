@@ -612,7 +612,7 @@ AT+DR=0
 
 Get or set the time offsets of various receive windows.
 
-This AT command can be used to query or set the time offset of the receive window 1 (RX1), receive window 2 (RX2), JoinAccept window 1 (JoinAccept RX1), and JoinAccept window 2 (JoinAccept RX2). The times are encoded into a comma-delimited value as follows: `<RX1>,<RX2>,<JoinAccept RX1>,<JoinAccept RX2>`. All times represent the number of milliseconds since the end of the preceding uplink transmission.
+This AT command can be used to query or set the time offset of the JoinAccept window 1 (JoinAccept RX1), and JoinAccept window 2 (JoinAccept RX2), receive window 1 (RX1), and receive window 2 (RX2). The times are encoded into a comma-delimited value as follows: `<JoinAccept RX1>,<JoinAccept RX2>,<RX1>,<RX2>`. All times represent the number of milliseconds since the end of the preceding uplink transmission.
 
 The network server can change these values remotely using the `RXTimingSetupReq` MAC command.
 
