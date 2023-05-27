@@ -75,7 +75,7 @@ The modem generates `+EVENT` notifications in response to internal or network st
 | +EVENT=1,0  | Join failed                                                   |
 | +EVENT=1,1  | Join succeeded                                                |
 | +EVENT=2,0  | Network server did not respond to a LoRaWAN MAC command       |
-| +EVENT=2,1  | Received LoRaWAN MAC command response from the network server |
+| +EVENT=2,1  | Received a LoRaWAN MAC command response from the network server |
 | +EVENT=2,2  | Uplink retransmitted                                          |
 | +EVENT=9,0  | Continuous wave transmission ended                            |
 | +EVENT=9,1  | Continuous modulated FSK transmission ended                   |
