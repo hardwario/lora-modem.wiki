@@ -1,6 +1,4 @@
-# LoRaWAN Time Synchronization Methods
-
-## Application Layer Clock Synchronization
+# Application Layer Clock Synchronization
 
 LoRaWAN Application Layer Clock Synchronization [1] is the simplest and least accurate method. This method requires minimal support from the LoRaWAN network. It must only be supported by the application server (AS). It should only be used as a fallback method by devices that do not support no other (more accurate) methods.
 
@@ -8,7 +6,7 @@ The device requests time correction by sending an `AppTimeReq` message to the AS
 
 The timestamps in `AppTimeReq` and `AppTimeAns` have a resolution of one second. Thus, this method provides second-level accuracy and is only suitable for a limited set of applications, e.g., for devices that want to display the time of day on an LCD screen.
 
-## DeviceTimeReq MAC Command
+# DeviceTimeReq MAC Command
 
 This method, introduced in LoRaWAN 1.0.3 [3], is an improved version of the application layer method discussed in the previous section. This method is entirely implemented in the NS. It is often used to speed up the acquisition of class B beacons.
 
@@ -18,7 +16,7 @@ The network time must be accurate to +/- 100ms for this method. This accuracy ca
 
 This method has an accuracy of +/- 100 milliseconds and a resolution of 1/256 of a second. It requires NTP time synchronization on the LoRaWAN gateway for correct operation.
 
-## Class B Beacon
+# Class B Beacon
 
 The most accurate time synchronization method available to LoRaWAN devices relies on the timestamps provided by LoRaWAN gateways in class B beacons. Class B beacons have strict timing requirements and must be transmitted with +/- 1 microsecond accuracy.
 
@@ -30,7 +28,7 @@ The accuracy that can be obtained on the device via the Class B time synchroniza
 
 This method requires GPS time synchronization at least on some LoRaWAN gateways used by the device. Furthermore, it requires that the device can switch to class B operation. In exchange, this method offers the best possible time synchronization accuracy on the order of 10 to 100 microseconds.
 
-## Class C Synchronization
+# Class C Synchronization
 
 Class C time synchronization is an alternative method proposed in [4] for the The Things Network (TTN).
 
