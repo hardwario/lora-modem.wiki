@@ -45,7 +45,3 @@ The downlink message carries a 32-bit UNIX timestamp that represents the transmi
 The accuracy of this method depends on the time accuracy on the LoRaWAN gateway that is chosen to transmit the downlink. If equipped with a GPS receiver, the downlink might be scheduled with an accuracy approaching the accuracy of the class B method. If the gateway has time synchronized via NTP only, the accuracy will probably be comparable to the `DeviceTimeReq` method.
 
 Note: there is no guarantee that the gateway will be able to transmit the downlink at the requested time, especially if the gateway is participating in class B operation. It is possible that the controller requests that the downlink is transmitted during a beacon slot, in which case the gateway might reject the request. Even without class B, there could still be other applications trying to transmit downlinks at the same time. That would result in a scheduling conflict that cannot be predicted by the controller application. The example controller application tries to mitigate this problem by replacing the downlink message queue.
-
-# References
-
-[4] [https://github.com/TheThingsNetwork/lorawan-stack-example-clock](https://github.com/TheThingsNetwork/lorawan-stack-example-clock)
