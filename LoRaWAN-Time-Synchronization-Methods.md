@@ -8,7 +8,7 @@ The timestamps in `AppTimeReq` and `AppTimeAns` have a resolution of one second.
 
 # DeviceTimeReq MAC Command
 
-This method, introduced in LoRaWAN 1.0.3 [3], is an improved version of the application layer method discussed in the previous section. This method is entirely implemented in the NS. It is often used to speed up the acquisition of class B beacons.
+This method, introduced in [LoRaWAN 1.0.3](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/), is an improved version of the application layer method discussed in the previous section. This method is entirely implemented in the NS. It is often used to speed up the acquisition of class B beacons.
 
 The device transmits a `DeviceTimeReq` uplink (which carries no payload) to the NS. The NS schedules a DeviceTimeAns MAC command to the device which is piggy-backed on the next downlink. The included timestamp represents the network time at the end of the uplink transmission. The timestamp consists of a 32-bit unsigned integer which represents the network time in seconds since the GPS Epoch and an 8-bit unsigned integer fractional value (1/256 second resolution).
 
@@ -47,7 +47,5 @@ The accuracy of this method depends on the time accuracy on the LoRaWAN gateway 
 Note: there is no guarantee that the gateway will be able to transmit the downlink at the requested time, especially if the gateway is participating in class B operation. It is possible that the controller requests that the downlink is transmitted during a beacon slot, in which case the gateway might reject the request. Even without class B, there could still be other applications trying to transmit downlinks at the same time. That would result in a scheduling conflict that cannot be predicted by the controller application. The example controller application tries to mitigate this problem by replacing the downlink message queue.
 
 # References
-
-[3] LoRa Alliance, *"LoRaWAN Specification v1.0.3"*, [https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)
 
 [4] [https://github.com/TheThingsNetwork/lorawan-stack-example-clock](https://github.com/TheThingsNetwork/lorawan-stack-example-clock)
