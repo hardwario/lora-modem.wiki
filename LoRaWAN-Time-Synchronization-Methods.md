@@ -16,7 +16,7 @@ The network time must be accurate to +/- 100ms for this method. This accuracy ca
 
 This method has an accuracy of +/- 100 milliseconds and a resolution of 1/256 of a second. It requires NTP time synchronization on the LoRaWAN gateway for correct operation.
 
-# Class B Beacon
+# Class B Beacons
 
 The most accurate time synchronization method available to LoRaWAN devices relies on the timestamps provided by LoRaWAN gateways in class B beacons. Class B beacons have strict timing requirements and must be transmitted with +/- 1 microsecond accuracy.
 
