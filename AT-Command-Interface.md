@@ -434,9 +434,9 @@ This command sends a LoRaWAN `LinkCheckReq` MAC command to the network server. T
 
 Upon receiving the request, the network server sends a `LinkCheckAns` MAC response back which includes the link margin and the number of gateways that received the request. The modem notifies the application with `+EVENT=2,1` followed by `+ANS=2,<margin>,<gw-count>`. If no response is received, the modem only sends `+EVENT=2,0` to indicate that the MAC request timed out.
 
-The margin value represent the strength of the device's signal relative to the demodulation floor at the gateway. The value is in dB. A value of 0 indicates that the gateway can barely receive uplinks from the device. A value of 12 indicates that the uplink was received 12 dB above the demodulation floor. The range of the margin value is 0 to 254.
+The &lt;margin&gt; value represent the strength of the device's signal relative to the demodulation floor at the gateway. The value is in dB. A value of 0 indicates that the gateway can barely receive uplinks from the device. A value of 12 indicates that the uplink was received 12 dB above the demodulation floor. The range of the margin value is 0 to 254.
 
-The gw-count value represents the number of gateways that successfully received the uplink carrying the `LinkCheckReq` MAC command. If multiple gateways received the uplink, this margin value discussed in the previous paragraph represents the margin of the gateway selected by the network server for downlinks to the device, usually the gateway with the best margin.
+The &lt;gw-count&gt; value represents the number of gateways that successfully received the uplink carrying the `LinkCheckReq` MAC command. If multiple gateways received the uplink, this margin value discussed in the previous paragraph represents the margin of the gateway selected by the network server for downlinks to the device, usually the gateway with the best margin.
 
 _Note: Link check requests are not retransmitted. The modem will send only one link check request for each `AT+LNCHECK`._
 
