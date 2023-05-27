@@ -63,26 +63,28 @@ _Note: The modem can generate asynchronous notifications at any time. For exampl
 
 The modem generates a `+RECV` notification for each downlink message it receives from the network. The first number represents the destination port number. The second parameter defines the payload size (data) in bytes. This notification respects the `AT+DFORMAT` setting. If set to 1, the payload will be encoded in a hexadecimal format. If set to 0, the payload will be sent in binary form. The size parameter is always in bytes, regardless of the `AT+DFORMAT` setting. The payload is delimited from the notification with a pair of CRLF. The modem transmits another CRLF sequence at the end of the payload. The CRLF sequences are excluded from the payload size value.
 
-The modem generates `+EVENT` notifications in response to internal state changes. Each notification carries a pair of numbers delimited with a comma. The first number represents the subsystem that generated the event. The second number represents the type of event. The following table summarizes those values:
+The modem generates `+EVENT` notifications in response to internal or network state changes. Each notification carries a pair of numbers delimited with a comma. The first number represents the subsystem that generated the event. The second number represents the type of event. The following table summarizes those values:
 
-| Event       | Meaning                                     |
-|-------------|---------------------------------------------|
-| +EVENT=0,0  | Modem rebooted                              |
-| +EVENT=0,1  | Factory reset                               |
-| +EVENT=0,2  | Modem switched to bootloader                |
-| +EVENT=0,3  | Modem halted                                |
-| +EVENT=0,9  | The GPIOs used by ATCI have been reattached |
-| +EVENT=1,0  | Join failed                                 |
-| +EVENT=1,1  | Join succeeded                              |
-| +EVENT=2,0  | Server did not respond                      |
-| +EVENT=2,1  | Received response from server               |
-| +EVENT=2,2  | Uplink retransmitted                        |
-| +EVENT=9,0  | Continuous wave transmission ended          |
-| +EVENT=9,1  | Continuous modulated FSK transmission ended |
+| Event       | Meaning                                                       |
+|-------------|---------------------------------------------------------------|
+| +EVENT=0,0  | Modem rebooted                                                |
+| +EVENT=0,1  | Factory reset                                                 |
+| +EVENT=0,2  | Modem switched to bootloader                                  |
+| +EVENT=0,3  | Modem halted                                                  |
+| +EVENT=0,9  | The GPIOs used by ATCI have been reattached                   |
+| +EVENT=1,0  | Join failed                                                   |
+| +EVENT=1,1  | Join succeeded                                                |
+| +EVENT=2,0  | Network server did not respond to a LoRaWAN MAC command       |
+| +EVENT=2,1  | Received LoRaWAN MAC command response from the network server |
+| +EVENT=2,2  | Uplink retransmitted                                          |
+| +EVENT=9,0  | Continuous wave transmission ended                            |
+| +EVENT=9,1  | Continuous modulated FSK transmission ended                   |
 
 The modem generates `+ACK` and `+NOACK` notifications in response to confirmed uplink messages. The former indicates that the network server confirmed the uplink. The latter means that the network server did not confirm the uplink. These notifications carry no parameters or values.
 
-The `+ANS` notification is only generated in response to LoRaWAN MAC link check commands. The parameters of this notification are documented in the [`AT+LNCHECK`](#atlncheck) section.
+`+ANS` notifications are generated when then network server responds to a LoRaWAN MAC request from the device. The general syntax is `+ANS=<CID>,<params...>`, where <CID> is the MAC command's identifier according to the LoRaWAN specification and <params> are command-specific parameters. These parameters are document in the corresponding AT command section.
+
+The parameters of this notification are documented in the [`AT+LNCHECK`](#atlncheck) section.
 
 The modem implements three classes of AT commands: **getters**, **setters**, and **actions**. A single AT command can support all three types simultaneously or just a subset of the types.
 
