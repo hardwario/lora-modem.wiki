@@ -82,7 +82,7 @@ The modem generates `+EVENT` notifications in response to internal or network st
 
 The modem generates `+ACK` and `+NOACK` notifications in response to confirmed uplink messages. The former indicates that the network server confirmed the uplink. The latter means that the network server did not confirm the uplink. These notifications carry no parameters or values.
 
-`+ANS` notifications are generated when then network server responds to a LoRaWAN MAC request from the device. The general syntax is `+ANS=<CID>,<params...>`, where <CID> is the MAC command's identifier according to the LoRaWAN specification and <params> are command-specific parameters. These parameters are document in the corresponding AT command section.
+`+ANS` notifications are generated when then network server responds to a LoRaWAN MAC request from the device. The general syntax is `+ANS=<CID>,<params...>`, where &lt;CID&gt; is the MAC command's identifier according to the LoRaWAN specification and <params> are command-specific parameters. These parameters are document in the corresponding AT command section.
 
 The parameters of this notification are documented in the [`AT+LNCHECK`](#atlncheck) section.
 
