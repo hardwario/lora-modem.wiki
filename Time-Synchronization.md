@@ -10,7 +10,7 @@ The device requests time correction by sending an `AppTimeReq` message to the AS
 
 The timestamps in `AppTimeReq` and `AppTimeAns` have a resolution of one second. Thus, this method provides second-level accuracy and is only suitable for a limited set of applications, e.g., for devices that want to display the time of day on an LCD screen.
 
-This method can be entirely implemented in the application software and requires no special support from the LoRaWAN modem. Use this method only if no other method is available, e.g., if the LoRaWAN network is 1.0.2 or older or does not support class B beacons.
+This method can be entirely implemented in the application software and requires no special support from the LoRaWAN modem. Use this method only if no other method is available, e.g., if the LoRaWAN network is 1.0.2 or older, does not support class B operation, or if the AS does not support this method.
 
 # DeviceTimeReq MAC Command
 
