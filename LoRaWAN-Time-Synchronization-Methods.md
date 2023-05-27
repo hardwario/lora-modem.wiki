@@ -30,7 +30,7 @@ This method requires GPS time synchronization at least on some LoRaWAN gateways 
 
 # Class C Synchronization
 
-Class C time synchronization is an alternative method proposed in [4] for the The Things Network (TTN).
+Class C time synchronization is an alternative method [proposed for the The Things Network (TTN)](https://github.com/TheThingsNetwork/lorawan-stack-example-clock).
 
 The device switches to class C and sends an empty unconfirmed uplink message to a remote controller application. Upon receiving the uplink, the controller schedules a downlink to be sent to the device exactly 10 seconds after the uplink. The downlink is scheduled via TTN’s MQTT API which lets the application specify an absolute time for a class C downlink. Upon receiving the downlink, the device knows that the message was transmitted precisely at the time represented by the UNIX timestamp in the message.
 
