@@ -1,3 +1,5 @@
+*Authors: Avik Dhupar, Jan Janak*
+
 # Application Layer Clock Synchronization
 
 [LoRaWAN Application Layer Clock Synchronization](https://lora-alliance.org/resource_hub/lorawan-application-layer-clock-synchronization-specification-v1-0-0/) is the simplest and least accurate method. This method requires minimal support from the LoRaWAN network. It must only be supported by the application server (AS). It should only be used as a fallback method by devices that do not support no other (more accurate) methods.
