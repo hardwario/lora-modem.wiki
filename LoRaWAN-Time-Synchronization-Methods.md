@@ -1,5 +1,7 @@
 *Authors: Avik Dhupar, Jan Janak*
 
+There are a few of mechanisms for time synchronization in LoRaWAN. They differ in the level of cooperation required from the LoRaWAN network or the gateway and offer vastly different accuracy. Some methods only provide second-level accuracy suitable, e.g., to display the current date and time on an LCD screen. Other methods might provide sub-millisecond accuracy well suited for time-coordinated sensing, actuation, or device wakeup.
+
 # Application Layer Clock Synchronization
 
 [LoRaWAN Application Layer Clock Synchronization](https://lora-alliance.org/resource_hub/lorawan-application-layer-clock-synchronization-specification-v1-0-0/) is the simplest and least accurate method. This method requires minimal support from the LoRaWAN network. It must only be supported by the application server (AS). It should only be used as a fallback method by devices that do not support no other (more accurate) methods.
