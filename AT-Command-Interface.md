@@ -1621,6 +1621,21 @@ AT$DETACH
 
 **Supported since**: 1.3.0
 
+# AT$DEVTIME
+
+Request time synchronization from the LoRaWAN network server.
+
+```
+AT$DEVTIME
++OK
+
++EVENT=2,1
+
++ANS=13,1685213814,746
+```
+
+**Supported since**: 1.5.0
+
 # AT+CLAC
 
 List all supported AT commands.
