@@ -428,7 +428,9 @@ AT+JOINDC=0
 
 # AT+LNCHECK
 
-Perform a link check between the modem and the network. This command sends a LoRaWAN `LinkCheckReq` MAC command to the network server. The command can be sent either immediately or together with the next regular uplink transmission. By default, when `AT+LNCHECK` is invoked without parameters or as `AT+LNCHECK=0`, the modem sends the `LinkCheckReq` MAC command immediately in a dedicated unconfirmed uplink to port 0 with no payload. If you wish to send the request as part of the next regular uplink instead, invoke the command as `AT+LNCHECK=1`.
+Perform a link check between the modem and the network.
+
+This command sends a LoRaWAN `LinkCheckReq` MAC command to the network server. The command can be sent either immediately or together with the next regular uplink transmission. By default, when `AT+LNCHECK` is invoked without parameters or as `AT+LNCHECK=0`, the modem sends the `LinkCheckReq` MAC command immediately in a dedicated unconfirmed uplink to port 0 with no payload. If you wish to send the request as part of the next regular uplink instead, invoke the command as `AT+LNCHECK=1`.
 
 Upon receiving the request, the network server sends a `LinkCheckAns` MAC response back which includes the link margin and the number of gateways that received the request. The modem notifies the application with `+EVENT=2,1` followed by `+ANS=2,<margin>,<gw-count>`. If no response is received, the modem only sends `+EVENT=2,0` to indicate that the MAC request timed out.
 
