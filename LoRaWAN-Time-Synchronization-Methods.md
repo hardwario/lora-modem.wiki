@@ -2,7 +2,7 @@
 
 [LoRaWAN Application Layer Clock Synchronization](https://lora-alliance.org/resource_hub/lorawan-application-layer-clock-synchronization-specification-v1-0-0/) is the simplest and least accurate method. This method requires minimal support from the LoRaWAN network. It must only be supported by the application server (AS). It should only be used as a fallback method by devices that do not support no other (more accurate) methods.
 
-The device requests time correction by sending an `AppTimeReq` message to the AS. The message includes a timestamp of the device’s clock (device time) taken at the time of transmission. Each gateway and the network server (NS) timestamp the received message (network time). The AS computes a time correction value in the form of a 32-bit signed integer expressed in seconds by subtracting the device time from the network time [2]. The AS then schedules an `AppTimeAns` downlink for the device with the time correction value. The device applies the correction value to its clock.
+The device requests time correction by sending an `AppTimeReq` message to the AS. The message includes a timestamp of the device’s clock (device time) taken at the time of transmission. Each gateway and the network server (NS) timestamp the received message (network time). The AS computes a time correction value in the form of a 32-bit signed integer expressed in seconds by [subtracting the device time from the network time](https://github.com/brocaar/chirpstack-fuota-server/blob/fa9c0b95c8a2373c1f2da85a046bd354ef1b1660/internal/eventhandler/clocksync.go). The AS then schedules an `AppTimeAns` downlink for the device with the time correction value. The device applies the correction value to its clock.
 
 The timestamps in `AppTimeReq` and `AppTimeAns` have a resolution of one second. Thus, this method provides second-level accuracy and is only suitable for a limited set of applications, e.g., for devices that want to display the time of day on an LCD screen.
 
@@ -47,8 +47,6 @@ The accuracy of this method depends on the time accuracy on the LoRaWAN gateway 
 Note: there is no guarantee that the gateway will be able to transmit the downlink at the requested time, especially if the gateway is participating in class B operation. It is possible that the controller requests that the downlink is transmitted during a beacon slot, in which case the gateway might reject the request. Even without class B, there could still be other applications trying to transmit downlinks at the same time. That would result in a scheduling conflict that cannot be predicted by the controller application. The example controller application tries to mitigate this problem by replacing the downlink message queue.
 
 # References
-
-[2] ChirpStack, *"Application Layer Clock Synchronization implementation in ChirpStack"* [https://github.com/brocaar/chirpstack-fuota-server/blob/fa9c0b95c8a2373c1f2da85a046bd354ef1b1660/internal/eventhandler/clocksync.go](https://github.com/brocaar/chirpstack-fuota-server/blob/fa9c0b95c8a2373c1f2da85a046bd354ef1b1660/internal/eventhandler/clocksync.go)
 
 [3] LoRa Alliance, *"LoRaWAN Specification v1.0.3"*, [https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)
 
