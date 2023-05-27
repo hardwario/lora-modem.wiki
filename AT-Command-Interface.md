@@ -84,8 +84,6 @@ The modem generates `+ACK` and `+NOACK` notifications in response to confirmed u
 
 `+ANS` notifications are generated when then network server responds to a LoRaWAN MAC request from the device. The general syntax is `+ANS=<CID>,<params...>`, where &lt;CID&gt; is the MAC command's identifier according to the LoRaWAN specification and &lt;params&gt; are command-specific parameters. The format of the parameters is documented in the corresponding AT command section in this wiki.
 
-The parameters of this notification are documented in the [`AT+LNCHECK`](#atlncheck) section.
-
 The modem implements three classes of AT commands: **getters**, **setters**, and **actions**. A single AT command can support all three types simultaneously or just a subset of the types.
 
 **Getter** AT commands are terminated with `?`, for example, `AT+UART?`. Most getter commands return a value immediately with the `+OK` response, for example, `+OK=19200,8,1,0,0`. The syntax of the value is command-specific. A small number of getters and actions can return a longer value spreading over multiple lines between the AT command and an `+OK` response which terminates the output, for example:
