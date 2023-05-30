@@ -1626,9 +1626,43 @@ AT$DETACH
 
 **Supported since**: 1.3.0
 
+# AT$TIME
+
+Read or write modem's RTC clock.
+
+This AT command can be used to read or update the time in the modem's RTC clock. The clock is stored in the RTC peripheral and remains operational (across reboots and factory resets) as long as the modem is powered. The AT command always returns and expects GPS time, i.e., the number of seconds since the GPS epoch (00:00:00 January 6 1980). The value is broken down into two integers delimited with a ",". The first integer represents whole seconds. The second integer represents a fraction of a second in milliseconds. The range of the millisecond component is <0, 999>.
+
+**Note on GPS time**: All time-related AT commands expect and return GPS time because that is the time scale used in LoRaWAN. GPS time differs from UTC time in its handling of leap seconds. GPS time monotonically increments for every SI second that elapsed since the GPS epoch, including all leap seconds inserted between the GPS epoch and now.
+
+To convert GPS time to a UNIX timestamp or UTC time, you need to: (1) make the time relative to the UNIX epoch; (2) subtract negative leap seconds inserted since the GPS epoch. As of May 2023, 18 negative leap seconds have been inserted. Thus, the following formula converts GPS time to a UNIX timestamp: `unix_timestamp = gps_time + 315964800 - 18`. The UNIX timestamp can then be converted to UTC with standard facilities.
+
+**Note:** The modem automatically adjusts GPS time values transmitted over the UART port based on how long it takes to transmit the data. The application does not need to compensate for that.
+
+```
+AT$TIME?
++OK=1369450526,382
+
+AT$TIME=1369452473,500
++OK
+```
+
+**Supported since**: 1.5.0
+
+**See also**: [`AT$DEVTIME`](#atdevtime)
+
 # AT$DEVTIME
 
 Request time synchronization from the LoRaWAN network server.
+
+This AT commands issues a `DeviceTimeReq` MAC request to the LoRaWAN network server. Upon receiving a `DeviceTimeAns`, the modem updates its internal RTC clock. This synchronization method can achieve an accuracy of +- 100 milliseconds. See [this wiki](https://github.com/hardwario/lora-modem/wiki/Time-Synchronization) page for a description of time synchronization methods available in LoRaWAN.
+
+This AT command is asynchronous. It responds with a `+OK` immediately. Upon receiving a response (downlink) from the network server, the modem sends a `+EVENT=2,1` message followed by a `+ANS=...` message. If no response is received, the modem only sends `+EVENT=2,0`. The `+ANS` message will have the value 13 in the first field. The remaining two fields represent a GPS time (whole seconds and milliseconds).
+
+**Note on GPS time**: All time-related AT commands expect and return GPS time because that is the time scale used in LoRaWAN. GPS time differs from UTC time in its handling of leap seconds. GPS time monotonically increments for every SI second that elapsed since the GPS epoch, including all leap seconds inserted between the GPS epoch and now.
+
+To convert GPS time to a UNIX timestamp or UTC time, you need to: (1) make the time relative to the UNIX epoch; (2) subtract negative leap seconds inserted since the GPS epoch. As of May 2023, 18 negative leap seconds have been inserted. Thus, the following formula converts GPS time to a UNIX timestamp: `unix_timestamp = gps_time + 315964800 - 18`. The UNIX timestamp can then be converted to UTC with standard facilities.
+
+**Note:** The modem automatically adjusts GPS time values transmitted over the UART port based on how long it takes to transmit the data. The application does not need to compensate for that.
 
 ```
 AT$DEVTIME
@@ -1640,6 +1674,8 @@ AT$DEVTIME
 ```
 
 **Supported since**: 1.5.0
+
+**See also**: [`AT$TIME`](#attime)
 
 # AT+CLAC
 
