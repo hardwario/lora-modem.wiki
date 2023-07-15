@@ -1679,6 +1679,24 @@ AT$DEVTIME
 
 **See also**: [`AT$TIME`](#attime)
 
+# AT$DEVNONCE
+
+Configure the LoRaWAN 1.1 device nonce (DevNonce) value.
+
+The DevNonce is a 16-bit counter incremented on each Join. The value is stored in NVM (EEPROM) and is meant to be preserved across factory resets. For security reasons, a device must never reuse DevNonce values across Joins.
+
+```
+AT$DEVNONCE?
++OK=4
+
+AT$DEVNONCE=1
++OK
+```
+
+**See also**: [`AT+JOIN`](#atjoin)
+
+**Supported since**: 1.5.0
+
 # AT+CLAC
 
 List all supported AT commands.
