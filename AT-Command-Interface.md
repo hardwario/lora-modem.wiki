@@ -1482,7 +1482,7 @@ Port 224 is reserved in the LoRaWAN specification for device certification, i.e.
 
 The certification port is disabled by default.
 
-Since version 1.3.3, this AT command is only enabled when the compile-time option CERTIFICATION_ATCI is set to 1. This option is only enabled for selected build targets.
+Since version 1.5.0, this AT command is only enabled when the compile-time option CERTIFICATION_ATCI is set to 1. This option is only enabled for selected build targets.
 
 ```
 AT$CERT?
@@ -1519,7 +1519,7 @@ This command takes three parameters `<frequency>,<power>,<time>` and activates t
 
 The modem also performs automatic reboot at the end of the transmission. This is indicated with a `+EVENT=0,0`.
 
-This command is primarily intended for device certification. Since version 1.3.3, this AT command is only enabled when the compile-time option CERTIFICATION_ATCI is set to 1. This option is only enabled for selected build targets.
+This command is primarily intended for device certification. Since version 1.5.0, this AT command is only enabled when the compile-time option CERTIFICATION_ATCI is set to 1. This option is only enabled for selected build targets.
 
 The following example starts a continuous CW transmission on the 868.3 MHz channel with a transmission power of 10 dBm for 60 seconds:
 ```
@@ -1543,7 +1543,7 @@ This command takes five comma-separated parameters `<frequency>,<deviation>,<dat
 
 The modem also performs automatic reboot at the end of the transmission. This is indicated with a `+EVENT=0,0`.
 
-This command is primarily intended for device certification. Since version 1.3.3, this AT command is only enabled when the compile-time option CERTIFICATION_ATCI is set to 1. This option is only enabled for selected build targets.
+This command is primarily intended for device certification. Since version 1.5.0, this AT command is only enabled when the compile-time option CERTIFICATION_ATCI is set to 1. This option is only enabled for selected build targets.
 
 The following example starts an FSK transmission of ones and zeroes on the 868.3 MHz channel with a frequency deviation of 250 kHz and a 4800 baud rate. The data will be transmitted with 10 dBm for 60 seconds:
 ```
