@@ -1687,9 +1687,9 @@ The DevNonce is a 16-bit counter incremented on each Join. The value is stored i
 
 ```
 AT$DEVNONCE?
-+OK=4
++OK=0
 
-AT$DEVNONCE=1
+AT$DEVNONCE=4
 +OK
 ```
 
