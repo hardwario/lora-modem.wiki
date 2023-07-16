@@ -1697,6 +1697,22 @@ AT$DEVNONCE=4
 
 **Supported since**: 1.5.0
 
+# AT$MCUID
+
+Obtain the unique identifier of the modem's microcontroller (MCU).
+
+This AT command can be used to obtain the unique identifier of the modem's microcontroller (MCU). The value is a 64-bit read-only unique integer assigned to the STM32 MCU by the manufacturer. The AT command interface transmits the value encoded in a hexadecimal format. 
+
+Upon factory reset, the modem uses the microcontroller identifier to generate a unique DevEUI. However, the DevEUI value can be changed by the application.
+```
+AT$MCUID?
++OK=3632313961398608
+```
+
+**See also**: [`AT+DEVEUI`](#atdeveui)
+
+**Supported since**: 1.5.0
+
 # AT+CLAC
 
 List all supported AT commands.
