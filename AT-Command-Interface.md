@@ -1660,6 +1660,8 @@ Request time synchronization from the LoRaWAN network server.
 
 This AT commands issues a `DeviceTimeReq` MAC request to the LoRaWAN network server. Upon receiving a `DeviceTimeAns`, the modem updates its internal RTC clock. This synchronization method can achieve an accuracy of +- 100 milliseconds. See [this wiki page](https://github.com/hardwario/lora-modem/wiki/Time-Synchronization) for a description of time synchronization methods available in LoRaWAN.
 
+The `DeviceTimeReq` MAC command is only supported on LoRaWAN 1.0.3 or higher.
+
 This AT command is asynchronous. It responds with a `+OK` immediately. Upon receiving a response (downlink) from the network server, the modem sends a `+EVENT=2,1` message followed by a `+ANS=...` message. If no response is received, the modem only sends `+EVENT=2,0`. The `+ANS` message will have the value 13 in the first field. The remaining two fields represent a GPS time (whole seconds and milliseconds).
 
 The AT command takes an optional integer argument that controls when `DeviceTimeReq` uplink is sent. If the argument is omitted or set to 0, the modem sends an empty unconfirmed uplink with an empty payload immediately upon receiving `AT$DEVTIME`. If the argument is set to 1 (i.e., the application invokes `AT$DEVTIME 1`), the `DevTimeReq` MAC command will be piggybacked on the next regular uplink instead, i.e., the transmission of `DevTimeReq` MAC request will be delayed until the next uplink sent by the application. The regular uplink must be unconfirmed and must have retransmissions turned off for time synchronization to work correctly. 
