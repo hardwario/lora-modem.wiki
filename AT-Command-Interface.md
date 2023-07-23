@@ -1658,7 +1658,7 @@ AT$TIME=1369452473,500
 
 Request time synchronization from the LoRaWAN network server.
 
-This AT commands issues a `DeviceTimeReq` MAC request to the LoRaWAN network server. Upon receiving a `DeviceTimeAns`, the modem updates its internal RTC clock. This synchronization method can achieve an accuracy of +- 100 milliseconds. See [this wiki page](https://github.com/hardwario/lora-modem/wiki/Time-Synchronization) for a description of time synchronization methods available in LoRaWAN.
+This AT command issues a `DeviceTimeReq` MAC request to the LoRaWAN network server. Upon receiving a `DeviceTimeAns`, the modem updates its internal RTC clock. This synchronization method can achieve an accuracy of +- 100 milliseconds. See [this wiki page](https://github.com/hardwario/lora-modem/wiki/Time-Synchronization) for a description of time synchronization methods available in LoRaWAN.
 
 The `DeviceTimeReq` MAC command is only supported on LoRaWAN 1.0.3 or higher.
 
