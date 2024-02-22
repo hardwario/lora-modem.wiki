@@ -1630,6 +1630,67 @@ AT$DETACH
 
 **Supported since**: 1.3.0
 
+# AT$ASYNC
+
+Configure the modem to work in synchronous/asynchronous mode.
+
+The modem can send a variety of asynchronous messages to the host. These include asynchronous +EVENT notifications, +RECV messages containining incoming (downlink) messages, +ACK and +NOACK, and +ANS. The host must be ready to receive such messages at any time, typically seconds or tens of seconds after the most recent AT command. An +EVENT=0,0 message emitted after a modem reset can arrive at any time and typically requires some response from the host, e.g., to reconfigure the modem.
+
+Handling asynchronous modem notifications requires that the host keeps its UART peripheral active at all times. This can be problematic on platforms where the UART peripheral consumes significant amounts of power while running as the timings to receive downlinks can be quite large depending on the spreading factor, leading to large windows of high power consumption.
+
+When set to 1 (the default), the modem works in asynchronous mode, meaning it can send asynchronous messages to the host at any time.
+
+When set to 0 with `AT$ASYNC=0`, the modem switches into a polling mode of operation. In the polling mode, the modem buffers all asynchronous messages for the host. The buffered asynchronous messages will only be transmitted upon receiving an AT command from the host. Upon receiving any AT command, the modem first sends all buffered asynchronous messages before sending the final response (+OK or +ERR) to the AT command. After sending the final response, the modem guarantees that no asynchronous messages will be sent until the next AT command. Thus, the host only needs to be ready to receive between the time it sends an AT command to the modem, and the time it receives the final response to the command.
+
+Example for asynchronous mode (`AT$ASYNC=1`):
+
+```
+AT$ASYNC=1
++OK
+
+AT+JOIN
++OK
+
+(...some amount of time...)
+
++EVENT=1,1
+```
+
+Example for synchronous mode (`AT$ASYNC=0`):
+
+```
+AT$ASYNC=0
++OK
+
+AT+JOIN
++OK
+
+(...arbitrary amount of time...)
+
+AT
++EVENT=1,1
+
++OK
+```
+
+On Asynchronous mode, any AT command will flush all the buffered messages first. To poll for buffered messages, the user can send the `AT` dummy command as shown above.
+
+THe AT$SYNC value is backed in NVM (EEPROM) and survives modem reboots.
+This is necessary because a host operating in the polling mode could
+easily miss the modem's reboot indications (+EVENT=0,0).
+
+**Warning**: The asynchronous messages that arrive while the device is not in asynchronous mode are buffered in a fixed-size buffer, therefore the buffer should be flushed in order to not risk losing events/downlinks. For Class-A devices, this can be done after an uplink has been sent. For Class-B and Class-C devices, this should be done repeatedly between communications in order to prevent the overflow.
+
+```
+AT$ASYNC?
++OK=1
+
+AT$ASYNC=1
++OK
+```
+
+**Supported since**: 1.3.3
+
 # AT$TIME
 
 Read or write modem's RTC clock.
