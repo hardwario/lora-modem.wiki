@@ -1689,7 +1689,7 @@ AT$ASYNC=1
 
 **Warning**: The asynchronous messages that arrive while the device is not in asynchronous mode are buffered in a fixed-size buffer, therefore the buffer should be flushed in order to not risk losing events/downlinks. For Class-A devices, this can be done after an uplink has been sent. For Class-B and Class-C devices, this should be done repeatedly between communications in order to prevent the overflow.
 
-**Supported since**: 1.3.3
+**Supported since**: 1.4.0
 
 # AT$TIME
 
