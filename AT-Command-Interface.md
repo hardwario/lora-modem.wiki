@@ -293,10 +293,10 @@ Query or set the LoRaWAN AppEUI. In recent LoRaWAN specifications, the parameter
 The default value is 0101010101010101.
 
 ```
-AT+DEVEUI?
+AT+APPEUI?
 +OK=0101010101010101
 
-AT+DEVEUI=0202020202020202
+AT+APPEUI=0202020202020202
 +OK
 ```
 **See also**: [`AT$JOINEUI`](#atjoineui), [`AT+APPKEY`](#atappkey), [`AT$NWKKEY`](#atnwkkey)
