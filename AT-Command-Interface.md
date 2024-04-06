@@ -1675,7 +1675,7 @@ AT
 
 On Asynchronous mode, any AT command will flush all the buffered messages first. To poll for buffered messages, the user can send the `AT` dummy command as shown above.
 
-THe AT$SYNC value is backed in NVM (EEPROM) and survives modem reboots.
+The AT$SYNC value is backed in NVM (EEPROM) and survives modem reboots.
 This is necessary because a host operating in the polling mode could
 easily miss the modem's reboot indications (+EVENT=0,0).
 
